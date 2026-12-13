@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2022 개정 교육과정 초등 성취기준 611개 정리, 프로젝트 수업 설계, 교육과정 재구성, 장학 컨설팅 도구">
+<title>초등 교육과정 나침반 (2022 개정)</title>
+<style>:root{--bg:#f5f7fb;--card:#fff;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--pri:#1d4ed8;--pri2:#dbeafe;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--r:10px;--sh:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;word-break:keep-all}
+a{color:var(--pri)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:99}
+header.top{background:#0f2a5f;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.3px}
+header.top .sub{font-size:12px;opacity:.8}
+header.top .sp{flex:1}
+header.top .school{font-size:13px;opacity:.9}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 10px;position:sticky;top:0;z-index:20}
+nav.tabs button{border:0;background:none;padding:12px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;color:var(--mute);font-weight:600}
+nav.tabs button[aria-selected=true]{color:var(--pri);border-bottom-color:var(--pri)}
+main{max-width:1320px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:4px 0 12px}
+h3{font-size:16px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:26px;color:var(--pri)}
+.stat span{color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.sp{flex:1}
+.mute{color:var(--mute)}.small{font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{background:#f3f4f6}
+.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}.btn.pri:hover{background:#1e40af}
+.btn.ghost{border-color:transparent;background:none}
+.btn.danger{color:var(--bad);border-color:#fecaca}
+.btn.sm{padding:3px 8px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],input[type=number],input[type=search],textarea{border:1px solid #d1d5db;border-radius:8px;padding:7px 9px;background:#fff;max-width:100%}
+textarea{width:100%;min-height:70px;resize:vertical}
+input[type=number]{width:80px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+label.f>*{color:var(--ink);font-weight:400}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#eef2ff;color:#3730a3;white-space:nowrap}
+.code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:13px;white-space:nowrap}
+.v{display:inline-block;width:18px;height:18px;border-radius:50%;font-size:11px;line-height:18px;text-align:center;font-weight:800;color:#fff;vertical-align:middle}
+.vA{background:var(--ok)}.vB{background:var(--warn)}.vC{background:var(--bad)}
+.ai{display:inline-block;font-size:11px;font-weight:800;color:#7c3aed;background:#f3e8ff;border-radius:4px;padding:0 5px;margin-left:4px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f9fafb;font-size:13px;color:#374151}
+thead th{border-bottom:2px solid #d1d5db}
+table th,table td,table tr,table thead{position:static!important;top:auto!important}
+.ver{font-size:11px;background:rgba(255,255,255,.18);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover{background:#f8fafc}
+.matrix td,.matrix th{text-align:center}
+.matrix td button{border:0;background:var(--pri2);color:#1e3a8a;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;min-width:48px}
+.matrix td button:hover{background:#bfdbfe}
+.layout2{display:grid;grid-template-columns:270px 1fr;gap:14px}
+@media(max-width:900px){.layout2{grid-template-columns:1fr}}
+.side .card{position:sticky;top:56px}
+.std{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.std .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.std .t{margin-top:4px}
+.std.sel{border-color:var(--pri);background:#f8fbff}
+.std details{margin-top:6px}
+.std summary{cursor:pointer;color:var(--pri);font-size:13px;font-weight:600}
+.tree .area{margin:6px 0 10px;padding-left:10px;border-left:3px solid var(--line)}
+.tree .area h4{margin:4px 0;font-size:14px}
+.tree li{margin:2px 0}
+ul.clean{list-style:none;padding:0;margin:0}
+.notice{border-left:4px solid var(--warn);background:#fffbeb;padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:14px}
+.notice.info{border-color:var(--pri);background:#eff6ff}
+.notice.ok{border-color:var(--ok);background:#f0fdf4}
+.notice.bad{border-color:var(--bad);background:#fef2f2}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.steps button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.steps button.done{border-color:#86efac;background:#f0fdf4}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:8px;overflow-x:auto;padding-bottom:8px}
+.col{background:#eef2f7;border-radius:8px;padding:8px;min-height:200px}
+.col.over{outline:3px dashed var(--pri);background:#e0ecff}
+.col h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}
+.item{background:#fff;border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:13px;cursor:grab}
+.item .tt{font-weight:700}
+.item .meta{color:var(--mute);font-size:12px}
+.item.dragging{opacity:.5}
+.bar{height:10px;background:#e5e7eb;border-radius:5px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--pri)}
+.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}.bar.ok i{background:var(--ok)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.kpi{font-weight:800}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:8px;z-index:100;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;z-index:90;padding:30px 12px;overflow:auto}
+.modal{background:#fff;border-radius:12px;max-width:860px;width:100%;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.modal h3{margin-top:0}
+.pick{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px}
+.pick label{display:flex;gap:8px;padding:4px;border-radius:6px;align-items:flex-start;cursor:pointer}
+.pick label:hover{background:#f3f4f6}
+.pill-sub{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.basket{position:fixed;right:16px;bottom:16px;z-index:30}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:20px}
+.print-only{display:none}
+.vz svg{width:100%;height:auto;min-width:880px;display:block}
+.vz g[data-act]:hover rect{filter:brightness(1.08)}
+.vzcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.vzcards button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;cursor:pointer}
+.vzcards button:hover{border-color:var(--pri);background:#f8fbff}
+@media print{
+  header.top,nav.tabs,.no-print,.basket,.toast,footer{display:none!important}
+  .print-only{display:block}
+  body{background:#fff;font-size:11pt}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;border:0;padding:0}
+  th{position:static}
+  .vz svg{min-width:0}.vz{overflow:visible!important}
+  .board{display:block}.col{break-inside:avoid;margin-bottom:6px;min-height:0}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+<script src="../js/unify.js" data-prog="compass"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><div><h1>🧭 초등 교육과정 나침반<span class="ver">v2.1.1</span></h1><div class="sub">2022 개정 교육과정 · 성취기준 · 프로젝트 수업 · 교육과정 재구성 · 장학 컨설팅</div></div><span class="sp"></span><span class="school" id="school"></span>
+<button class="btn sm" data-act="showBasket" style="background:#fff;color:#0f2a5f">바구니 <b id="bcount">0</b></button></header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="주 메뉴"></nav>
+<main id="main" tabindex="-1"><noscript><div class="notice bad">이 프로그램은 JavaScript가 필요합니다. 크롬·엣지·웨일 브라우저로 열어 주세요.</div></noscript></main>
+<footer>초등 교육과정 나침반 v2.1.1 · 설치·로그인 없이 작동하며 입력한 내용은 이 브라우저에만 저장됩니다 · 성취기준 최종 확인: 국가교육과정정보센터(ncic.re.kr)</footer>
+<script>window.CC_DATA={"meta":{"version":"2.1.1","built":"2026-11-22","curriculum":"2022 개정 교육과정(교육부 고시 제2022-33호)","corrections":["6도06-02 → 6도04-02 코드 오기 수정","4미01-03/04 순서 및 문구 대조 수정","국어·사회·과학·도덕·체육·실과 등 2023년 초안 문구 → 대조 출처 다수 일치 문구로 교체","6수03-12, 6수03-18 단위 위첨자 표기"]},"subjects":[{"id":"바","name":"바른 생활","bands":[2],"color":"#2e7d32","group":"바른 생활"},{"id":"슬","name":"슬기로운 생활","bands":[2],"color":"#00838f","group":"슬기로운 생활"},{"id":"즐","name":"즐거운 생활","bands":[2],"color":"#ef6c00","group":"즐거운 생활"},{"id":"국","name":"국어","bands":[2,4,6],"color":"#c62828","group":"국어"},{"id":"수","name":"수학","bands":[2,4,6],"color":"#1565c0","group":"수학"},{"id":"사","name":"사회","bands":[4,6],"color":"#6d4c41","group":"사회/도덕"},{"id":"도","name":"도덕","bands":[4,6],"color":"#8e24aa","group":"사회/도덕"},{"id":"과","name":"과학","bands":[4,6],"color":"#2e7d32","group":"과학/실과"},{"id":"실","name":"실과","bands":[6],"color":"#558b2f","group":"과학/실과"},{"id":"체","name":"체육","bands":[4,6],"color":"#00897b","group":"체육"},{"id":"음","name":"음악","bands":[4,6],"color":"#d81b60","group":"예술(음악/미술)"},{"id":"미","name":"미술","bands":[4,6],"color":"#f4511e","group":"예술(음악/미술)"},{"id":"영","name":"영어","bands":[4,6],"color":"#3949ab","group":"영어"}],"areas":{"2|바|1":"우리는 누구로 살아갈까","2|바|2":"우리는 어디서 살아갈까","2|바|3":"우리는 지금 어떻게 살아갈까","2|바|4":"우리는 무엇을 하며 살아갈까","2|슬|1":"우리는 누구로 살아갈까","2|슬|2":"우리는 어디서 살아갈까","2|슬|3":"우리는 지금 어떻게 살아갈까","2|슬|4":"우리는 무엇을 하며 살아갈까","2|즐|1":"우리는 누구로 살아갈까","2|즐|2":"우리는 어디서 살아갈까","2|즐|3":"우리는 지금 어떻게 살아갈까","2|즐|4":"우리는 무엇을 하며 살아갈까","2|국|1":"듣기·말하기","2|국|2":"읽기","2|국|3":"쓰기","2|국|4":"문법","2|국|5":"문학","2|국|6":"매체","4|국|1":"듣기·말하기","4|국|2":"읽기","4|국|3":"쓰기","4|국|4":"문법","4|국|5":"문학","4|국|6":"매체","6|국|1":"듣기·말하기","6|국|2":"읽기","6|국|3":"쓰기","6|국|4":"문법","6|국|5":"문학","6|국|6":"매체","4|사|1":"우리가 사는 곳","4|사|2":"일상에서 만나는 과거","4|사|3":"사회 변화와 다양한 문화","4|사|4":"옛날과 오늘날의 생활 모습","4|사|5":"지도로 만나는 우리 지역","4|사|6":"우리 지역의 문화유산","4|사|7":"경제활동과 지역 간 교류","4|사|8":"민주주의와 자치","4|사|9":"지역문제를 해결하고 지역을 알리는 노력","4|사|10":"다양한 환경과 삶의 모습","6|사|1":"우리나라 국토 여행","6|사|2":"우리나라 지리 탐구","6|사|3":"법과 인권의 보장","6|사|4":"유적과 유물로 살펴본 옛 사람들의 생활","6|사|5":"달라지는 시대, 변화하는 생활 모습","6|사|6":"식민 통치와 저항, 전쟁이 바꾼 사회와 생활","6|사|7":"평화 통일을 위한 노력, 민주화와 산업화","6|사|8":"민주주의와 시민 참여","6|사|9":"지구, 대륙 그리고 국가들","6|사|10":"세계의 자연환경","6|사|11":"시장경제와 국가 간 거래","6|사|12":"지구촌 사람들","4|도|1":"자신과의 관계","6|도|1":"자신과의 관계","4|도|2":"타인과의 관계","6|도|2":"타인과의 관계","4|도|3":"사회·공동체와의 관계","6|도|3":"사회·공동체와의 관계","4|도|4":"자연과의 관계","6|도|4":"자연과의 관계","2|수|1":"수와 연산","2|수|2":"변화와 관계","2|수|3":"도형과 측정","2|수|4":"자료와 가능성","4|수|1":"수와 연산","4|수|2":"변화와 관계","4|수|3":"도형과 측정","4|수|4":"자료와 가능성","6|수|1":"수와 연산","6|수|2":"변화와 관계","6|수|3":"도형과 측정","6|수|4":"자료와 가능성","4|과|1":"힘과 우리 생활","4|과|2":"동물의 생활","4|과|3":"식물의 생활","4|과|4":"생물의 한살이","4|과|5":"물체와 물질","4|과|6":"지구와 바다","4|과|7":"소리의 성질","4|과|8":"감염병과 건강한 생활","4|과|9":"자석의 이용","4|과|10":"물의 상태 변화","4|과|11":"땅의 변화","4|과|12":"다양한 생물과 우리 생활","4|과|13":"밤하늘 관찰","4|과|14":"생물과 환경","4|과|15":"여러 가지 기체","4|과|16":"기후변화와 우리 생활","6|과|1":"지층과 화석","6|과|2":"빛의 성질","6|과|3":"용해와 용액","6|과|4":"우리 몸의 구조와 기능","6|과|5":"혼합물의 분리","6|과|6":"날씨와 우리 생활","6|과|7":"열과 우리 생활","6|과|8":"자원과 에너지","6|과|9":"산과 염기","6|과|10":"물체의 운동","6|과|11":"식물의 구조와 기능","6|과|12":"지구의 운동","6|과|13":"계절의 변화","6|과|14":"물질의 연소","6|과|15":"전기의 이용","6|과|16":"과학과 나의 진로","6|실|1":"인간 발달과 주도적 삶","6|실|2":"생활환경과 지속가능한 선택","6|실|3":"기술적 문제해결과 혁신","6|실|4":"지속가능한 기술과 융합","6|실|5":"디지털 사회와 인공지능","4|체|1":"운동","4|체|2":"스포츠","4|체|3":"표현","6|체|1":"운동","6|체|2":"스포츠","6|체|3":"표현","4|음|1":"연주","4|음|2":"감상","4|음|3":"창작","6|음|1":"연주","6|음|2":"감상","6|음|3":"창작","4|미|1":"미적 체험","4|미|2":"표현","4|미|3":"감상","6|미|1":"미적 체험","6|미|2":"표현","6|미|3":"감상","4|영|1":"이해","4|영|2":"표현","6|영|1":"이해","6|영|2":"표현"},"standards":[{"c":"2바01-01","b":2,"s":"바","a":1,"n":1,"t":"학교 생활 습관과 학습 습관을 형성하여 안전하고 건강하게 생활한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바01-02","b":2,"s":"바","a":1,"n":2,"t":"나를 이해하고 존중하며 생활한다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바01-03","b":2,"s":"바","a":1,"n":3,"t":"가족이나 주변 사람을 배려하며 관계를 맺는다.","v":"A","src":["m.blog.naver.com","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바01-04","b":2,"s":"바","a":1,"n":4,"t":"생태 환경에서 더불어 살기 위해 노력한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바02-01","b":2,"s":"바","a":2,"n":1,"t":"공동체에서 내가 할 수 있는 일을 찾아보고 실천한다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바02-02","b":2,"s":"바","a":2,"n":2,"t":"우리나라의 소중함을 알고 사랑하는 마음을 기른다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","whatquiz.co.kr"]},{"c":"2바02-03","b":2,"s":"바","a":2,"n":3,"t":"차이나 다양성을 서로 존중하면서 생활한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바02-04","b":2,"s":"바","a":2,"n":4,"t":"새로운 활동에 호기심을 갖고 도전한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바03-01","b":2,"s":"바","a":3,"n":1,"t":"하루의 가치를 느끼며 지금을 소중히 여긴다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바03-02","b":2,"s":"바","a":3,"n":2,"t":"계절의 변화에 대응하며 생활한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바03-03","b":2,"s":"바","a":3,"n":3,"t":"여러 인물의 삶을 통해 공동체성을 기른다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바03-04","b":2,"s":"바","a":3,"n":4,"t":"공동체 속에서 지속가능성을 위한 삶의 방식을 찾아 실천한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","teacher.hackers.com","whatquiz.co.kr"]},{"c":"2바04-01","b":2,"s":"바","a":4,"n":1,"t":"모두를 위한 생활환경을 만드는 데 참여한다.","v":"A","src":["m.blog.naver.com","ncic.re.kr"]},{"c":"2바04-02","b":2,"s":"바","a":4,"n":2,"t":"다양한 생각이나 의견에 대해 개방적인 태도를 형성한다.","v":"A","src":["m.blog.naver.com","ncic.re.kr","whatquiz.co.kr"]},{"c":"2바04-03","b":2,"s":"바","a":4,"n":3,"t":"여럿이 하는 활동에 관심을 갖고 자발적으로 협력한다.","v":"A","src":["m.blog.naver.com","namu.wiki","ncic.re.kr","whatquiz.co.kr"]},{"c":"2바04-04","b":2,"s":"바","a":4,"n":4,"t":"지금까지의 생활 습관과 학습 습관을 되돌아본다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","namu.wiki","ncic.re.kr","whatquiz.co.kr"]},{"c":"2슬01-01","b":2,"s":"슬","a":1,"n":1,"t":"학교 안팎의 모습과 생활을 탐색하며 안전한 학교 생활을 한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬01-02","b":2,"s":"슬","a":1,"n":2,"t":"나를 탐색하여 나에 대해 설명한다.","v":"A","src":["krivet.re.kr"]},{"c":"2슬01-03","b":2,"s":"슬","a":1,"n":3,"t":"가족이나 주변 사람에게 관심을 갖고 함께 살아가는 모습을 탐구한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬01-04","b":2,"s":"슬","a":1,"n":4,"t":"사람과 자연, 동식물이 어우러져 사는 생태를 탐구한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬02-01","b":2,"s":"슬","a":2,"n":1,"t":"우리가 살고 있는 마을과 사람들이 생활하는 모습을 살펴본다.","v":"A","src":["krivet.re.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬02-02","b":2,"s":"슬","a":2,"n":2,"t":"우리나라의 모습이나 문화를 조사한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬02-03","b":2,"s":"슬","a":2,"n":3,"t":"알고 싶은 나라를 탐구하며 다른 나라에 관심을 갖는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬02-04","b":2,"s":"슬","a":2,"n":4,"t":"궁금한 세계를 다양한 매체로 탐색한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬03-01","b":2,"s":"슬","a":3,"n":1,"t":"하루의 변화와 사람들이 하루를 살아가는 모습을 탐색한다.","v":"A","src":["krivet.re.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬03-02","b":2,"s":"슬","a":3,"n":2,"t":"계절과 생활의 관계를 탐구한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬03-03","b":2,"s":"슬","a":3,"n":3,"t":"관심 있는 대상의 과거와 현재를 살펴보고 미래를 상상한다.","v":"A","src":["krivet.re.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬03-04","b":2,"s":"슬","a":3,"n":4,"t":"우리의 생활과 관련된 지속가능성의 다양한 사례를 찾고 탐색한다.","v":"A","src":["m.blog.naver.com"]},{"c":"2슬04-01","b":2,"s":"슬","a":4,"n":1,"t":"생활도구의 모양이나 기능을 탐색하고 바꾸어본다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬04-02","b":2,"s":"슬","a":4,"n":2,"t":"상상한 것을 다양한 매체와 재료로 구현한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬04-03","b":2,"s":"슬","a":4,"n":3,"t":"경험한 것 중에서 관심 있는 주제를 정하고 조사한다.","v":"A","src":["krivet.re.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2슬04-04","b":2,"s":"슬","a":4,"n":4,"t":"배운 것과 배울 것을 연결하며 앞으로의 배움을 상상한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐01-01","b":2,"s":"즐","a":1,"n":1,"t":"즐겁게 놀이하며, 건강하고 안전하게 생활한다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐01-02","b":2,"s":"즐","a":1,"n":2,"t":"놀이하며 내 몸의 움직임이나 감각을 느낀다.","v":"A","src":["m.blog.naver.com"]},{"c":"2즐01-03","b":2,"s":"즐","a":1,"n":3,"t":"가족이나 주변 사람과 소통하며 어울린다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","quizlet.com","whatquiz.co.kr"]},{"c":"2즐01-04","b":2,"s":"즐","a":1,"n":4,"t":"우리를 둘러싼 자연의 아름다움을 감상한다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐02-01","b":2,"s":"즐","a":2,"n":1,"t":"내가 참여할 수 있는 문화예술을 향유한다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐02-02","b":2,"s":"즐","a":2,"n":2,"t":"우리나라의 문화예술을 즐긴다.","v":"A","src":["krivet.re.kr","whatquiz.co.kr"]},{"c":"2즐02-03","b":2,"s":"즐","a":2,"n":3,"t":"다른 나라의 문화예술을 체험한다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐02-04","b":2,"s":"즐","a":2,"n":4,"t":"다양한 세상을 상상하고 표현한다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","quizlet.com","whatquiz.co.kr"]},{"c":"2즐03-01","b":2,"s":"즐","a":3,"n":1,"t":"하루를 건강하고 활기차게 지낸다.","v":"A","src":["m.blog.naver.com","quizlet.com","whatquiz.co.kr"]},{"c":"2즐03-02","b":2,"s":"즐","a":3,"n":2,"t":"자연의 변화를 느끼며 놀이한다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐03-03","b":2,"s":"즐","a":3,"n":3,"t":"전통문화를 새롭게 표현한다.","v":"A","src":["m.blog.naver.com","quizlet.com","whatquiz.co.kr"]},{"c":"2즐03-04","b":2,"s":"즐","a":3,"n":4,"t":"안전과 안녕을 위한 아동의 권리가 있음을 알고 누린다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐04-01","b":2,"s":"즐","a":4,"n":1,"t":"주변의 물건을 활용하여 놀잇감을 만든다.","v":"A","src":["m.blog.naver.com"]},{"c":"2즐04-02","b":2,"s":"즐","a":4,"n":2,"t":"자유롭게 상상하며 놀이한다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","quizlet.com","whatquiz.co.kr"]},{"c":"2즐04-03","b":2,"s":"즐","a":4,"n":3,"t":"생각이나 느낌을 살려 전시나 공연 활동을 한다.","v":"A","src":["krivet.re.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2즐04-04","b":2,"s":"즐","a":4,"n":4,"t":"기억에 남는 경험을 떠올리며 의미를 부여한다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국01-01","b":2,"s":"국","a":1,"n":1,"t":"중요한 내용이나 일이 일어난 순서를 고려하며 듣고 말한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국01-02","b":2,"s":"국","a":1,"n":2,"t":"바르고 고운 말로 서로의 감정을 나누며 듣고 말한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국01-03","b":2,"s":"국","a":1,"n":3,"t":"상대의 말을 집중하여 듣고 말차례를 지키며 대화한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국01-04","b":2,"s":"국","a":1,"n":4,"t":"자신의 경험이나 생각을 바른 자세로 발표한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국01-05","b":2,"s":"국","a":1,"n":5,"t":"듣기와 말하기에 관심과 흥미를 가진다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국02-01","b":2,"s":"국","a":2,"n":1,"t":"글자, 단어, 문장, 짧은 글을 정확하게 소리 내어 읽는다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국02-02","b":2,"s":"국","a":2,"n":2,"t":"의미가 잘 드러나도록 문장과 짧은 글을 알맞게 띄어 읽는다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국02-03","b":2,"s":"국","a":2,"n":3,"t":"글을 읽고 중심 내용을 확인한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국02-04","b":2,"s":"국","a":2,"n":4,"t":"인물의 마음이나 생각을 짐작하고 이를 자신과 비교하며 글을 읽는다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국02-05","b":2,"s":"국","a":2,"n":5,"t":"읽기에 흥미를 가지고 즐겨 읽는 태도를 지닌다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"2국03-01","b":2,"s":"국","a":3,"n":1,"t":"글자와 단어를 바르게 쓴다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"2국03-02","b":2,"s":"국","a":3,"n":2,"t":"쓰기에 흥미를 가지며 자신의 생각이나 느낌을 문장으로 표현한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국03-03","b":2,"s":"국","a":3,"n":3,"t":"주변 소재에 대해 소개하는 글을 쓴다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국03-04","b":2,"s":"국","a":3,"n":4,"t":"겪은 일을 표현하는 글을 자유롭게 쓰고, 쓴 글을 함께 읽고 생각이나 느낌을 나눈다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국04-01","b":2,"s":"국","a":4,"n":1,"t":"한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국04-02","b":2,"s":"국","a":4,"n":2,"t":"소리와 표기가 다를 수 있음을 알고 단어를 바르게 읽고 쓴다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국04-03","b":2,"s":"국","a":4,"n":3,"t":"문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"2국05-01","b":2,"s":"국","a":5,"n":1,"t":"말놀이, 낭송 등을 통해 말의 재미와 즐거움을 느낀다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국05-02","b":2,"s":"국","a":5,"n":2,"t":"작품을 듣거나 읽으면서 느끼거나 생각한 점을 말한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국05-03","b":2,"s":"국","a":5,"n":3,"t":"작품 속 인물의 모습, 행동, 마음을 상상하여 시, 노래, 이야기, 그림 등으로 표현한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국05-04","b":2,"s":"국","a":5,"n":4,"t":"시나 노래, 이야기에 흥미를 가진다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국06-01","b":2,"s":"국","a":6,"n":1,"t":"일상의 다양한 매체와 매체 자료에 흥미와 관심을 가진다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"2국06-02","b":2,"s":"국","a":6,"n":2,"t":"일상의 경험과 생각을 친숙한 매체로 표현한다.","v":"A","src":["m.blog.naver.com"]},{"c":"2수01-01","b":2,"s":"수","a":1,"n":1,"t":"수의 필요성을 인식하면서 0과 100까지의 수 개념을 이해하고, 수를 세고 읽고 쓸 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-02","b":2,"s":"수","a":1,"n":2,"t":"일, 십, 백, 천의 자릿값과 위치적 기수법을 이해하고, 네 자리 이하의 수를 읽고 쓸 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"2수01-03","b":2,"s":"수","a":1,"n":3,"t":"네 자리 이하의 수의 범위에서 수의 계열을 이해하고, 수의 크기를 비교할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-04","b":2,"s":"수","a":1,"n":4,"t":"하나의 수를 두 수로 분해하고 두 수를 하나의 수로 합성하는 활동을 통하여 수 감각을 기른다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-05","b":2,"s":"수","a":1,"n":5,"t":"덧셈과 뺄셈이 이루어지는 실생활 상황과 연결하여 덧셈과 뺄셈의 의미를 이해한다.","v":"A","src":["blog.naver.com","emyong.kr"]},{"c":"2수01-06","b":2,"s":"수","a":1,"n":6,"t":"두 자리 수의 범위에서 덧셈과 뺄셈의 계산 원리를 이해하고 그 계산을 할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-07","b":2,"s":"수","a":1,"n":7,"t":"덧셈과 뺄셈의 관계를 이해한다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-08","b":2,"s":"수","a":1,"n":8,"t":"두 자리 수의 범위에서 세 수의 덧셈과 뺄셈을 할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-09","b":2,"s":"수","a":1,"n":9,"t":"□가 사용된 덧셈식과 뺄셈식을 만들고, □의 값을 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"2수01-10","b":2,"s":"수","a":1,"n":10,"t":"곱셈이 이루어지는 실생활 상황과 연결하여 곱셈의 의미를 이해한다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수01-11","b":2,"s":"수","a":1,"n":11,"t":"곱셈구구를 이해하고, 한 자리 수의 곱셈을 할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수02-01","b":2,"s":"수","a":2,"n":1,"t":"물체, 무늬, 수 등의 배열에서 규칙을 찾아 여러 가지 방법으로 표현할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수02-02","b":2,"s":"수","a":2,"n":2,"t":"자신이 정한 규칙에 따라 물체, 무늬, 수 등을 배열할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-01","b":2,"s":"수","a":3,"n":1,"t":"교실 및 생활 주변에서 여러 가지 물건을 관찰하여 직육면체, 원기둥, 구의 모양을 찾고, 이를 이용하여 여러 가지 모양을 만들 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-02","b":2,"s":"수","a":3,"n":2,"t":"쌓기나무를 이용하여 여러 가지 입체도형의 모양을 만들고, 그 모양에 대해 위치나 방향을 이용하여 말할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"2수03-03","b":2,"s":"수","a":3,"n":3,"t":"교실 및 생활 주변에서 여러 가지 물건을 관찰하여 삼각형, 사각형, 원의 모양을 찾고, 이를 이용하여 여러 가지 모양을 만들 수 있다.","v":"A","src":["blog.naver.com","lessonflow.page"]},{"c":"2수03-04","b":2,"s":"수","a":3,"n":4,"t":"삼각형, 사각형, 원을 직관적으로 이해하고, 그 모양을 그릴 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-05","b":2,"s":"수","a":3,"n":5,"t":"삼각형, 사각형에서 각각의 공통점을 찾아 말할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-06","b":2,"s":"수","a":3,"n":6,"t":"구체물의 길이, 들이, 무게, 넓이를 비교하여 각각 ‘길다, 짧다’, ‘많다, 적다’, ‘무겁다, 가볍다’, ‘넓다, 좁다’ 등을 구별하여 말할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-07","b":2,"s":"수","a":3,"n":7,"t":"시계를 보고 시각을 ‘몇 시 몇 분’까지 읽을 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-08","b":2,"s":"수","a":3,"n":8,"t":"1시간과 1분의 관계를 이해하고, 시간을 ‘시간’, ‘분’으로 표현할 수 있다.","v":"A","src":["lessonflow.page"]},{"c":"2수03-09","b":2,"s":"수","a":3,"n":9,"t":"실생활 문제 상황과 연결하여 1분, 1시간, 1일, 1주일, 1개월, 1년 사이의 관계를 이해한다.","v":"A","src":["blog.naver.com","emyong.kr"]},{"c":"2수03-10","b":2,"s":"수","a":3,"n":10,"t":"길이 단위 1cm와 1m를 알고, 이를 이용하여 주변 사물의 길이를 측정할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-11","b":2,"s":"수","a":3,"n":11,"t":"1m와 1cm의 관계를 이해하고, 길이를 ‘몇 m 몇 cm’와 ‘몇 cm’로 표현할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-12","b":2,"s":"수","a":3,"n":12,"t":"여러 가지 물건의 길이를 어림하고, 길이에 대한 양감을 기른다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수03-13","b":2,"s":"수","a":3,"n":13,"t":"실생활 문제 상황과 연결하여 길이의 덧셈과 뺄셈을 할 수 있다.","v":"A","src":["blog.naver.com","lessonflow.page"]},{"c":"2수04-01","b":2,"s":"수","a":4,"n":1,"t":"여러 가지 사물을 정해진 기준 또는 자신이 정한 기준으로 분류하여 개수를 세어 보고, 기준에 따른 결과를 말할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수04-02","b":2,"s":"수","a":4,"n":2,"t":"자료를 분류하여 표로 나타내고, 자료를 표로 나타내면 편리한 점을 말할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"2수04-03","b":2,"s":"수","a":4,"n":3,"t":"자료를 분류하여 ○, ×, / 등을 이용한 그래프로 나타내고, 자료를 그래프로 나타내면 편리한 점을 말할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"4국01-01","b":4,"s":"국","a":1,"n":1,"t":"중요한 내용과 주제를 파악하며 듣고 그 내용을 요약한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국01-02","b":4,"s":"국","a":1,"n":2,"t":"원인과 결과의 관계를 고려하여 내용을 예측하며 듣고 말한다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국01-03","b":4,"s":"국","a":1,"n":3,"t":"상황에 적절한 준언어･비언어적 표현을 활용하여 듣고 말한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","ncic.re.kr","whatquiz.co.kr"]},{"c":"4국01-04","b":4,"s":"국","a":1,"n":4,"t":"상황과 상대의 입장을 이해하고 예의를 지키며 대화한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","ncic.re.kr","whatquiz.co.kr"]},{"c":"4국01-05","b":4,"s":"국","a":1,"n":5,"t":"목적과 주제에 알맞게 자료를 정리하여 자신감 있게 발표한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","ncic.re.kr","whatquiz.co.kr"]},{"c":"4국01-06","b":4,"s":"국","a":1,"n":6,"t":"주제에 적절한 의견과 이유를 제시하고 서로의 생각을 교환하며 토의한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국02-01","b":4,"s":"국","a":2,"n":1,"t":"글의 의미를 파악하며 유창하게 글을 읽는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국02-02","b":4,"s":"국","a":2,"n":2,"t":"문단과 글에서 중심 생각을 파악하고 내용을 간추린다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국02-03","b":4,"s":"국","a":2,"n":3,"t":"질문을 활용하여 글을 예측하며 읽고 자신의 읽기 과정을 점검한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국02-04","b":4,"s":"국","a":2,"n":4,"t":"글에 나타난 사실과 의견을 구분하고 필자와 자신의 의견을 비교한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국02-05","b":4,"s":"국","a":2,"n":5,"t":"글이나 자료의 출처가 믿을 만한지 판단한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국02-06","b":4,"s":"국","a":2,"n":6,"t":"바람직한 읽기 습관을 형성하고 읽기에 대한 자신감을 기른다.","v":"A","src":["m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국03-01","b":4,"s":"국","a":3,"n":1,"t":"중심 문장과 뒷받침 문장을 갖추어 문단을 쓴다.","v":"A","src":["m.blog.naver.com"]},{"c":"4국03-02","b":4,"s":"국","a":3,"n":2,"t":"절차와 결과가 드러나게 정확한 표현으로 보고하는 글을 쓴다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국03-03","b":4,"s":"국","a":3,"n":3,"t":"대상에 대한 자신의 의견과 그렇게 생각한 이유가 드러나게 글을 쓴다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국03-04","b":4,"s":"국","a":3,"n":4,"t":"목적과 주제를 고려하여 독자에게 마음을 전하는 글을 쓴다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국03-05","b":4,"s":"국","a":3,"n":5,"t":"자신의 쓰기 과정을 점검하며 쓰기에 자신감을 갖는다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국04-01","b":4,"s":"국","a":4,"n":1,"t":"단어와 단어 간의 의미 관계를 파악한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국04-02","b":4,"s":"국","a":4,"n":2,"t":"단어를 분류하고 국어사전을 활용하여 능동적인 국어 활동을 한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국04-03","b":4,"s":"국","a":4,"n":3,"t":"기본적인 문장의 짜임을 이해하고 적절하게 사용한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국04-04","b":4,"s":"국","a":4,"n":4,"t":"글과 담화에 쓰인 높임 표현과 지시･접속 표현을 이해하고 상황에 맞게 표현한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"4국04-05","b":4,"s":"국","a":4,"n":5,"t":"언어가 의사소통과 관계 형성의 수단임을 이해하고 국어를 소중히 여기는 태도를 지닌다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국05-01","b":4,"s":"국","a":5,"n":1,"t":"인물과 이야기의 흐름을 중심으로 작품을 감상한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국05-02","b":4,"s":"국","a":5,"n":2,"t":"자신의 경험을 바탕으로 작품 속 세계와 현실 세계를 비교하여 작품을 감상한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국05-03","b":4,"s":"국","a":5,"n":3,"t":"작품을 듣거나 읽고 마음에 드는 작품을 소개한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국05-04","b":4,"s":"국","a":5,"n":4,"t":"감각적 표현에 유의하여 작품을 감상하고, 감각적 표현을 활용하여 자신의 생각이나 감정을 표현한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국05-05","b":4,"s":"국","a":5,"n":5,"t":"재미나 감동을 느끼며 작품을 즐겨 감상하는 태도를 지닌다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4국06-01","b":4,"s":"국","a":6,"n":1,"t":"인터넷에서 학습에 필요한 다양한 자료를 탐색하고 목적에 맞게 자료를 선택한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국06-02","b":4,"s":"국","a":6,"n":2,"t":"매체를 활용하여 간단한 발표 자료를 만든다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4국06-03","b":4,"s":"국","a":6,"n":3,"t":"매체 소통 윤리를 고려하여 매체 자료를 활용하고 공유한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-01","b":4,"s":"수","a":1,"n":1,"t":"큰 수의 필요성을 인식하면서 10000 이상의 큰 수에 대한 자릿값과 위치적 기수법을 이해하고, 수를 읽고 쓸 수 있다.","v":"A","src":["emyong.kr"]},{"c":"4수01-02","b":4,"s":"수","a":1,"n":2,"t":"다섯 자리 이상의 수의 범위에서 수의 계열을 이해하고, 수의 크기를 비교하며 그 방법을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-03","b":4,"s":"수","a":1,"n":3,"t":"세 자리 수의 덧셈과 뺄셈의 계산 원리를 이해하고 그 계산을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-04","b":4,"s":"수","a":1,"n":4,"t":"곱하는 수가 한 자리 수 또는 두 자리 수인 곱셈의 계산 원리를 이해하고 그 계산을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-05","b":4,"s":"수","a":1,"n":5,"t":"나눗셈이 이루어지는 실생활 상황과 연결하여 나눗셈의 의미를 알고, 곱셈과 나눗셈의 관계를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-06","b":4,"s":"수","a":1,"n":6,"t":"나누는 수가 한 자리 수인 나눗셈의 계산 원리를 이해하고 그 계산을 할 수 있으며, 나눗셈에서 몫과 나머지의 의미를 안다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-07","b":4,"s":"수","a":1,"n":7,"t":"나누는 수가 두 자리 수인 나눗셈의 계산 원리를 이해하고 그 계산을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-08","b":4,"s":"수","a":1,"n":8,"t":"자연수의 덧셈, 뺄셈, 곱셈, 나눗셈과 관련한 여러 가지 상황에서 어림셈을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-09","b":4,"s":"수","a":1,"n":9,"t":"양의 등분할을 통하여 분수의 필요성을 인식하고, 분수를 이해하고 읽고 쓸 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4수01-10","b":4,"s":"수","a":1,"n":10,"t":"단위분수, 진분수, 가분수, 대분수를 알고, 그 관계를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수01-11","b":4,"s":"수","a":1,"n":11,"t":"분모가 같은 분수끼리, 단위분수끼리 크기를 비교하고 그 방법을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수01-12","b":4,"s":"수","a":1,"n":12,"t":"분모가 10인 진분수와 연결하여 소수 한 자리 수를 이해하고 읽고 쓸 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수01-13","b":4,"s":"수","a":1,"n":13,"t":"자릿값의 원리를 바탕으로 소수 두 자리 수와 소수 세 자리 수를 이해하고 읽고 쓸 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수01-14","b":4,"s":"수","a":1,"n":14,"t":"소수의 크기를 비교하고 그 방법을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수01-15","b":4,"s":"수","a":1,"n":15,"t":"분모가 같은 분수의 덧셈과 뺄셈의 계산 원리를 이해하고 그 계산을 할 수 있다.","v":"A","src":["emyong.kr"]},{"c":"4수01-16","b":4,"s":"수","a":1,"n":16,"t":"소수 두 자리 수의 범위에서 소수의 덧셈과 뺄셈의 계산 원리를 이해하고 그 계산을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수02-01","b":4,"s":"수","a":2,"n":1,"t":"다양한 변화 규칙을 찾아 설명하고, 그 규칙을 수나 식으로 나타낼 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수02-02","b":4,"s":"수","a":2,"n":2,"t":"계산식의 배열에서 규칙을 찾고, 계산 결과를 추측할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수02-03","b":4,"s":"수","a":2,"n":3,"t":"등호를 사용하여 크기가 같은 두 양의 관계를 식으로 나타낼 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-01","b":4,"s":"수","a":3,"n":1,"t":"직선, 선분, 반직선을 이해하고 구별할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-02","b":4,"s":"수","a":3,"n":2,"t":"각과 직각을 이해하고, 직각과 비교하는 활동을 통하여 예각과 둔각을 구별할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-03","b":4,"s":"수","a":3,"n":3,"t":"직선의 수직 관계와 평행 관계를 이해한다.","v":"A","src":["emyong.kr"]},{"c":"4수03-04","b":4,"s":"수","a":3,"n":4,"t":"구체물이나 평면도형의 밀기, 뒤집기, 돌리기 활동을 통하여 그 변화를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-05","b":4,"s":"수","a":3,"n":5,"t":"평면에서 점의 이동에 대해 위치와 방향을 이용하여 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-06","b":4,"s":"수","a":3,"n":6,"t":"원의 중심, 반지름, 지름을 이해하고, 그 성질을 안다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-07","b":4,"s":"수","a":3,"n":7,"t":"컴퍼스를 이용하여 여러 가지 크기의 원을 그릴 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-08","b":4,"s":"수","a":3,"n":8,"t":"여러 가지 모양의 삼각형에 대한 분류 활동을 통하여 이등변삼각형, 정삼각형을 이해하고, 그 성질을 탐구하고 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-09","b":4,"s":"수","a":3,"n":9,"t":"여러 가지 모양의 삼각형에 대한 분류 활동을 통하여 직각삼각형, 예각삼각형, 둔각삼각형을 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-10","b":4,"s":"수","a":3,"n":10,"t":"여러 가지 모양의 사각형에 대한 분류 활동을 통하여 직사각형, 정사각형, 사다리꼴, 평행사변형, 마름모를 이해하고, 그 성질을 탐구하고 설명할 수 있다.","v":"B","src":["lessonflow.page"]},{"c":"4수03-11","b":4,"s":"수","a":3,"n":11,"t":"다각형과 정다각형을 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-12","b":4,"s":"수","a":3,"n":12,"t":"주어진 도형을 이용하여 여러 가지 모양을 만들거나 채우고 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-13","b":4,"s":"수","a":3,"n":13,"t":"1분과 1초의 관계를 이해하고, 초 단위까지 시각을 읽을 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-14","b":4,"s":"수","a":3,"n":14,"t":"실생활 문제 상황과 연결하여 초 단위까지의 시간의 덧셈과 뺄셈을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-15","b":4,"s":"수","a":3,"n":15,"t":"길이 단위 1mm와 1km를 알고, 이를 이용하여 길이를 측정하고 어림하며 수학의 유용성을 인식할 수 있다.","v":"A","src":["lessonflow.page"]},{"c":"4수03-16","b":4,"s":"수","a":3,"n":16,"t":"1cm와 1mm, 1km와 1m의 관계를 이해하고, 길이를 ‘몇 cm 몇 mm’와 ‘몇 mm’, ‘몇 km 몇 m’와 ‘몇 m’로 다양하게 표현할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-17","b":4,"s":"수","a":3,"n":17,"t":"들이 단위 1L와 1mL를 알고, 이를 이용하여 들이를 측정하고 어림하며 수학의 유용성을 인식할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-18","b":4,"s":"수","a":3,"n":18,"t":"1L와 1mL의 관계를 이해하고, 들이를 ‘몇 L 몇 mL’와 ‘몇 mL’로 표현할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-19","b":4,"s":"수","a":3,"n":19,"t":"실생활 문제 상황과 연결하여 들이의 덧셈과 뺄셈을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-20","b":4,"s":"수","a":3,"n":20,"t":"실생활에서 무게를 나타낼 때 사용하는 단위 1g과 1kg을 알고, 이를 이용하여 무게를 측정하고 어림하며 수학의 유용성을 인식할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-21","b":4,"s":"수","a":3,"n":21,"t":"1kg과 1g의 관계를 이해하고, 무게를 ‘몇 kg 몇 g’과 ‘몇 g’으로 표현할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-22","b":4,"s":"수","a":3,"n":22,"t":"실생활에서 무게를 나타낼 때 사용하는 단위 1t을 알고, 1t과 1kg의 관계를 이해한다.","v":"A","src":["emyong.kr"]},{"c":"4수03-23","b":4,"s":"수","a":3,"n":23,"t":"실생활 문제 상황과 연결하여 무게의 덧셈과 뺄셈을 할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-24","b":4,"s":"수","a":3,"n":24,"t":"각의 크기의 단위인 1도 (°)를 알고, 각도기를 이용하여 각의 크기를 측정하고 어림할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수03-25","b":4,"s":"수","a":3,"n":25,"t":"여러 가지 방법으로 삼각형과 사각형의 내각의 크기의 합을 추론하고, 자신의 추론 과정을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수04-01","b":4,"s":"수","a":4,"n":1,"t":"자료를 수집하여 그림그래프나 막대그래프로 나타내고 해석할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수04-02","b":4,"s":"수","a":4,"n":2,"t":"자료를 수집하여 꺾은선그래프로 나타내고 해석할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4수04-03","b":4,"s":"수","a":4,"n":3,"t":"탐구 문제를 해결하기 위해 자료를 수집, 정리하여 막대그래프나 꺾은선그래프로 나타내고 해석할 수 있다.","v":"A","src":["emyong.kr"]},{"c":"4사01-01","b":4,"s":"사","a":1,"n":1,"t":"주변 여러 장소에서의 경험과 느낌을 다양한 방식으로 표현하고, 장소감을 나누며 서로 존중하는 태도를 지닌다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사01-02","b":4,"s":"사","a":1,"n":2,"t":"주변의 여러 장소를 살펴보고, 우리가 사는 곳을 더 살기 좋은 곳으로 만드는 방안을 탐색한다.","v":"A","src":["lessonflow.page"]},{"c":"4사02-01","b":4,"s":"사","a":2,"n":1,"t":"일상 속에서 시간의 흐름을 경험할 수 있는 사례를 살펴보고, 이를 바탕으로 역사의 시간 개념을 이해한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사02-02","b":4,"s":"사","a":2,"n":2,"t":"오래된 물건이나 자료들을 주변에서 찾아보고, 이를 통해 과거의 모습을 살펴볼 수 있음을 이해한다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"4사02-03","b":4,"s":"사","a":2,"n":3,"t":"지역의 변화상을 보여주는 역사 자료를 분석하여 지역 사람들의 달라진 생활 모습을 파악한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사03-01","b":4,"s":"사","a":3,"n":1,"t":"최근 사회 변화의 양상과 특징을 파악하고, 그로 인해 나타난 생활모습의 변화를 탐색한다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"4사03-02","b":4,"s":"사","a":3,"n":2,"t":"우리 사회에 다양한 문화가 확산되면서 나타나는 긍정적 효과와 문제를 분석하고, 나와 다른 사람이나 집단의 문화를 존중하는 태도를 기른다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사04-01","b":4,"s":"사","a":4,"n":1,"t":"옛날 풍습에 대해 알아보고, 오늘날과 비교하여 변화상을 파악한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4사04-02","b":4,"s":"사","a":4,"n":2,"t":"옛날부터 오늘날까지 교통의 변화에 따른 이동과 생활 모습의 변화를 이해한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사04-03","b":4,"s":"사","a":4,"n":3,"t":"옛날부터 오늘날까지 통신수단의 변화에 따른 정보 교류와 의사소통 방식의 변화를 설명한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사05-01","b":4,"s":"사","a":5,"n":1,"t":"우리 지역을 표현한 다양한 종류의 지도를 찾아보고, 지도의 요소를 이해한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사05-02","b":4,"s":"사","a":5,"n":2,"t":"지도에서 우리 지역의 위치를 파악하고, 우리 지역의 지리 정보를 탐색한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사06-01","b":4,"s":"사","a":6,"n":1,"t":"지역의 문화유산을 통해 문화유산의 의미와 유형을 알아보고, 문화유산의 가치를 탐색한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사06-02","b":4,"s":"사","a":6,"n":2,"t":"지역의 박물관, 기념관, 유적지 등을 체험하고 지역의 역사를 이해한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사07-01","b":4,"s":"사","a":7,"n":1,"t":"자원의 희소성으로 인해 경제활동에서 선택의 문제가 발생함을 이해하고, 경제활동에서 합리적 선택의 방법을 탐색한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사07-02","b":4,"s":"사","a":7,"n":2,"t":"생산과 소비 활동을 파악하고, 인적⋅물적 교류의 사례를 통해 각 지역 및 사람들이 상호의존 관계를 맺고 있음을 탐색한다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사08-01","b":4,"s":"사","a":8,"n":1,"t":"학교 자치 사례를 통하여 민주주의의 의미를 이해하고, 학교생활에서 민주주의를 실천하는 능력을 기른다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"4사08-02","b":4,"s":"사","a":8,"n":2,"t":"지역에서 이루어지는 민주주의 사례를 통해 주민 자치와 주민 참여의 중요성을 파악하고, 지역 사회의 문제 해결에 참여하는 태도를 기른다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"4사09-01","b":4,"s":"사","a":9,"n":1,"t":"생활 주변에서 찾을 수 있는 여러 가지 문제를 파악하고, 그 문제를 합리적으로 해결하는 능력을 기른다.","v":"A","src":["academiz.co.kr"]},{"c":"4사09-02","b":4,"s":"사","a":9,"n":2,"t":"지역의 자연환경, 역사, 문화, 생산물 등을 알리려는 지역사회의 노력을 알고 관심을 갖는다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"4사10-01","b":4,"s":"사","a":10,"n":1,"t":"여러 지역의 자연환경과 인문환경의 특징을 살펴보고, 환경의 이용과 개발에 따른 변화를 탐구한다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"4사10-02","b":4,"s":"사","a":10,"n":2,"t":"사례에서 도시의 인구, 교통, 산업 등의 특징을 탐구하고, 도시에서의 삶의 모습을 이해한다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"4도01-01","b":4,"s":"도","a":1,"n":1,"t":"자신의 감정을 소중히 여기며 존중하는 태도를 바탕으로 내가 누구인가를 탐구한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도01-02","b":4,"s":"도","a":1,"n":2,"t":"정직의 의미를 알고 모범적인 사례를 탐색하여 바르게 행동하려는 태도를 기른다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"4도01-03","b":4,"s":"도","a":1,"n":3,"t":"성실한 생활의 모범 사례를 탐색하고 시간 관리를 위한 생활을 계획하여 지속적인 자기 성장을 모색한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4도01-04","b":4,"s":"도","a":1,"n":4,"t":"다른 사람의 관점을 수용할 수 있는지를 도덕적으로 검토하고 도덕규범을 내면화하여 도덕적으로 행동할 수 있는 자세를 기른다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도02-01","b":4,"s":"도","a":2,"n":1,"t":"효, 우애의 의미와 필요성을 명료하게 이해하고 가족의 행복을 위해 할 수 있는 일을 탐색하여 실천 계획을 세운다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4도02-02","b":4,"s":"도","a":2,"n":2,"t":"친구 사이의 배려에 대한 올바른 이해를 바탕으로 일상생활에서 배려에 기반한 도덕적 관계를 맺을 수 있는 방안을 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도02-03","b":4,"s":"도","a":2,"n":3,"t":"공감의 태도가 필요한 이유를 이해하고 도덕적 상상력을 바탕으로 대상과 상황에 따라 감정을 나누는 방법을 탐구하여 실천한다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"4도03-01","b":4,"s":"도","a":3,"n":1,"t":"불공정의 사례를 탐구하고, 일상생활에서 공정의 가치를 추구하는 활동을 통해 실천 의지를 함양한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도03-02","b":4,"s":"도","a":3,"n":2,"t":"디지털 사회에서 발생하는 다양한 문제를 살펴보고, 해결방안을 탐구하여 정보통신 윤리에 대한 민감성을 기른다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도03-03","b":4,"s":"도","a":3,"n":3,"t":"통일의 필요성을 이해하고, 통일 감수성을 길러 바람직한 통일의 방향을 모색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도04-01","b":4,"s":"도","a":4,"n":1,"t":"생명경시 사례를 조사하고 문제해결 방법을 탐구함으로써 생명의 소중함을 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4도04-02","b":4,"s":"도","a":4,"n":2,"t":"인간과 자연이 함께 살아야 하는 이유를 이해하고 공생을 위한 구체적인 실천 계획을 세우며 생태 감수성을 기른다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과01-01","b":4,"s":"과","a":1,"n":1,"t":"일상생활에서 힘과 관련된 현상에 흥미를 갖고, 물체를 밀거나 당길 때 나타나는 현상을 관찰할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과01-02","b":4,"s":"과","a":1,"n":2,"t":"수평잡기 활동을 통해 물체의 무게를 비교할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과01-03","b":4,"s":"과","a":1,"n":3,"t":"무게를 정확히 비교하기 위해서는 저울이 필요함을 알고 저울을 사용해 무게를 비교할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과01-04","b":4,"s":"과","a":1,"n":4,"t":"지레, 빗면과 같은 도구를 이용하면 물체를 들어 올릴 때 드는 힘의 크기가 달라짐을 알고, 도구가 일상생활에서 어떻게 쓰이는지 조사하여 공유할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과02-01","b":4,"s":"과","a":2,"n":1,"t":"여러 가지 동물을 관찰하여 특징에 따라 동물을 분류할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과02-02","b":4,"s":"과","a":2,"n":2,"t":"다양한 환경에 서식하는 동물을 조사하여 동물의 생김새와 생활 방식이 환경과 관련되어 있음을 설명할 수 있다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"4과02-03","b":4,"s":"과","a":2,"n":3,"t":"동물의 특징을 이용하여 일상생활에서 활용할 수 있는 생활용품을 설계하여 협력적으로 소통할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과03-01","b":4,"s":"과","a":3,"n":1,"t":"여러 가지 식물을 관찰하여 특징에 따라 식물을 분류할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과03-02","b":4,"s":"과","a":3,"n":2,"t":"다양한 환경에 서식하는 식물을 조사하여 식물의 생김새와 생활 방식이 환경과 관련되어 있음을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과03-03","b":4,"s":"과","a":3,"n":3,"t":"식물의 특징을 이용하여 일상생활에서 활용할 수 있는 생활용품을 설계하여 협력적으로 소통할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4과04-01","b":4,"s":"과","a":4,"n":1,"t":"동물의 한살이를 직접 관찰하고, 관찰한 내용을 글과 그림으로 표현할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과04-02","b":4,"s":"과","a":4,"n":2,"t":"식물이 자라는 데 필요한 조건을 찾는 실험을 설계하여 수행할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과04-03","b":4,"s":"과","a":4,"n":3,"t":"생물의 한살이 과정을 조사하여 생물에 따라 한살이의 유형이 다양함을 소개하는 자료를 만들어 공유할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과05-01","b":4,"s":"과","a":5,"n":1,"t":"물체를 이루는 여러 가지 물질의 성질을 비교하고, 물질의 종류에 따라 물체를 분류할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과05-02","b":4,"s":"과","a":5,"n":2,"t":"물질의 세 가지 상태인 고체, 액체, 기체의 성질을 관찰하여 비교할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과05-03","b":4,"s":"과","a":5,"n":3,"t":"다양한 물질의 성질을 이용하여 쓰임새 있는 물체를 설계할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과06-01","b":4,"s":"과","a":6,"n":1,"t":"지구가 대기로 둘러싸여 있음을 알고, 지구 표면을 구성하는 육지와 바다의 특징을 비교할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과06-02","b":4,"s":"과","a":6,"n":2,"t":"바닷물의 특징을 육지의 물과 비교하고, 바닷가에서 볼 수 있는 다양한 지형을 조사할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과06-03","b":4,"s":"과","a":6,"n":3,"t":"밀물과 썰물의 차이를 알고, 갯벌의 가치와 보전의 필요성을 설득･홍보할 수 있다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"4과07-01","b":4,"s":"과","a":7,"n":1,"t":"여러 가지 물체를 이용하여 소리를 내보고 소리가 나는 물체는 떨림이 있음을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과07-02","b":4,"s":"과","a":7,"n":2,"t":"큰 소리와 작은 소리, 높은 소리와 낮은 소리를 구분하고 세기와 높낮이가 다른 소리를 낼 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과07-03","b":4,"s":"과","a":7,"n":3,"t":"여러 가지 물질을 통하여 소리가 전달되는 것을 관찰하고, 소음을 줄이는 방법을 찾아 일상생활에서 실천할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과08-01","b":4,"s":"과","a":8,"n":1,"t":"생활 속 감염병의 사례를 알고, 다양한 질병과 그 위험성에 대해 토의할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4과08-02","b":4,"s":"과","a":8,"n":2,"t":"감염병으로부터 안전한 사회에 관심을 가지고, 여러 감염 과정을 통해 생활 습관과 감염병 유행과의 연관성을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과08-03","b":4,"s":"과","a":8,"n":3,"t":"건강한 생활을 위해 필요한 감염병 예방 수칙을 공유하고, 생활 속에서 실천할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과09-01","b":4,"s":"과","a":9,"n":1,"t":"자석과 여러 가지 물체를 가까이했을 때 나타나는 현상을 관찰하고, 자석과 자석에 붙는 물체 사이에 작용하는 힘의 특징을 말할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과09-02","b":4,"s":"과","a":9,"n":2,"t":"자석과 자석을 가까이했을 때 나타나는 현상을 관찰하여 그 특징을 자석의 극과 관련지어 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과09-03","b":4,"s":"과","a":9,"n":3,"t":"자석을 이용하여 일상생활을 편리하게 하는 장치를 설계할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과10-01","b":4,"s":"과","a":10,"n":1,"t":"물이 세 가지 상태로 변할 수 있음을 알고, 우리 주변에서 예를 찾을 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과10-02","b":4,"s":"과","a":10,"n":2,"t":"물이 얼 때, 얼음이 녹을 때, 물이 증발할 때와 끓을 때, 수증기가 응결할 때의 변화를 관찰할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과10-03","b":4,"s":"과","a":10,"n":3,"t":"물의 상태 변화를 이용하여 물을 얻을 수 있는 장치를 설계하고 만들 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과11-01","b":4,"s":"과","a":11,"n":1,"t":"흐르는 물의 작용과 강 주변 지형의 특징을 관련지을 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과11-02","b":4,"s":"과","a":11,"n":2,"t":"화산의 의미와 화산 활동으로 나오는 물질을 알고, 화산 활동을 모형으로 표현할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과11-03","b":4,"s":"과","a":11,"n":3,"t":"화성암을 관찰하고 분류할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과11-04","b":4,"s":"과","a":11,"n":4,"t":"화산 활동과 지진이 우리 생활에 미치는 영향을 조사하여, 대처 방법을 실천할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과12-01","b":4,"s":"과","a":12,"n":1,"t":"균류·원생생물·세균을 관찰하여 특징과 사는 곳을 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과12-02","b":4,"s":"과","a":12,"n":2,"t":"균류·원생생물·세균이 우리 생활에 미치는 영향을 조사하여 발표할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4과12-03","b":4,"s":"과","a":12,"n":3,"t":"우리 생활에 생명과학이 이용되는 사례를 소개하는 자료를 만들어 공유할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과13-01","b":4,"s":"과","a":13,"n":1,"t":"달의 모양과 표면, 달의 위상변화를 관찰하여 밤하늘 관찰에 흥미를 가질 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과13-02","b":4,"s":"과","a":13,"n":2,"t":"태양계 구성원을 알고, 태양과 행성을 조사할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과13-03","b":4,"s":"과","a":13,"n":3,"t":"별의 정의를 알고, 북극성 주변의 별자리를 관찰할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과14-01","b":4,"s":"과","a":14,"n":1,"t":"생태계의 구성 요소를 조사하여 생물 요소와 비생물 요소로 분류할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과14-02","b":4,"s":"과","a":14,"n":2,"t":"생물 요소들의 먹고 먹히는 관계를 조사하여 먹이그물로 표현할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과14-03","b":4,"s":"과","a":14,"n":3,"t":"인간 활동이 생태계에 미치는 영향을 조사하고, 생태계 보전을 위해 우리가 할 수 있는 일을 토의하여 실천할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과15-01","b":4,"s":"과","a":15,"n":1,"t":"실험을 통해 기체가 무게가 있음을 설명할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과15-02","b":4,"s":"과","a":15,"n":2,"t":"온도나 압력에 따라 기체의 부피가 달라지는 현상을 관찰하고, 우리 주변에서 예를 찾을 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과15-03","b":4,"s":"과","a":15,"n":3,"t":"일상생활에서 이용되는 기체의 종류와 성질을 조사하고, 여러 가지 기체에 대해 흥미를 느낄 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과15-04","b":4,"s":"과","a":15,"n":4,"t":"기체의 성질을 이용하여 작동시킬 수 있는 장치를 설계하고 만들 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과16-01","b":4,"s":"과","a":16,"n":1,"t":"기후변화 현상의 예를 알고, 기후변화가 인간의 활동과 관련되어 있음을 토의할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4과16-02","b":4,"s":"과","a":16,"n":2,"t":"기후변화의 심각성에 관심을 가지고, 기후변화가 우리 생활과 환경에 미치는 영향을 설명할 수 있다.","v":"A","src":["whatquiz.co.kr"]},{"c":"4과16-03","b":4,"s":"과","a":16,"n":3,"t":"기후변화 대응 방법을 조사하고, 생활 속에서 기후변화 대응 방법을 실천할 수 있다.","v":"A","src":["whatquiz.co.kr"]},{"c":"4체01-01","b":4,"s":"체","a":1,"n":1,"t":"운동과 체력의 의미를 이해하고 관계를 파악한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체01-02","b":4,"s":"체","a":1,"n":2,"t":"기본 체력 운동의 방법과 절차를 익히며 자신의 수준에 맞는 운동을 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체01-03","b":4,"s":"체","a":1,"n":3,"t":"운동과 건강의 의미를 이해하고 관계를 파악한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체01-04","b":4,"s":"체","a":1,"n":4,"t":"건강을 위한 바른 생활 습관을 이해하고 생활 속에서 규칙적으로 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체01-05","b":4,"s":"체","a":1,"n":5,"t":"자신의 신체적 특징을 긍정적으로 인식하고 운동 계획을 세워 안전하게 활동한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"4체01-06","b":4,"s":"체","a":1,"n":6,"t":"운동과 건강한 생활 습관 형성에 관심을 갖고 적극적으로 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-01","b":4,"s":"체","a":2,"n":1,"t":"스포츠의 의미와 유형을 파악한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-02","b":4,"s":"체","a":2,"n":2,"t":"기본 움직임 기술의 의미와 종류를 이해하고 스포츠와의 관계를 파악한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-03","b":4,"s":"체","a":2,"n":3,"t":"움직임 요소에 따른 기본 움직임 기술의 수행 방법을 파악하고 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-04","b":4,"s":"체","a":2,"n":4,"t":"기본 움직임 기술을 연결한 복합적인 움직임 기술을 파악하고 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-05","b":4,"s":"체","a":2,"n":5,"t":"기술형 스포츠에 적합한 기본 움직임 기술을 파악하고 시도한다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"4체02-06","b":4,"s":"체","a":2,"n":6,"t":"전략형 스포츠에 적합한 기본 움직임 기술을 파악하고 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-07","b":4,"s":"체","a":2,"n":7,"t":"생태형 스포츠에 적합한 기본 움직임 기술을 파악하고 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-08","b":4,"s":"체","a":2,"n":8,"t":"움직임 기술 수행에 자신감을 갖고 적극적으로 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-09","b":4,"s":"체","a":2,"n":9,"t":"게임 활동에 최선을 다하고 규칙을 지킨다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체02-10","b":4,"s":"체","a":2,"n":10,"t":"다양한 스포츠 환경에 개방적인 태도를 갖고 적극적이고 안전하게 스포츠 활동에 참여한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-01","b":4,"s":"체","a":3,"n":1,"t":"표현 활동의 의미와 기본 움직임 기술과의 관계를 파악한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-02","b":4,"s":"체","a":3,"n":2,"t":"움직임 요소에 따른 기본 움직임 기술의 표현 방법을 파악하고 시도한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-03","b":4,"s":"체","a":3,"n":3,"t":"기본 움직임 기술을 활용하여 사물이나 자연을 모방하여 표현한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-04","b":4,"s":"체","a":3,"n":4,"t":"기본 움직임 기술을 활용하여 느낌이나 생각을 표현한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-05","b":4,"s":"체","a":3,"n":5,"t":"기본 움직임 기술을 리듬에 맞춰 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-06","b":4,"s":"체","a":3,"n":6,"t":"기본 움직임 기술을 도구를 활용하여 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4체03-07","b":4,"s":"체","a":3,"n":7,"t":"움직임의 심미적 표현에 대한 호기심과 감수성을 나타낸다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"4음01-01","b":4,"s":"음","a":1,"n":1,"t":"바른 자세와 주법을 익혀 노래 부르거나 악기로 연주한다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음01-02","b":4,"s":"음","a":1,"n":2,"t":"기초적인 음악 요소를 살려 노래 부르거나 악기로 연주하고 느낌을 이야기한다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음01-03","b":4,"s":"음","a":1,"n":3,"t":"노래와 악기 연주에 어울리는 신체표현이나 놀이를 하며 음악을 즐긴다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음01-04","b":4,"s":"음","a":1,"n":4,"t":"생활 속에서 음악을 경험하며 연주에 관심을 가지고 참여한다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음02-01","b":4,"s":"음","a":2,"n":1,"t":"음악을 듣고 기초적인 음악 요소를 탐색하며 반응한다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음02-02","b":4,"s":"음","a":2,"n":2,"t":"다양한 음악을 듣고 음악적 특징을 발견한다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음02-03","b":4,"s":"음","a":2,"n":3,"t":"다양한 종류의 음악을 듣고 음악의 분위기를 묘사하거나 쓰임을 이야기한다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음02-04","b":4,"s":"음","a":2,"n":4,"t":"생활 속에서 음악을 들으며 느낌과 호기심을 갖고 즐긴다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"4음02-05","b":4,"s":"음","a":2,"n":5,"t":"우리 지역의 음악 문화유산을 찾아 듣고 국악을 즐기는 태도를 갖는다.","v":"A","src":["blog.naver.com","lessonflow.page"]},{"c":"4음03-01","b":4,"s":"음","a":3,"n":1,"t":"느낌과 상상을 즉흥적으로 표현하며 음악에 대한 흥미를 갖는다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"4음03-02","b":4,"s":"음","a":3,"n":2,"t":"악곡의 일부를 바꾸어 표현하고 간단한 악보로 나타낸다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"4음03-03","b":4,"s":"음","a":3,"n":3,"t":"기초적인 음악 요소를 활용하여 소리나 음악으로 표현한다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"4음03-04","b":4,"s":"음","a":3,"n":4,"t":"생활 주변의 소리나 장면을 모방하며 음악의 새로움을 즐기는 태도를 갖는다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"4미01-01","b":4,"s":"미","a":1,"n":1,"t":"자연물과 인공물을 탐색하는 데 다양한 감각을 활용할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미01-02","b":4,"s":"미","a":1,"n":2,"t":"주변 대상을 체험하며 떠오른 느낌과 생각을 다양한 방법으로 나타낼 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미01-03","b":4,"s":"미","a":1,"n":3,"t":"미적 탐색에 호기심을 갖고 참여하며 자신의 감각으로 대상의 특징을 이해할 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미01-04","b":4,"s":"미","a":1,"n":4,"t":"생활 속에서 활용되는 미술에 관심을 가지고 미술의 특징과 역할을 발견할 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미02-01","b":4,"s":"미","a":2,"n":1,"t":"관찰과 상상으로 아이디어를 떠올려 표현 주제를 구체화할 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미02-02","b":4,"s":"미","a":2,"n":2,"t":"기본적인 표현 재료와 용구의 특성을 이해하고 사용 방법을 익힐 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미02-03","b":4,"s":"미","a":2,"n":3,"t":"조형 요소의 특징을 자유롭게 탐색하며 주제 표현에 알맞게 활용할 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미02-04","b":4,"s":"미","a":2,"n":4,"t":"표현 의도를 가지고 작품을 제작하며 자기 작품을 소중히 여길 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미02-05","b":4,"s":"미","a":2,"n":5,"t":"미술과 타 교과를 관련지어 주제를 표현하는데 흥미를 가질 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미03-01","b":4,"s":"미","a":3,"n":1,"t":"미술 작품을 자세히 보고 작품과 미술가에 관해 질문할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미03-02","b":4,"s":"미","a":3,"n":2,"t":"미술 작품의 특징과 작품에 관한 자신의 느낌과 생각을 설명할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미03-03","b":4,"s":"미","a":3,"n":3,"t":"미술 문화에 관심을 가지고 전시 및 행사에 참여할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4미03-04","b":4,"s":"미","a":3,"n":4,"t":"작품 감상에 흥미를 가지고 참여하며 작품에 대한 자신의 감상 관점을 존중할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"4영01-01","b":4,"s":"영","a":1,"n":1,"t":"알파벳과 쉽고 간단한 단어의 소리를 듣고 식별한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-02","b":4,"s":"영","a":1,"n":2,"t":"알파벳 대소문자를 식별하여 읽는다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-03","b":4,"s":"영","a":1,"n":3,"t":"쉽고 간단한 단어, 어구, 문장을 듣고 강세, 리듬, 억양을 식별한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-04","b":4,"s":"영","a":1,"n":4,"t":"소리와 철자의 관계를 이해하며 쉽고 간단한 단어, 어구, 문장을 소리 내어 읽는다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com"]},{"c":"4영01-05","b":4,"s":"영","a":1,"n":5,"t":"쉽고 간단한 단어, 어구, 문장의 의미를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4영01-06","b":4,"s":"영","a":1,"n":6,"t":"자기 주변 주제에 관한 담화의 주요 정보를 파악한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-07","b":4,"s":"영","a":1,"n":7,"t":"적절한 전략을 활용하여 담화나 문장을 듣거나 읽는다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-08","b":4,"s":"영","a":1,"n":8,"t":"다양한 매체로 표현된 담화나 문장을 흥미를 가지고 듣거나 읽는다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-09","b":4,"s":"영","a":1,"n":9,"t":"시, 노래, 이야기를 공감하며 듣는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영01-10","b":4,"s":"영","a":1,"n":10,"t":"자기 주변 주제나 문화에 관한 담화나 문장을 존중의 태도로 듣거나 읽는다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-01","b":4,"s":"영","a":2,"n":1,"t":"쉽고 간단한 단어, 어구, 문장을 강세, 리듬, 억양에 맞게 따라 말한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-02","b":4,"s":"영","a":2,"n":2,"t":"알파벳 대소문자를 구별하여 쓴다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-03","b":4,"s":"영","a":2,"n":3,"t":"소리와 철자의 관계를 바탕으로 쉽고 간단한 단어를 쓴다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com"]},{"c":"4영02-04","b":4,"s":"영","a":2,"n":4,"t":"실물, 그림, 동작 등을 보고 쉽고 간단한 문장으로 말하거나 단어나 어구를 쓴다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"4영02-05","b":4,"s":"영","a":2,"n":5,"t":"자신, 주변 사람이나 사물의 소개나 묘사를 쉽고 간단한 문장으로 말하거나 보고 쓴다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-06","b":4,"s":"영","a":2,"n":6,"t":"행동 지시를 쉽고 간단한 문장으로 말하거나 보고 쓴다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-07","b":4,"s":"영","a":2,"n":7,"t":"자신의 감정을 쉽고 간단한 문장으로 말하거나 보고 쓴다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-08","b":4,"s":"영","a":2,"n":8,"t":"자기 주변 주제에 관한 담화의 주요 정보를 묻거나 답한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-09","b":4,"s":"영","a":2,"n":9,"t":"적절한 매체나 전략을 활용하여 창의적으로 의미를 표현한다.","v":"A","src":["emyong.kr","m.blog.naver.com","whatquiz.co.kr"]},{"c":"4영02-10","b":4,"s":"영","a":2,"n":10,"t":"의사소통 활동에 흥미와 자신감을 가지고 대화 예절을 지키며 참여한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6국01-01","b":6,"s":"국","a":1,"n":1,"t":"대화에서 생략된 내용을 추론하며 듣는다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","ncic.re.kr","whatquiz.co.kr"]},{"c":"6국01-02","b":6,"s":"국","a":1,"n":2,"t":"주장을 파악하고 이유나 근거가 타당한지 평가하며 듣는다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국01-03","b":6,"s":"국","a":1,"n":3,"t":"주제와 관련하여 궁금한 내용을 질문하며 적극적으로 듣고 말한다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","ncic.re.kr","whatquiz.co.kr"]},{"c":"6국01-04","b":6,"s":"국","a":1,"n":4,"t":"면담의 절차를 이해하고 상대와 매체를 고려하여 면담한다.","v":"A","src":["emyong.kr","lessonflow.page","ncic.re.kr","whatquiz.co.kr"]},{"c":"6국01-05","b":6,"s":"국","a":1,"n":5,"t":"자료를 선별하여 핵심 정보를 중심으로 내용을 구성하고 매체를 활용하여 발표한다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국01-06","b":6,"s":"국","a":1,"n":6,"t":"토의에 협력적으로 참여하며 서로의 의견을 비교하고 조정한다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국01-07","b":6,"s":"국","a":1,"n":7,"t":"절차와 규칙을 지키고 타당한 이유와 근거를 제시하며 토론한다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국02-01","b":6,"s":"국","a":2,"n":1,"t":"글의 구조를 고려하며 주제나 주장을 파악하고 글 내용을 요약한다.","v":"A","src":["eduproject.tistory.com","lessonflow.page","whatquiz.co.kr"]},{"c":"6국02-02","b":6,"s":"국","a":2,"n":2,"t":"글에서 생략된 내용이나 함축된 표현을 문맥을 고려하여 추론한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국02-03","b":6,"s":"국","a":2,"n":3,"t":"글이나 자료를 읽고 내용의 타당성과 표현의 적절성을 평가한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국02-04","b":6,"s":"국","a":2,"n":4,"t":"문제 상황과 관련된 다양한 관점의 글을 읽고 이를 문제 해결에 활용한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국02-05","b":6,"s":"국","a":2,"n":5,"t":"긍정적인 읽기 동기를 형성하고 적극적으로 읽기에 참여하는 태도를 기른다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국03-01","b":6,"s":"국","a":3,"n":1,"t":"알맞은 내용을 선정하여 대상의 특성이 나타나게 설명하는 글을 쓴다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"6국03-02","b":6,"s":"국","a":3,"n":2,"t":"적절한 근거를 사용하고 인용의 출처를 밝히며 주장하는 글을 쓴다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국03-03","b":6,"s":"국","a":3,"n":3,"t":"체험한 일에 대한 감상을 나타내는 글을 쓴다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국03-04","b":6,"s":"국","a":3,"n":4,"t":"독자와 매체를 고려하여 내용을 생성하고 표현하며 글을 쓴다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국03-05","b":6,"s":"국","a":3,"n":5,"t":"쓰기 과정을 점검･조정하며 글을 쓰고, 글 전체를 대상으로 통일성 있게 고쳐 쓴다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국03-06","b":6,"s":"국","a":3,"n":6,"t":"쓰기에 적극적으로 참여하며 자신의 글을 독자와 공유하는 태도를 지닌다.","v":"A","src":["eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국04-01","b":6,"s":"국","a":4,"n":1,"t":"음성 언어 및 문자 언어의 특성을 이해하고 다양한 매체 자료에서 표현 효과를 평가한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국04-02","b":6,"s":"국","a":4,"n":2,"t":"표준어와 방언의 기능을 파악하고 언어 공동체와 국어생활과의 관계를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6국04-03","b":6,"s":"국","a":4,"n":3,"t":"고유어와 관용 표현의 쓰임과 가치를 이해하고 상황에 맞게 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국04-04","b":6,"s":"국","a":4,"n":4,"t":"문장 성분을 이해하고 호응 관계가 올바른 문장을 구성한다.","v":"A","src":["lessonflow.page"]},{"c":"6국04-05","b":6,"s":"국","a":4,"n":5,"t":"글과 담화에 쓰인 시간 표현을 이해하고 상황에 맞게 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국04-06","b":6,"s":"국","a":4,"n":6,"t":"글과 담화에 쓰인 단어 및 문장, 띄어쓰기를 민감하게 살펴 바르게 고치는 태도를 지닌다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국05-01","b":6,"s":"국","a":5,"n":1,"t":"작가의 의도를 생각하며 작품을 읽는다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국05-02","b":6,"s":"국","a":5,"n":2,"t":"비유적 표현의 효과에 유의하여 작품을 감상한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국05-03","b":6,"s":"국","a":5,"n":3,"t":"소설이나 극을 읽고 인물, 사건, 배경을 파악한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국05-04","b":6,"s":"국","a":5,"n":4,"t":"인상적인 부분을 중심으로 작품에 대한 의견을 나눈다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국05-05","b":6,"s":"국","a":5,"n":5,"t":"자신의 경험을 시, 소설, 극, 수필 등 적절한 갈래로 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국05-06","b":6,"s":"국","a":5,"n":6,"t":"작품을 읽고 자신의 삶과 연관 지어 성찰하는 태도를 지닌다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국06-01","b":6,"s":"국","a":6,"n":1,"t":"정보 검색 도구를 활용하여 자신의 목적에 맞는 매체 자료를 찾는다.","v":"A","src":["lessonflow.page"]},{"c":"6국06-02","b":6,"s":"국","a":6,"n":2,"t":"뉴스 및 각종 정보 매체 자료의 신뢰성을 평가한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국06-03","b":6,"s":"국","a":6,"n":3,"t":"적합한 양식과 수용자의 반응을 고려하여 복합양식 매체 자료를 제작하고 공유한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6국06-04","b":6,"s":"국","a":6,"n":4,"t":"자신의 매체 이용 양상에 대해 성찰한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-01","b":6,"s":"수","a":1,"n":1,"t":"덧셈, 뺄셈, 곱셈, 나눗셈의 혼합 계산에서 계산하는 순서를 알고, 혼합 계산을 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","whatquiz.co.kr"]},{"c":"6수01-02","b":6,"s":"수","a":1,"n":2,"t":"실생활과 연결하여 이상, 이하, 초과, 미만의 의미와 쓰임을 알고, 이를 활용하여 수의 범위를 나타낼 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"6수01-03","b":6,"s":"수","a":1,"n":3,"t":"어림값을 구하기 위한 방법으로 올림, 버림, 반올림의 의미와 필요성을 알고, 이를 실생활에 활용함으로써 수학의 유용성을 인식할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-04","b":6,"s":"수","a":1,"n":4,"t":"약수, 공약수, 최대공약수를 이해하고 구할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-05","b":6,"s":"수","a":1,"n":5,"t":"배수, 공배수, 최소공배수를 이해하고 구할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-06","b":6,"s":"수","a":1,"n":6,"t":"크기가 같은 분수를 만드는 방법을 이해하고, 분수를 약분, 통분할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-07","b":6,"s":"수","a":1,"n":7,"t":"분모가 다른 분수의 크기를 비교하고 그 방법을 설명할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-08","b":6,"s":"수","a":1,"n":8,"t":"분모가 다른 분수의 덧셈과 뺄셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","whatquiz.co.kr"]},{"c":"6수01-09","b":6,"s":"수","a":1,"n":9,"t":"분수의 곱셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-10","b":6,"s":"수","a":1,"n":10,"t":"‘ (자연수)÷ (자연수)’에서 나눗셈의 몫을 분수로 나타낼 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"6수01-11","b":6,"s":"수","a":1,"n":11,"t":"분수의 나눗셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-12","b":6,"s":"수","a":1,"n":12,"t":"분수와 소수의 관계를 이해하고 크기를 비교하며 그 방법을 설명할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-13","b":6,"s":"수","a":1,"n":13,"t":"소수의 곱셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-14","b":6,"s":"수","a":1,"n":14,"t":"‘ (자연수)÷ (자연수)’에서 나눗셈의 몫을 소수로 나타낼 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수01-15","b":6,"s":"수","a":1,"n":15,"t":"소수의 나눗셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수02-01","b":6,"s":"수","a":2,"n":1,"t":"한 양이 변할 때 다른 양이 그에 종속하여 변하는 대응 관계를 나타낸 표에서 규칙을 찾아 설명하고, □, △ 등을 사용하여 식으로 나타낼 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","whatquiz.co.kr"]},{"c":"6수02-02","b":6,"s":"수","a":2,"n":2,"t":"두 양의 크기를 비교하는 상황을 통해 비의 개념을 이해하고, 두 양의 관계를 비로 나타낼 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수02-03","b":6,"s":"수","a":2,"n":3,"t":"비율을 이해하고, 비율을 분수, 소수, 백분율로 나타낼 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수02-04","b":6,"s":"수","a":2,"n":4,"t":"비례식을 알고, 그 성질을 이해하며, 이를 활용하여 간단한 비례식을 풀 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수02-05","b":6,"s":"수","a":2,"n":5,"t":"비례배분을 알고, 주어진 양을 비례배분 할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-01","b":6,"s":"수","a":3,"n":1,"t":"도형의 합동을 이해하고, 합동인 도형의 성질을 탐구하고 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-02","b":6,"s":"수","a":3,"n":2,"t":"실생활과 연결하여 선대칭도형과 점대칭도형을 이해하고 그릴 수 있다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"6수03-03","b":6,"s":"수","a":3,"n":3,"t":"직육면체와 정육면체를 이해하고, 구성 요소와 성질을 탐구하고 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-04","b":6,"s":"수","a":3,"n":4,"t":"직육면체와 정육면체의 겨냥도와 전개도를 그릴 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-05","b":6,"s":"수","a":3,"n":5,"t":"각기둥과 각뿔을 이해하고, 구성 요소와 성질을 탐구하고 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6수03-06","b":6,"s":"수","a":3,"n":6,"t":"각기둥의 전개도를 그릴 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-07","b":6,"s":"수","a":3,"n":7,"t":"원기둥, 원뿔, 구를 이해하고, 구성 요소와 성질을 탐구하고 설명할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-08","b":6,"s":"수","a":3,"n":8,"t":"원기둥의 전개도를 그릴 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-09","b":6,"s":"수","a":3,"n":9,"t":"쌓기나무로 만든 입체도형을 보고 사용된 쌓기나무의 개수를 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-10","b":6,"s":"수","a":3,"n":10,"t":"쌓기나무로 만든 입체도형의 위, 앞, 옆에서 본 모양을 표현할 수 있고, 이러한 표현을 보고 입체도형의 모양을 추측할 수 있다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"6수03-11","b":6,"s":"수","a":3,"n":11,"t":"평면도형의 둘레를 이해하고, 기본적인 평면도형의 둘레를 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-12","b":6,"s":"수","a":3,"n":12,"t":"넓이 단위 1cm², 1m², 1km²를 알며, 그 관계를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-13","b":6,"s":"수","a":3,"n":13,"t":"직사각형과 정사각형의 넓이를 구하는 방법을 이해하고, 이를 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-14","b":6,"s":"수","a":3,"n":14,"t":"평행사변형, 삼각형, 사다리꼴, 마름모의 넓이를 구하는 방법을 다양하게 추론하고, 이와 관련된 문제를 해결할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-15","b":6,"s":"수","a":3,"n":15,"t":"여러 가지 원 모양 물체의 원주와 지름을 측정하는 활동을 통하여, 원주율이 일정한 값임을 알고 그 근삿값을 사용할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-16","b":6,"s":"수","a":3,"n":16,"t":"원주와 원의 넓이를 구하는 방법을 이해하고, 이를 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-17","b":6,"s":"수","a":3,"n":17,"t":"직육면체와 정육면체의 겉넓이를 구하는 방법을 이해하고, 이를 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-18","b":6,"s":"수","a":3,"n":18,"t":"부피 단위 1cm³, 1m³를 알며, 그 관계를 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수03-19","b":6,"s":"수","a":3,"n":19,"t":"직육면체와 정육면체의 부피를 구하는 방법을 이해하고, 이를 구할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6수04-01","b":6,"s":"수","a":4,"n":1,"t":"평균의 의미를 알고, 자료를 수집하여 평균을 구하고 해석할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수04-02","b":6,"s":"수","a":4,"n":2,"t":"자료를 수집하여 띠그래프나 원그래프로 나타내고 해석할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수04-03","b":6,"s":"수","a":4,"n":3,"t":"탐구 문제를 설정하고, 그에 맞는 자료를 수집, 정리하여 적절한 그래프로 나타내고 해석할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수04-04","b":6,"s":"수","a":4,"n":4,"t":"사건이 일어날 가능성을 말로 표현하고 비교할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수04-05","b":6,"s":"수","a":4,"n":5,"t":"사건이 일어날 가능성을 수로 나타낼 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6수04-06","b":6,"s":"수","a":4,"n":6,"t":"자료를 이용하여 가능성을 예상하고, 가능성에 근거하여 적절한 판단을 내릴 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6사01-01","b":6,"s":"사","a":1,"n":1,"t":"우리나라 산지, 하천, 해안 지형의 위치를 확인하고 지형의 분포 특징을 탐구한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사01-02","b":6,"s":"사","a":1,"n":2,"t":"독도의 지리적 특성과 독도에 대한 역사 기록을 바탕으로 영토로서 독도의 중요성을 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사02-01","b":6,"s":"사","a":2,"n":1,"t":"우리나라의 계절별 기후 특징을 자료에서 탐구하고, 기후변화로 인한 자연재해의 심각성을 이해한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com"]},{"c":"6사02-02","b":6,"s":"사","a":2,"n":2,"t":"우리나라의 지역별 인구 분포의 특징을 알아보고, 이에 따른 문제점과 해결 방안을 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사03-01","b":6,"s":"사","a":3,"n":1,"t":"일상 사례에서 법의 의미와 역할을 이해하고, 헌법에 규정된 인권이 일상생활에서 구현되는 사례를 조사하여 인권 친화적 태도를 기른다.","v":"B","src":["emyong.kr"]},{"c":"6사03-02","b":6,"s":"사","a":3,"n":2,"t":"일상생활에서 인권이 침해되는 사례를 찾아 그 해결 방안을 탐색하고, 인권을 보호하는 활동에 참여한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사04-01","b":6,"s":"사","a":4,"n":1,"t":"선사 시대와 고조선의 유적과 유물을 활용하여 당시 사람들의 생활을 추론한다.","v":"A","src":["emyong.kr","lessonflow.page","m.blog.naver.com"]},{"c":"6사04-02","b":6,"s":"사","a":4,"n":2,"t":"역사 기록이나 유적과 유물에 나타난 고대 사람들의 생각과 생활을 추론한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사04-03","b":6,"s":"사","a":4,"n":3,"t":"다양한 역사 자료를 활용하여 고려 시대 사회 모습과 사람들의 생활을 추론한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사05-01","b":6,"s":"사","a":5,"n":1,"t":"조선 시대 사람들의 생각과 생활에 유교 문화가 미친 영향을 파악한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사05-02","b":6,"s":"사","a":5,"n":2,"t":"조선 후기 사회⋅문화적 변화와 개항기 근대 문물 수용 과정에서 달라진 사람들의 생활을 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사06-01","b":6,"s":"사","a":6,"n":1,"t":"일제의 식민 통치와 이에 대한 저항이 사회와 생활에 미친 영향을 이해한다.","v":"A","src":["emyong.kr"]},{"c":"6사06-02","b":6,"s":"사","a":6,"n":2,"t":"8⋅15 광복과 6⋅25 전쟁이 사회와 생활에 미친 영향을 파악한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사07-01","b":6,"s":"사","a":7,"n":1,"t":"분단으로 나타난 문제점과 분단과 관련된 장소를 평화의 장소로 만들려는 노력 등을 알아보고, 평화 통일을 위해 우리가 할 수 있는 일을 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사07-02","b":6,"s":"사","a":7,"n":2,"t":"민주화와 산업화로 인해 달라진 생활 문화를 사례를 들어 이해한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사08-01","b":6,"s":"사","a":8,"n":1,"t":"민주주의에서 선거의 의미와 역할을 파악하고, 시민의 주권 행사를 위해 선거에 참여하는 태도를 기른다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사08-02","b":6,"s":"사","a":8,"n":2,"t":"민주 국가에서 국회, 행정부, 법원이 하는 일에 대해 이해하고, 각 국가기관의 권력을 분립하는 이유를 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사08-03","b":6,"s":"사","a":8,"n":3,"t":"민주주의에서 미디어의 의미와 역할을 이해하고, 여러 가지 미디어의 내용을 비판적으로 분석하여 올바르게 이용하는 태도를 기른다.","v":"A","src":["emyong.kr"]},{"c":"6사09-01","b":6,"s":"사","a":9,"n":1,"t":"세계를 표현하는 다양한 공간 자료의 특징을 이해하고, 지구본과 세계지도에서 위치를 표현하는 방법을 익힌다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6사09-02","b":6,"s":"사","a":9,"n":2,"t":"세계 주요 대륙과 대양을 파악하고, 우리나라 및 세계 여러 국가의 위치와 영토의 특징을 이해한다.","v":"A","src":["lessonflow.page"]},{"c":"6사10-01","b":6,"s":"사","a":10,"n":1,"t":"세계 여러 지역의 지형 경관을 살펴보고, 이를 통해 다양한 삶의 모습을 이해한다.","v":"B","src":["lessonflow.page"]},{"c":"6사10-02","b":6,"s":"사","a":10,"n":2,"t":"세계의 다양한 기후를 알아보고 기후 환경과 인간 생활 간의 관계를 탐구한다.","v":"A","src":["lessonflow.page"]},{"c":"6사11-01","b":6,"s":"사","a":11,"n":1,"t":"시장경제에서 가계와 기업의 역할을 이해하고, 근로자의 권리와 기업의 자유 및 책임을 탐색한다.","v":"B","src":["lessonflow.page"]},{"c":"6사11-02","b":6,"s":"사","a":11,"n":2,"t":"경제성장이 우리 생활에 미치는 영향을 파악하고, 빠른 경제성장으로 발생한 문제의 해결 방안을 탐색한다.","v":"B","src":["lessonflow.page"]},{"c":"6사11-03","b":6,"s":"사","a":11,"n":3,"t":"사례를 통해 무역의 의미를 이해하고, 국가 간 무역이 발생하는 이유를 탐구한다.","v":"A","src":["lessonflow.page"]},{"c":"6사12-01","b":6,"s":"사","a":12,"n":1,"t":"세계 인구 분포를 파악하고 여러 국가의 인구 특징을 탐구한다.","v":"B","src":["lessonflow.page"]},{"c":"6사12-02","b":6,"s":"사","a":12,"n":2,"t":"지구촌을 위협하는 다양한 문제들을 파악하고, 지속 가능한 미래를 위한 해결방안을 탐색한다.","v":"A","src":["lessonflow.page"]},{"c":"6도01-01","b":6,"s":"도","a":1,"n":1,"t":"자주적인 삶에 대한 이해를 바탕으로 자신의 생활계획을 세우고 실천하여 주체적인 삶의 태도를 기른다.","v":"B","src":["whatquiz.co.kr"]},{"c":"6도01-02","b":6,"s":"도","a":1,"n":2,"t":"생활 습관에 대한 성찰을 통해 자기 생활을 점검하고 올바른 계획을 세워 이를 실천한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도01-03","b":6,"s":"도","a":1,"n":3,"t":"자기가 하고 싶은 일을 선택할 때 도덕적 고려의 필요성을 알고 자신의 특기와 적성을 탐색하여 진로계획을 수립한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도02-01","b":6,"s":"도","a":2,"n":1,"t":"봉사의 의미와 중요성을 이해하고, 타인이 처한 상황과 환경에 대한 주의 깊은 관심을 바탕으로 봉사를 실천한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도02-02","b":6,"s":"도","a":2,"n":2,"t":"편견이 발생하는 이유를 탐색하여 해결 방안을 살펴보고, 다양성 존중을 바탕으로 다른 사람과 올바른 관계를 맺기 위한 실천 방안을 탐구한다.","v":"B","src":["whatquiz.co.kr"]},{"c":"6도02-03","b":6,"s":"도","a":2,"n":3,"t":"인간과 인공지능 로봇 간의 다양한 관계를 파악하고 도덕에 기반을 둔 관계 형성의 필요성을 탐구한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도03-01","b":6,"s":"도","a":3,"n":1,"t":"인권과 관련된 다양한 사례를 살펴보고 인권에 관한 감수성을 길러 이를 실천하려는 의지를 함양한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도03-02","b":6,"s":"도","a":3,"n":2,"t":"정의에 관한 관심을 토대로 공동체 규칙의 중요성을 살펴보고 직접 공정한 규칙을 고안하며 기초적인 시민의식을 기른다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도03-03","b":6,"s":"도","a":3,"n":3,"t":"통일과정과 통일 이후 사회의 여러 가지 상황을 예상하고 바람직한 통일과정과 통일 국가의 사회상을 제시한다.","v":"B","src":["whatquiz.co.kr"]},{"c":"6도03-04","b":6,"s":"도","a":3,"n":4,"t":"다른 나라 사람들이 처한 여러 가지 상황을 종합적으로 이해하고 해결방안을 탐구하며 인류애를 기른다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6도04-01","b":6,"s":"도","a":4,"n":1,"t":"지구의 환경 위기 상황을 이해하고, 이를 극복하기 위한 다양한 방안을 찾아 자신의 일상에서 실천하고자 노력한다.","v":"B","src":["whatquiz.co.kr"]},{"c":"6도04-02","b":6,"s":"도","a":4,"n":2,"t":"지속가능한 삶의 의미를 탐구하고 미래 세대에 대한 책임을 강화하여 자연의 다양성을 존중하고 생산성을 유지할 수 있는 미래를 위한 실천 방안을 찾는다.","v":"B","src":["whatquiz.co.kr"]},{"c":"6과01-01","b":6,"s":"과","a":1,"n":1,"t":"지층의 특징을 알고, 지층의 형성 과정을 모형으로 표현할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과01-02","b":6,"s":"과","a":1,"n":2,"t":"지층이 퇴적암으로 이루어짐을 알고, 퇴적암을 알갱이의 크기에 따라 분류할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과01-03","b":6,"s":"과","a":1,"n":3,"t":"화석의 생성 과정을 모형으로 설명하고, 지구의 과거 생물과 환경을 추리하는 활동을 통해 화석의 가치를 인식할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과02-01","b":6,"s":"과","a":2,"n":1,"t":"물체를 보기 위해서 빛이 있어야 함을 알고, 빛의 성질에 대해 흥미를 느낄 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과02-02","b":6,"s":"과","a":2,"n":2,"t":"빛이 나아가는 현상을 관찰하여 빛이 직진, 반사, 굴절하는 성질이 있음을 말할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과02-03","b":6,"s":"과","a":2,"n":3,"t":"거울과 렌즈의 쓰임새를 조사하고 거울이나 렌즈를 이용한 장치를 창의적으로 만들 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과03-01","b":6,"s":"과","a":3,"n":1,"t":"용해 현상의 의미를 알고, 용질의 종류와 물의 온도에 따라 물에 녹는 용질의 양이 달라짐을 비교할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과03-02","b":6,"s":"과","a":3,"n":2,"t":"용질이나 용매의 양에 따라 용액의 진하기가 달라짐을 관찰하고, 용액의 상대적인 진하기를 비교할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과03-03","b":6,"s":"과","a":3,"n":3,"t":"일상생활에서 용액이 쓰이는 사례를 조사하여 용액의 필요성을 알리는 자료를 만들고 공유할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과04-01","b":6,"s":"과","a":4,"n":1,"t":"뼈와 근육의 생김새를 관찰하고 모형을 만들어 몸이 움직이는 원리를 설명할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과04-02","b":6,"s":"과","a":4,"n":2,"t":"소화, 순환, 호흡, 배설 기관의 구조와 기능을 알아보고, 우리 몸의 여러 기관이 서로 관련되어 있음을 설명할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과04-03","b":6,"s":"과","a":4,"n":3,"t":"우리 몸의 여러 기관과 관련된 질병을 조사하고, 건강을 유지하기 위한 생활 방식을 실천할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과05-01","b":6,"s":"과","a":5,"n":1,"t":"알갱이의 크기가 다른 고체 혼합물과 골고루 섞이지 않는 액체 혼합물을 분리할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과05-02","b":6,"s":"과","a":5,"n":2,"t":"물에 용해되는 성질을 이용하여 고체 혼합물을 분리하고, 물을 증발시켜 물에 용해된 고체 물질을 분리할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과05-03","b":6,"s":"과","a":5,"n":3,"t":"지속가능한 삶을 위한 과학기술 사례 중 혼합물의 분리를 이용한 장치를 조사하여 공유할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과06-01","b":6,"s":"과","a":6,"n":1,"t":"기상 요소를 조사하고, 날씨가 우리 생활에 주는 영향을 인식할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과06-02","b":6,"s":"과","a":6,"n":2,"t":"이슬, 안개, 구름을 관찰하고, 공통점과 차이점을 찾을 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과06-03","b":6,"s":"과","a":6,"n":3,"t":"고기압과 저기압의 분포에 따른 날씨의 특징을 기상 요소로 표현할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","whatquiz.co.kr"]},{"c":"6과07-01","b":6,"s":"과","a":7,"n":1,"t":"물체의 따뜻하고 차가운 정도를 온도로 표현함을 알고 온도계를 이용하여 온도를 측정할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과07-02","b":6,"s":"과","a":7,"n":2,"t":"온도가 다른 두 물체가 접촉했을 때 두 물체의 온도 변화를 관찰하고 그 원인을 추리할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과07-03","b":6,"s":"과","a":7,"n":3,"t":"주위에서 열의 이동으로 나타나는 현상을 관찰하여 열의 이동 방식이 다양함을 설명할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page"]},{"c":"6과07-04","b":6,"s":"과","a":7,"n":4,"t":"일상생활에서 단열을 이용하는 사례를 조사하고 온도를 오랫동안 일정하게 유지할 수 있는 장치를 창의적으로 만들 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과08-01","b":6,"s":"과","a":8,"n":1,"t":"우리가 생활에서 이용하는 다양한 자원을 조사하고, 자원의 유한함을 설명할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과08-02","b":6,"s":"과","a":8,"n":2,"t":"재생에너지의 종류를 조사하고, 에너지를 지속가능하게 이용하는 방법에 관심을 갖는다.","v":"A","src":["academiz.co.kr","emyong.kr","whatquiz.co.kr"]},{"c":"6과08-03","b":6,"s":"과","a":8,"n":3,"t":"자원과 에너지의 효율적인 이용 방법에 대해 탐색하고, 생활 속에서 실천할 수 있는 다양한 사례를 공유할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과09-01","b":6,"s":"과","a":9,"n":1,"t":"여러 가지 용액에 지시약을 넣었을 때의 변화를 관찰하여 용액을 산성 용액과 염기성 용액으로 분류할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과09-02","b":6,"s":"과","a":9,"n":2,"t":"산성 용액과 염기성 용액의 성질을 관찰하고, 산성 용액과 염기성 용액을 섞을 때 용액의 성질 변화를 실험을 통해 추론할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과09-03","b":6,"s":"과","a":9,"n":3,"t":"우리 주변에서 산성 용액과 염기성 용액을 이용하는 예를 찾아서 설명할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과09-04","b":6,"s":"과","a":9,"n":4,"t":"산성화로 인한 환경의 피해 사례를 소개하는 자료를 만들고 공유할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과10-01","b":6,"s":"과","a":10,"n":1,"t":"운동하는 물체는 시간에 따라 위치가 변화함을 알고 그 변화를 표현할 수 있다.","v":"A","src":["academiz.co.kr","emyong.kr","whatquiz.co.kr"]},{"c":"6과10-02","b":6,"s":"과","a":10,"n":2,"t":"물체의 이동 거리와 걸린 시간을 측정하여 속력을 구하고 빠르기를 비교할 수 있다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과10-03","b":6,"s":"과","a":10,"n":3,"t":"속력과 관련된 안전 수칙과 안전장치를 조사한 결과를 공유하고 일상생활에서 교통안전을 실천할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과11-01","b":6,"s":"과","a":11,"n":1,"t":"생물을 이루고 있는 기본 단위인 세포를 현미경으로 관찰할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"6과11-02","b":6,"s":"과","a":11,"n":2,"t":"식물의 각 기관의 구조를 관찰하고, 기능을 알아보는 실험을 수행하여 식물 각 기관의 구조와 기능을 설명할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과11-03","b":6,"s":"과","a":11,"n":3,"t":"여러 가지 식물의 특징을 설명하는 자료를 만들어 공유할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과12-01","b":6,"s":"과","a":12,"n":1,"t":"하루 동안 태양과 별을 관찰하여 위치 변화의 규칙성을 찾을 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과12-02","b":6,"s":"과","a":12,"n":2,"t":"지구의 자전을 알고, 낮과 밤이 생기는 이유를 설명할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6과12-03","b":6,"s":"과","a":12,"n":3,"t":"지구의 공전을 알고, 계절에 따라 달라지는 별자리를 관찰할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과13-01","b":6,"s":"과","a":13,"n":1,"t":"태양 고도 측정기로 하루 동안 태양 고도, 그림자 길이, 기온을 측정하여 이들의 관계를 찾을 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과13-02","b":6,"s":"과","a":13,"n":2,"t":"계절에 따른 태양의 남중 고도와 낮의 길이 사이의 관계를 자료에 근거하여 추론할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"6과13-03","b":6,"s":"과","a":13,"n":3,"t":"계절 변화의 원인을 지구의 자전축이 기울어진 채 공전하는 것으로 설명할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과14-01","b":6,"s":"과","a":14,"n":1,"t":"물질의 성질이 달라지는 변화와 달라지지 않는 변화를 관찰하여 비교할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page"]},{"c":"6과14-02","b":6,"s":"과","a":14,"n":2,"t":"물질이 연소할 때 나타나는 공통적인 현상을 관찰하고, 연소의 조건을 찾을 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과14-03","b":6,"s":"과","a":14,"n":3,"t":"연소 전과 후의 물질을 비교하여 연소 과정에서 물질의 성질이 달라짐을 설명할 수 있다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6과14-04","b":6,"s":"과","a":14,"n":4,"t":"연소 과정에서 생성되는 물질로 인한 생태계의 피해 사례를 수집하고 분석하여 해결책을 제안하고 공유할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과15-01","b":6,"s":"과","a":15,"n":1,"t":"전지와 전구, 전선을 연결하여 전구에 불을 켜보고, 불이 켜지는 전기 회로의 특징을 말할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과15-02","b":6,"s":"과","a":15,"n":2,"t":"전지 한 개를 연결한 전기 회로와 전지 두 개를 직렬연결한 전기 회로의 특징을 비교할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과15-03","b":6,"s":"과","a":15,"n":3,"t":"전자석을 만들어 전자석의 성질을 탐색하고 전자석이 사용되는 예를 조사할 수 있다.","v":"A","src":["academiz.co.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6과15-04","b":6,"s":"과","a":15,"n":4,"t":"전기를 효율적이고 안전하게 사용하는 방법을 조사하여 실천 계획을 세우고 일상생활에서 실천할 수 있다.","v":"A","src":["academiz.co.kr","whatquiz.co.kr"]},{"c":"6과16-01","b":6,"s":"과","a":16,"n":1,"t":"미래 사회에 일어날 수 있는 문제를 조사하고, 문제를 해결하는 데 과학이 기여할 수 있는 방법을 토의할 수 있다.","v":"A","src":["academiz.co.kr","whatquiz.co.kr"]},{"c":"6과16-02","b":6,"s":"과","a":16,"n":2,"t":"다양한 진로가 과학과 관련됨을 알고, 자신의 진로를 과학과 관련지어 설명할 수 있다.","v":"A","src":["academiz.co.kr","whatquiz.co.kr"]},{"c":"6실01-01","b":6,"s":"실","a":1,"n":1,"t":"아동기의 발달 특징을 이해하고 성장발달에 필요한 조건과 방법을 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실01-02","b":6,"s":"실","a":1,"n":2,"t":"건강한 발달을 위한 자기관리방법을 탐색하고, 일상생활 속에서 올바른 생활습관과 태도를 갖도록 계획하여 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실01-03","b":6,"s":"실","a":1,"n":3,"t":"건강한 가정생활을 위해 가족원 모두에게 다양한 요구가 있음을 이해하여, 서로에 대한 배려와 돌봄을 실천한다.","v":"A","src":["emyong.kr","lessonflow.page"]},{"c":"6실01-04","b":6,"s":"실","a":1,"n":4,"t":"균형 잡힌 식사의 중요성과 조건을 탐색하여 자신의 식습관을 검토해 보고 건강한 식습관 형성에 적용한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실01-05","b":6,"s":"실","a":1,"n":5,"t":"옷의 기능을 이해하여 평소 자신의 옷차림을 살펴보고 건강하고 적절한 옷 입기를 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실01-06","b":6,"s":"실","a":1,"n":6,"t":"가정일을 수행하는 과정에서 일의 가치와 중요성을 이해하고, 가정생활을 유지하는 데 필요한 가정일의 종류를 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실01-07","b":6,"s":"실","a":1,"n":7,"t":"직업의 필요성을 이해하고 적성, 흥미, 성격에 따라 진로 발달 계획을 세우고 주도적으로 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-01","b":6,"s":"실","a":2,"n":1,"t":"시간이나 용돈과 같은 생활자원이 제한되어 있음을 이해하고, 생활자원의 사용가치를 높이는 방법을 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-02","b":6,"s":"실","a":2,"n":2,"t":"생활자원 관리의 필요성을 인식하고, 합리적인 생활자원의 보관과 활용방법을 익힌다.","v":"A","src":["lessonflow.page"]},{"c":"6실02-03","b":6,"s":"실","a":2,"n":3,"t":"생활자원의 올바른 사용이 가정과 환경에 도움이 됨을 이해하고 재활용, 재사용 등 환경을 고려한 관리 방법을 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-04","b":6,"s":"실","a":2,"n":4,"t":"식재료 생산과 선택의 중요성을 인식하고 여러 식재료의 고유하고 다양한 맛을 경험하여 자신의 식사에 적용한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-05","b":6,"s":"실","a":2,"n":5,"t":"음식의 조리과정을 체험하여 자기 간식이나 식사를 스스로 마련하는 식생활을 실천한다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"6실02-06","b":6,"s":"실","a":2,"n":6,"t":"우리나라 밥상차림을 이해하고, 함께 식사하는 즐거움을 경험하면서 이 과정에서 식사예절을 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-07","b":6,"s":"실","a":2,"n":7,"t":"의생활 용품이 만들어지는 과정을 탐색하여 옷이나 생활용품이 어떻게 구성되는지를 설명한다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"6실02-08","b":6,"s":"실","a":2,"n":8,"t":"다양한 도구와 재료를 활용하여 간단한 생활용품을 만들어 보면서 직접 만들어 쓰는 즐거움과 창의적 태도를 가진다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-09","b":6,"s":"실","a":2,"n":9,"t":"간단한 옷의 수선 등 의생활과 관련된 문제를 스스로 해결하려는 태도를 가진다.","v":"B","src":["lessonflow.page"]},{"c":"6실02-10","b":6,"s":"실","a":2,"n":10,"t":"자신의 생활공간을 쾌적하고 위생적으로 관리하는 것의 중요성을 알고, 정리정돈과 청소 및 쓰레기 처리의 방법을 익혀 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실02-11","b":6,"s":"실","a":2,"n":11,"t":"생태 지향적 삶을 위해 자신의 의식주 생활에서 할 수 있는 구체적인 행동을 계획하여 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실03-01","b":6,"s":"실","a":3,"n":1,"t":"발명의 의미를 이해하고, 일상생활을 바꾼 발명품을 탐색하여 발명과 기술에 대한 중요성과 가치를 인식한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실03-02","b":6,"s":"실","a":3,"n":2,"t":"발명사고기법과 기술적 문제해결 과정을 이해하고, 다양한 재료를 활용하여 생활 속 문제를 해결할 수 있는 창의적인 제품을 구상하고 만들어 봄으로써 실천적 태도를 갖는다.","v":"A","src":["emyong.kr","whatquiz.co.kr"]},{"c":"6실03-03","b":6,"s":"실","a":3,"n":3,"t":"발명과 특허의 관계를 이해하고, 특허 침해 사례를 통하여 지식재산권의 중요성을 인식하여 올바른 방법으로 활용한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실03-04","b":6,"s":"실","a":3,"n":4,"t":"수송의 의미와 수송 수단의 발달과정에 대한 이해를 바탕으로 생활 속 다양한 수송 수단을 탐색한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실03-05","b":6,"s":"실","a":3,"n":5,"t":"수송수단의 구성 요소를 이해하고, 친환경 에너지를 적용한 다양한 수송수단의 시제품을 만들어 수송기술의 가치를 인식한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-01","b":6,"s":"실","a":4,"n":1,"t":"친환경 건설 구조물을 이해하고, 생활 속 건설 구조물을 탐색하여 간단한 구조물을 체험하면서 건설기술에 대한 가치를 인식한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-02","b":6,"s":"실","a":4,"n":2,"t":"생활 속 디지털 기술의 중요성을 이해하고, 디지털 기기와 디지털 콘텐츠 저작 도구를 사용하여 발표 자료를 만들어 보면서 디지털 기기의 활용능력을 기른다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-03","b":6,"s":"실","a":4,"n":3,"t":"제작한 발표 자료를 사이버 공간에 공유하고, 건전한 정보기기의 활용을 실천한다.","v":"A","src":["emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-04","b":6,"s":"실","a":4,"n":4,"t":"로봇의 개념과 구조를 이해하고, 생활 속 로봇 기능을 체험하여 로봇의 중요성을 인식한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-05","b":6,"s":"실","a":4,"n":5,"t":"로봇의 종류와 활용 사례를 통해 작동 원리를 이해하고, 로봇에 대한 관심과 흥미를 가진다.","v":"B","src":["lessonflow.page"]},{"c":"6실04-06","b":6,"s":"실","a":4,"n":6,"t":"로봇의 융합기술을 이해하고, 간단한 로봇을 만들어 코딩과 프로그램을 적용하여 동작시키는 체험을 통해 융합기술의 가치를 인식하다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6실04-07","b":6,"s":"실","a":4,"n":7,"t":"생활 속 동식물 자원을 활용 목적에 따라 분류하고 이와 관련된 다양한 생명기술을 탐색한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-08","b":6,"s":"실","a":4,"n":8,"t":"생활 속 동식물을 기르고 가꾸는 방법을 알고, 동식물을 기르고 가꾸는 체험을 통해 생태 존중감을 가진다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-09","b":6,"s":"실","a":4,"n":9,"t":"동식물 자원의 친환경 농업 사례를 통해 지속가능한 농업이 순환되고 있음을 인식하고 농업의 미래가치를 인식한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6실04-10","b":6,"s":"실","a":4,"n":10,"t":"생활 속에서 농업활동과 관련된 모습을 분석하고 이에 따른 농업활동을 체험하여 농업에 대한 관심을 두고 이를 생활 속에서 실천한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실04-11","b":6,"s":"실","a":4,"n":11,"t":"농업과 농촌의 다원적인 역할과 가치를 이해하고 미래 농업과 관련된 다양한 직업 세계를 탐색한다.","v":"A","src":["lessonflow.page"]},{"c":"6실05-01","b":6,"s":"실","a":5,"n":1,"t":"컴퓨터를 활용한 생활 속 문제 해결 사례를 탐색하고 일상생활 속 문제를 해결하기 위한 알고리즘을 다양한 방법으로 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실05-02","b":6,"s":"실","a":5,"n":2,"t":"컴퓨터에게 명령하는 방법을 체험하고, 주어진 문제를 해결하는 프로그램을 작성한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실05-03","b":6,"s":"실","a":5,"n":3,"t":"실생활의 문제를 해결하는 프로그램을 협력하여 작성하고, 산출물을 타인과 공유한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6실05-04","b":6,"s":"실","a":5,"n":4,"t":"디지털 데이터와 아날로그 데이터의 특징을 이해하고, 인공지능에 활용할 수 있는 데이터의 유형이나 형태를 탐색한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6실05-05","b":6,"s":"실","a":5,"n":5,"t":"인공지능이 만들어지는 과정을 체험하고, 인공지능이 사회에 미치는 영향을 탐색한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체01-01","b":6,"s":"체","a":1,"n":1,"t":"건강 체력과 운동 체력의 의미와 요소를 파악하고 다양한 운동 방법을 탐색한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체01-02","b":6,"s":"체","a":1,"n":2,"t":"건강 체력과 운동 체력을 측정하고 자신의 체력 수준에 맞는 운동을 시도한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6체01-03","b":6,"s":"체","a":1,"n":3,"t":"성장 발달의 의미와 특성을 이해하고 운동과의 관계를 파악한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체01-04","b":6,"s":"체","a":1,"n":4,"t":"운동 및 생활 속 위험 상황, 성장 발달을 저해하는 생활 방식의 문제점을 파악하고 예방 및 대처 방법을 익혀 안전하게 활동한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체01-05","b":6,"s":"체","a":1,"n":5,"t":"체력 운동을 끈기 있게 규칙적으로 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체01-06","b":6,"s":"체","a":1,"n":6,"t":"성장과 발달 과정에서 나타나는 신체적, 정서적, 사회적 특성과 차이를 공감하고 위험 상황에 침착하게 대처한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-01","b":6,"s":"체","a":2,"n":1,"t":"기술형 스포츠의 의미와 유형을 파악한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-02","b":6,"s":"체","a":2,"n":2,"t":"기술형 스포츠 유형별로 기본 움직임 기술을 응용한 기본 기능을 파악하고 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-03","b":6,"s":"체","a":2,"n":3,"t":"기술형 스포츠 유형별 활동 방법을 파악하고 기본 전략을 게임 활동에서 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-04","b":6,"s":"체","a":2,"n":4,"t":"전략형 스포츠의 의미와 유형을 파악한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-05","b":6,"s":"체","a":2,"n":5,"t":"전략형 스포츠 유형별로 기본 움직임 기술을 응용한 기본 기능을 파악하고 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-06","b":6,"s":"체","a":2,"n":6,"t":"전략형 스포츠 유형별 활동 방법을 파악하고 기본 전략을 게임 활동에서 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-07","b":6,"s":"체","a":2,"n":7,"t":"생태형 스포츠의 의미와 유형을 파악한다.","v":"A","src":["lessonflow.page"]},{"c":"6체02-08","b":6,"s":"체","a":2,"n":8,"t":"생태형 스포츠 유형별로 기본 움직임 기술을 응용한 기본 기능을 파악하고 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-09","b":6,"s":"체","a":2,"n":9,"t":"생태형 스포츠 유형별 활동 방법을 파악하고 기본 전략을 게임 활동에서 수행한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-10","b":6,"s":"체","a":2,"n":10,"t":"스포츠 활동에 참여하며 목표를 달성하기 위한 의지를 실천하고 상대의 기술을 인정한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-11","b":6,"s":"체","a":2,"n":11,"t":"스포츠 활동에 참여하며 팀원과 협력하고 구성원을 배려한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체02-12","b":6,"s":"체","a":2,"n":12,"t":"스포츠 활동에 참여하며 환경을 아끼고 감사하는 태도를 실천한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-01","b":6,"s":"체","a":3,"n":1,"t":"표현 활동의 의미와 유형을 파악한다.","v":"A","src":["whatquiz.co.kr"]},{"c":"6체03-02","b":6,"s":"체","a":3,"n":2,"t":"스포츠 표현에서 움직임 기술을 응용한 기본 동작을 파악하고 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-03","b":6,"s":"체","a":3,"n":3,"t":"스포츠 표현의 기본 동작을 다양하게 구성하여 발표하고 감상한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-04","b":6,"s":"체","a":3,"n":4,"t":"전통 표현에서 움직임 기술을 응용한 기본 동작을 파악하고 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-05","b":6,"s":"체","a":3,"n":5,"t":"전통 표현의 기본 동작을 다양하게 구성하여 발표하고 감상한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-06","b":6,"s":"체","a":3,"n":6,"t":"현대 표현에서 움직임 기술을 응용한 기본 동작을 파악하고 표현한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-07","b":6,"s":"체","a":3,"n":7,"t":"현대 표현의 기본 동작을 다양하게 구성하여 발표하고 감상한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6체03-08","b":6,"s":"체","a":3,"n":8,"t":"다양한 표현 활동 유형을 수용하고, 움직임 표현의 아름다움을 추구한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6음01-01","b":6,"s":"음","a":1,"n":1,"t":"바른 주법과 표현 기법을 익혀 노래나 악기로 느낌을 담아 연주한다.","v":"A","src":["blog.naver.com"]},{"c":"6음01-02","b":6,"s":"음","a":1,"n":2,"t":"음악 요소를 살려 노래나 악기로 발표하고 과정을 돌아본다.","v":"A","src":["blog.naver.com"]},{"c":"6음01-03","b":6,"s":"음","a":1,"n":3,"t":"소리의 어울림을 생각하며 다양한 방법으로 함께 표현한다.","v":"A","src":["blog.naver.com"]},{"c":"6음01-04","b":6,"s":"음","a":1,"n":4,"t":"간단한 형태의 연주를 준비하여 생활 속 음악 활동에 참여한다.","v":"A","src":["blog.naver.com"]},{"c":"6음02-01","b":6,"s":"음","a":2,"n":1,"t":"음악을 듣고 음악의 요소를 감지하며 구별한다.","v":"A","src":["blog.naver.com"]},{"c":"6음02-02","b":6,"s":"음","a":2,"n":2,"t":"다양한 문화권의 음악을 듣고 음악적 특징과 음악의 간단한 구성을 인식한다.","v":"A","src":["blog.naver.com"]},{"c":"6음02-03","b":6,"s":"음","a":2,"n":3,"t":"다양한 종류의 음악을 듣고 음악의 배경과 활용을 설명한다.","v":"A","src":["blog.naver.com"]},{"c":"6음02-04","b":6,"s":"음","a":2,"n":4,"t":"생활 속에서 음악을 찾아 들으며 아름다움을 느끼고 공감한다.","v":"A","src":["blog.naver.com"]},{"c":"6음02-05","b":6,"s":"음","a":2,"n":5,"t":"우리나라 음악 문화유산을 찾아 듣고 국악의 가치를 인식한다.","v":"A","src":["blog.naver.com"]},{"c":"6음03-01","b":6,"s":"음","a":3,"n":1,"t":"느낌과 아이디어를 떠올려 여러 매체나 방법으로 자신감 있게 표현한다.","v":"A","src":["blog.naver.com"]},{"c":"6음03-02","b":6,"s":"음","a":3,"n":2,"t":"기초적인 기보를 활용하여 간단한 조건에 따라 악곡의 일부를 바꾼다.","v":"A","src":["blog.naver.com"]},{"c":"6음03-03","b":6,"s":"음","a":3,"n":3,"t":"음악의 요소를 활용하여 간단한 음악을 만든다.","v":"A","src":["blog.naver.com"]},{"c":"6음03-04","b":6,"s":"음","a":3,"n":4,"t":"생활 주변 상황이나 이야기를 활용하여 음악을 만들며 열린 태도를 갖는다.","v":"B","src":[]},{"c":"6미01-01","b":6,"s":"미","a":1,"n":1,"t":"다양한 감각과 매체를 활용하여 자신과 대상을 탐색할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미01-02","b":6,"s":"미","a":1,"n":2,"t":"자신이나 주변 환경에서 찾은 감각적 특징, 느낌, 생각 등을 관련지어 나타낼 수 있다.","v":"A","src":["academiz.co.kr","eduproject.tistory.com","emyong.kr","whatquiz.co.kr"]},{"c":"6미01-03","b":6,"s":"미","a":1,"n":3,"t":"주변 환경에 대한 민감한 태도로 대상과 상호작용하며 새로운 의미를 발견할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page"]},{"c":"6미01-04","b":6,"s":"미","a":1,"n":4,"t":"이미지가 나타내는 의미를 비판적으로 이해하고 느낌과 생각을 전달하는 데 활용할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미02-01","b":6,"s":"미","a":2,"n":1,"t":"다양한 방법으로 아이디어를 연결하여 확장된 표현 주제로 발전시킬 수 있다.","v":"A","src":["blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미02-02","b":6,"s":"미","a":2,"n":2,"t":"디지털 매체 등 다양한 표현 재료와 용구를 탐색하여 작품 제작에 활용할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미02-03","b":6,"s":"미","a":2,"n":3,"t":"조형 요소의 어울림을 통해 조형 원리를 이해하고 주제 표현에 연결할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미02-04","b":6,"s":"미","a":2,"n":4,"t":"주제 표현에 의지를 갖고 표현 과정을 돌아보며 작품을 발전시킬 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미02-05","b":6,"s":"미","a":2,"n":5,"t":"미술과 타 교과의 내용과 방법을 융합하는 활동을 자유롭게 시도할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","eduproject.tistory.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미03-01","b":6,"s":"미","a":3,"n":1,"t":"미술 작품을 작품이 만들어진 시대적, 지역적 배경 등과 연결하여 이해할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미03-02","b":6,"s":"미","a":3,"n":2,"t":"미술 작품의 내용 (소재, 주제 등)과 형식 (재료와 용구, 표현 방법, 조형 요소와 원리 등)을 분석하여 작품의 특징을 설명할 수 있다.","v":"A","src":["blog.naver.com","emyong.kr","lessonflow.page"]},{"c":"6미03-03","b":6,"s":"미","a":3,"n":3,"t":"공동체의 미술 문화 활동에 관심을 가지고 참여하며 경험을 공유할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6미03-04","b":6,"s":"미","a":3,"n":4,"t":"다양한 방법을 활용하여 작품을 감상하며 작품에 관한 서로 다른 관점을 존중할 수 있다.","v":"A","src":["academiz.co.kr","blog.naver.com","emyong.kr","lessonflow.page","whatquiz.co.kr"]},{"c":"6영01-01","b":6,"s":"영","a":1,"n":1,"t":"간단한 단어, 어구, 문장을 듣고 강세, 리듬, 억양을 식별한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-02","b":6,"s":"영","a":1,"n":2,"t":"간단한 단어, 어구, 문장을 강세, 리듬, 억양에 맞게 소리 내어 읽는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-03","b":6,"s":"영","a":1,"n":3,"t":"간단한 단어, 어구, 문장의 의미를 이해한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-04","b":6,"s":"영","a":1,"n":4,"t":"일상생활 주제에 관한 담화나 글의 세부 정보를 파악한다.","v":"A","src":["lessonflow.page","m.blog.naver.com"]},{"c":"6영01-05","b":6,"s":"영","a":1,"n":5,"t":"일상생활 주제에 관한 담화나 글의 중심 내용을 파악한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-06","b":6,"s":"영","a":1,"n":6,"t":"일상생활 주제에 관한 담화나 글에서 일이나 사건의 순서를 파악한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-07","b":6,"s":"영","a":1,"n":7,"t":"적절한 전략을 활용하여 일상생활 주제에 관한 담화나 글을 듣거나 읽는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-08","b":6,"s":"영","a":1,"n":8,"t":"다양한 매체로 표현된 담화나 글을 흥미와 자신감을 가지고 듣거나 읽는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-09","b":6,"s":"영","a":1,"n":9,"t":"시, 노래, 이야기를 공감하며 듣거나 읽는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영01-10","b":6,"s":"영","a":1,"n":10,"t":"일상생활 주제나 문화에 관한 담화나 글을 포용의 태도로 듣거나 읽는다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-01","b":6,"s":"영","a":2,"n":1,"t":"간단한 단어, 어구, 문장을 강세, 리듬, 억양에 맞게 말한다.","v":"A","src":["lessonflow.page","whatquiz.co.kr"]},{"c":"6영02-02","b":6,"s":"영","a":2,"n":2,"t":"실물, 그림, 동작 등을 보고 간단한 단어, 어구, 문장으로 말하거나 쓴다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-03","b":6,"s":"영","a":2,"n":3,"t":"알파벳 대소문자와 문장 부호를 문장에서 바르게 사용한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-04","b":6,"s":"영","a":2,"n":4,"t":"주변 사람이나 사물을 간단한 문장으로 소개하거나 묘사한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-05","b":6,"s":"영","a":2,"n":5,"t":"주변 장소나 위치, 행동 순서나 방법을 간단한 문장으로 설명한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-06","b":6,"s":"영","a":2,"n":6,"t":"자신의 감정이나 의견, 경험이나 계획을 간단한 문장으로 표현한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-07","b":6,"s":"영","a":2,"n":7,"t":"일상생활 주제에 관한 담화나 글의 세부 정보를 간단한 문장으로 묻거나 답한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-08","b":6,"s":"영","a":2,"n":8,"t":"예시문을 참고하여 목적에 맞는 간단한 글을 쓴다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-09","b":6,"s":"영","a":2,"n":9,"t":"적절한 매체와 전략을 활용하여 창의적으로 의미를 생성하고 표현한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]},{"c":"6영02-10","b":6,"s":"영","a":2,"n":10,"t":"의사소통 활동에 흥미와 자신감을 가지고 참여하여 협력적으로 수행한다.","v":"A","src":["lessonflow.page","m.blog.naver.com","whatquiz.co.kr"]}],"hours":{"2":{"국어":482,"수학":256,"바른 생활":144,"슬기로운 생활":224,"즐거운 생활":400,"창의적 체험활동":238},"4":{"국어":408,"사회/도덕":272,"수학":272,"과학/실과":204,"체육":204,"예술(음악/미술)":272,"영어":136,"창의적 체험활동":204},"6":{"국어":408,"사회/도덕":272,"수학":272,"과학/실과":340,"체육":204,"예술(음악/미술)":272,"영어":204,"창의적 체험활동":204}},"total":{"2":1744,"4":1972,"6":2176},"themes":[{"g":1,"sem":1,"names":["학교","사람들"],"v":"B","src":"menewsoft.com 1학년 통합교과 안내"},{"g":1,"sem":2,"names":["우리나라","탐험"],"v":"B","src":"menewsoft.com 1학년 통합교과 안내"},{"g":2,"sem":1,"names":["나","자연","마을","세계"],"v":"B","src":"네이버 블로그(njel66) 초2-1 통합 교과서 소개"},{"g":2,"sem":2,"names":["계절","인물","물건","기억"],"v":"C","src":"이전 조사 결과(이번 빌드에서 재확인하지 못함)"}],"textbook":["국정: 1~2학년 통합교과(바른·슬기로운·즐거운 생활) 주제 교과서, 국어 1~6학년(3~4학년 국어활동 포함), 수학 1~2학년, 도덕 3~6학년","검정: 사회, 수학(3~6학년), 과학, 실과, 체육, 음악, 미술, 영어 → 출판사마다 단원 구성이 다릅니다."],"sources":[{"name":"교육부 고시 제2022-33호 「초등학교 교육과정」(국가교육과정정보센터 NCIC)","url":"https://ncic.re.kr","role":"공식 원문(최종 확인처)"},{"name":"Lesson Flow AI 초등 성취기준(교과·학년군별)","url":"https://lessonflow.page/성취기준","role":"대조 출처"},{"name":"왓퀴즈 성취기준 사전","url":"https://whatquiz.co.kr/curriculum/2022/elementary/","role":"대조 출처"},{"name":"이묭AI 성취기준","url":"https://emyong.kr/standards","role":"대조 출처"},{"name":"에듀프로젝트·아카데미즈 등 교사 자료","url":"","role":"보조 대조 출처"},{"name":"달림쌤 블로그 「2022 개정 교육과정 초등학교 성취기준」(2023.4.16.)","url":"https://blog.naver.com/wintersky2/223076262975","role":"기초 목록(문구는 대조 결과로 보정)"},{"name":"한국교과서협회 2022 개정 교육과정(시간 배당 기준, 국·검정 구분)","url":"https://www.ktbook.com/user/e-data/info/education/edu00.do","role":"시간 배당 기준"}]};</script>
+<script>(function(){
+'use strict';
+/* ===== 핵심 로직 (DOM 비의존) ===== */
+var D = window.CC_DATA;
+var SUBJ = {}; D.subjects.forEach(function (s) { SUBJ[s.id] = s; });
+var STD = D.standards; var BYCODE = {}; STD.forEach(function (s) { BYCODE[s.c] = s; });
+var BAND_LABEL = { 2: '1~2학년군', 4: '3~4학년군', 6: '5~6학년군' };
+var MONTHS = ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '1', '2'];
+var RTYPES = ['유지', '순서 변경', '통합(주제 중심)', '압축', '확장·심화', '대체', '신설(학교자율시간)'];
+var VLABEL = { A: '복수 출처 일치', B: '단일 출처', C: '미확인' };
+var KEY = 'cc2022_compass_v2';
+
+function bandOf(g) { g = +g; return g <= 2 ? 2 : g <= 4 ? 4 : 6; }
+function pairOf(g) { g = +g; return g % 2 ? g + 1 : g - 1; }
+function areaName(b, s, a) { return D.areas[b + '|' + s + '|' + a] || ('영역 ' + a); }
+function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function uid() { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
+function subjsOfBand(b) { return D.subjects.filter(function (s) { return s.bands.indexOf(+b) >= 0; }); }
+function groupsOfBand(b) { return Object.keys(D.hours[b]); }
+function gradeBase(g, grp) { var h = D.hours[bandOf(g)][grp]; return h ? h / 2 : 0; }
+
+/* ----- 상태 ----- */
+function defState() {
+  return { ver: 2, school: { name: '', office: '', year: new Date().getFullYear(), author: '' },
+    basket: [], projects: [], units: [], plans: { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] } };
+}
+function normalizeState(o) {
+  var d = defState();
+  if (!o || typeof o !== 'object') return d;
+  d.school = Object.assign(d.school, o.school || {});
+  d.basket = Array.isArray(o.basket) ? o.basket.filter(function (c) { return BYCODE[c]; }) : [];
+  d.projects = Array.isArray(o.projects) ? o.projects : [];
+  d.units = Array.isArray(o.units) ? o.units : [];
+  for (var g = 1; g <= 6; g++) d.plans[g] = (o.plans && Array.isArray(o.plans[g])) ? o.plans[g] : [];
+  return d;
+}
+
+/* ----- 검색·필터 ----- */
+function filterStd(f) {
+  var q = (f.q || '').trim().toLowerCase(); var words = q ? q.split(/\s+/) : [];
+  return STD.filter(function (s) {
+    if (f.band && s.b !== +f.band) return false;
+    if (f.subj && s.s !== f.subj) return false;
+    if (f.area && s.a !== +f.area) return false;
+    if (f.v && s.v !== f.v) return false;
+    if (words.length) {
+      var hay = (s.c + ' ' + s.t + ' ' + areaName(s.b, s.s, s.a) + ' ' + SUBJ[s.s].name).toLowerCase();
+      for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
+    }
+    return true;
+  });
+}
+
+/* ----- 활동·평가 제안 (규칙 기반 초안) ----- */
+var VERB_RULES = [
+  [/실험|관찰|측정/, '관찰·실험', '실험 계획 세우기 → 관찰·측정 → 결과를 표·그래프로 정리 → 결론 발표', '실험 관찰 기록지·과정 관찰 평가'],
+  [/조사|탐색|탐구|찾/, '조사·탐구', '탐구 질문 만들기 → 자료 조사(면담·검색·현장) → 탐구 보고서 작성·공유', '탐구 보고서 루브릭'],
+  [/만들|설계|제작|고안|구상/, '설계·제작', '문제 정의 → 아이디어 스케치 → 시제품·작품 제작 → 갤러리 워크로 피드백', '산출물 평가·동료평가'],
+  [/토의|토론|의견|주장|면담|대화/, '토의·토론', '쟁점 제시 → 근거 준비 → 모둠 토의·토론 → 합의안 정리', '토의·토론 관찰 체크리스트'],
+  [/계산|해결|어림|구할|나타낼/, '문제 해결', '실생활 문제 상황 제시 → 해결 전략 공유 → 다양한 풀이 비교 → 문제 만들기', '서술형 문항·풀이 과정 평가'],
+  [/읽|쓴|쓰|요약|글/, '읽기·쓰기', '글 읽고 핵심 정리 → 생각 그물 → 초고 쓰기 → 함께 고쳐 쓰기', '글쓰기 루브릭·포트폴리오'],
+  [/노래|연주|악기|음악|가락|리듬/, '음악 활동', '감상 → 리듬·가락 탐색 → 모둠 연주·창작 → 발표회', '실기 관찰·자기평가', '음즐'],
+  [/작품|표현|감상|미술|조형/, '표현·감상', '대상 탐색 → 아이디어 발상 → 표현 활동 → 감상·비평 나눔', '작품·감상문 평가', '미음즐체국'],
+  [/놀이|움직|스포츠|운동|체력|게임/, '신체 활동', '기본 움직임 익히기 → 모둠 게임 → 전략 협의 → 경기·성찰', '실기·태도 관찰 평가', '체즐바슬'],
+  [/실천|태도|기른|지닌|갖는|가진|존중|소중/, '실천·성찰', '생활 속 실천 과제 정하기 → 실천 기록(1~2주) → 성찰 나눔', '실천 기록장·자기평가'],
+  [/말한|발표|듣/, '말하기·듣기', '짝 대화 → 모둠 발표 준비 → 발표·질문 주고받기', '발표 관찰 체크리스트']
+];
+var SUBJ_DEFAULT = {
+  '과': ['관찰·실험', '탐구 질문 → 가설·실험 설계 → 관찰·측정 → 결과 해석·모형으로 설명', '실험 보고서·과정 관찰'],
+  '수': ['문제 해결', '구체물·그림으로 원리 탐색 → 다양한 방법 비교 → 실생활 문제 만들기', '서술형·수행 과제'],
+  '사': ['조사·탐구', '자료(지도·통계·사진) 분석 → 탐구 질문 해결 → 결과 발표', '탐구 보고서 루브릭'],
+  '도': ['실천·성찰', '딜레마 토의 → 역할극 → 실천 계획·기록', '실천 기록장·자기평가'],
+  '실': ['설계·제작', '생활 문제 확인 → 설계 → 실습·제작 → 평가·개선', '실습 과정 평가'],
+  '영': ['의사소통 활동', '듣고 따라 하기 → 짝 대화·역할 놀이 → 짧은 발표', '말하기·듣기 관찰'],
+  '국': ['읽기·쓰기', '글 읽고 핵심 정리 → 생각 나누기 → 표현·고쳐 쓰기', '글쓰기 루브릭']
+};
+function suggest(s) {
+  var out = [];
+  VERB_RULES.forEach(function (r) { if (out.length < 3 && r[0].test(s.t) && (!r[4] || r[4].indexOf(s.s) >= 0)) out.push({ type: r[1], act: r[2], eval: r[3] }); });
+  var d = SUBJ_DEFAULT[s.s];
+  if (d && out.length < 2 && !out.some(function (o) { return o.type === d[0]; })) out.unshift({ type: d[0], act: d[1], eval: d[2] });
+  if (!out.length) out.push({ type: '개념 학습', act: '개념 탐색 → 예시·반례 분류 → 개념 지도 그리기 → 적용 문제', eval: '형성평가 문항' });
+  return out;
+}
+
+/* ----- 프로젝트 추천 ----- */
+var TEMPLATES = [
+  { id: 'env', name: '기후·환경 지킴이', q: '우리는 어떻게 지구를 위한 생활을 실천할 수 있을까?', kw: ['환경', '기후', '생태', '지속가능', '자원', '에너지', '자연', '재활용', '생물'] },
+  { id: 'local', name: '우리 고장·지역 탐험', q: '우리 지역을 더 살기 좋은 곳으로 만들려면?', kw: ['지역', '고장', '마을', '문화유산', '장소', '지도', '공동체', '교류'] },
+  { id: 'health', name: '건강·안전한 생활', q: '나와 친구들이 건강하고 안전하게 생활하려면?', kw: ['건강', '안전', '감염병', '운동', '체력', '식생활', '몸', '위험'] },
+  { id: 'rights', name: '인권·평화·민주시민', q: '모두가 존중받는 교실과 사회를 만들려면?', kw: ['인권', '평화', '민주', '권리', '정의', '통일', '규칙', '존중', '다양성'] },
+  { id: 'digital', name: '디지털·인공지능 탐구', q: '인공지능을 슬기롭게 활용하려면?', kw: ['디지털', '인공지능', '매체', '자료', '프로그램', '로봇', '정보', '그래프'] },
+  { id: 'career', name: '나의 꿈·진로', q: '나는 어떤 사람으로 자라고 싶을까?', kw: ['진로', '직업', '나를', '자신', '꿈', '적성', '흥미'] },
+  { id: 'culture', name: '전통문화·세계 문화', q: '우리 문화와 세계 문화를 어떻게 알릴 수 있을까?', kw: ['전통', '문화', '세계', '나라', '역사', '유적', '유물', '국가'] },
+  { id: 'econ', name: '경제·나눔 장터', q: '현명한 소비와 나눔 장터를 어떻게 운영할까?', kw: ['경제', '선택', '시장', '소비', '생산', '돈', '나눔', '봉사', '어림'] }
+];
+function keywordsOf(text) { return (text || '').split(/[\s,·/]+/).map(function (w) { return w.replace(/[^가-힣A-Za-z0-9]/g, ''); }).filter(function (w) { return w.length >= 2; }); }
+function recommend(band, kws, limit) {
+  var res = [];
+  STD.forEach(function (s) {
+    if (s.b !== +band) return;
+    var hay = s.t + ' ' + areaName(s.b, s.s, s.a); var score = 0, hit = [];
+    kws.forEach(function (k) { if (k && hay.indexOf(k) >= 0) { score += (s.t.indexOf(k) >= 0 ? 2 : 1); hit.push(k); } });
+    if (score) res.push({ s: s, score: score, hit: hit });
+  });
+  res.sort(function (a, b) { return b.score - a.score || a.s.c.localeCompare(b.s.c); });
+  return res.slice(0, limit || 40);
+}
+var PHASES = [
+  ['문제 만나기', 0.10, '탐구 질문 제시, 사전 지식 확인, 프로젝트 안내'],
+  ['계획 세우기', 0.10, '모둠 구성, 역할 분담, 탐구 계획서 작성'],
+  ['탐구하기', 0.35, '자료 조사·실험·현장 체험, 교과별 핵심 개념 학습'],
+  ['산출물 만들기', 0.25, '결과물 제작, 중간 피드백, 수정·보완'],
+  ['발표·공유하기', 0.12, '발표회·전시회, 동료·외부 피드백'],
+  ['성찰하기', 0.08, '자기·동료 평가, 배운 점과 실천 다짐 정리']
+];
+function phasePlan(total) {
+  total = Math.max(0, Math.round(+total || 0)); var out = [], acc = 0;
+  PHASES.forEach(function (p, i) {
+    var n = i === PHASES.length - 1 ? total - acc : Math.max(total ? 1 : 0, Math.round(total * p[1]));
+    if (acc + n > total) n = Math.max(0, total - acc);
+    acc += n; out.push({ name: p[0], hours: n, desc: p[2] });
+  });
+  return out;
+}
+function autoHours(codes, total) {
+  var cnt = {}; codes.forEach(function (c) { var s = BYCODE[c]; if (s) { var g = SUBJ[s.s].group; cnt[g] = (cnt[g] || 0) + 1; } });
+  var keys = Object.keys(cnt), n = codes.length, out = {}, acc = 0;
+  keys.forEach(function (k, i) { var h = i === keys.length - 1 ? total - acc : Math.round(total * cnt[k] / n); h = Math.max(0, h); out[k] = h; acc += h; });
+  return out;
+}
+function rubric(codes) {
+  return codes.map(function (c) {
+    var s = BYCODE[c]; var core = s.t.replace(/(할 수 있다|한다|이다)\.?$/, '').trim();
+    return { code: c, crit: core, hi: core + '하며, 근거와 과정을 구체적으로 설명하고 새로운 상황에 적용함.', mid: core + '함.', lo: '교사·친구의 도움을 받아 ' + core + '하는 데 참여함.' };
+  });
+}
+
+/* ----- 재구성 계산 ----- */
+function planHours(g, items) {
+  var t = {}; groupsOfBand(bandOf(g)).forEach(function (k) { t[k] = 0; });
+  (items || []).forEach(function (it) { Object.keys(it.hours || {}).forEach(function (k) { t[k] = (t[k] || 0) + (+it.hours[k] || 0); }); });
+  return t;
+}
+function hourCheck(g, items) {
+  var t = planHours(g, items), res = [];
+  Object.keys(t).forEach(function (k) {
+    var base = gradeBase(g, k), v = t[k], st = 'ok', msg = '적정';
+    if (!base) { res.push({ group: k, base: 0, value: v, rate: 0, st: 'ok', msg: '-' }); return; }
+    var rate = v / base;
+    if (v === 0 && k === '창의적 체험활동') { st = 'info'; msg = '미편성(재구성 대상 아님이면 무시)'; }
+    else if (v === 0) { st = 'empty'; msg = '미편성'; }
+    else if ((k === '체육' || k === '예술(음악/미술)') && v < base) { st = 'bad'; msg = '감축 불가 교과 기준 미달'; }
+    else if (rate < 0.8) { st = 'bad'; msg = '기준의 80% 미만'; }
+    else if (rate > 1.2) { st = 'warn'; msg = '기준의 120% 초과'; }
+    else if (v < base) { st = 'warn'; msg = '기준보다 적음(20% 범위 내)'; }
+    res.push({ group: k, base: base, value: v, rate: rate, st: st, msg: msg });
+  });
+  return res;
+}
+function coverage(state, g) {
+  var b = bandOf(g), used = {};
+  [g, pairOf(g)].forEach(function (gg) { (state.plans[gg] || []).forEach(function (it) { (it.stds || []).forEach(function (c) { used[c] = (used[c] || []); if (used[c].indexOf(gg) < 0) used[c].push(gg); }); }); });
+  var all = STD.filter(function (s) { return s.b === b; });
+  var missing = all.filter(function (s) { return !used[s.c]; });
+  return { total: all.length, covered: all.length - missing.length, missing: missing, used: used };
+}
+function seedAreas(state, g) {
+  var b = bandOf(g), have = {};
+  [g, pairOf(g)].forEach(function (gg) { (state.plans[gg] || []).forEach(function (it) { if (it.src) have[it.src] = 1; }); });
+  var added = 0;
+  subjsOfBand(b).forEach(function (sj) {
+    var areas = {};
+    STD.forEach(function (s) { if (s.b === b && s.s === sj.id) (areas[s.a] = areas[s.a] || []).push(s.c); });
+    Object.keys(areas).forEach(function (a) {
+      var src = b + sj.id + a; if (have[src]) return;
+      state.plans[g].push({ id: uid(), src: src, title: sj.name + ' · ' + areaName(b, sj.id, +a), subj: sj.id, kind: 'area', month: 'pool', rtype: '유지', hours: {}, stds: areas[a], note: '' });
+      added++;
+    });
+  });
+  return added;
+}
+function distribute(state, g) {
+  var items = state.plans[g], changed = 0;
+  groupsOfBand(bandOf(g)).forEach(function (grp) {
+    var base = gradeBase(g, grp); if (!base) return;
+    var fixed = 0, empty = [];
+    items.forEach(function (it) {
+      if (it.hours && it.hours[grp]) fixed += +it.hours[grp];
+      else if (it.subj && SUBJ[it.subj] && SUBJ[it.subj].group === grp && it.kind !== 'project') empty.push(it);
+    });
+    var remain = base - fixed; if (remain <= 0 || !empty.length) return;
+    var w = empty.reduce(function (a, it) { return a + Math.max(1, (it.stds || []).length); }, 0), acc = 0;
+    empty.forEach(function (it, i) {
+      var h = i === empty.length - 1 ? remain - acc : Math.round(remain * Math.max(1, (it.stds || []).length) / w);
+      it.hours = it.hours || {}; it.hours[grp] = Math.max(0, h); it.est = true; acc += it.hours[grp]; changed++;
+    });
+  });
+  return changed;
+}
+
+/* ----- 내보내기 ----- */
+function csv(rows) {
+  return '\ufeff' + rows.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+}
+function stdRows(list) {
+  var rows = [['학년군', '교과', '영역', '코드', '성취기준', '검증']];
+  list.forEach(function (s) { rows.push([BAND_LABEL[s.b], SUBJ[s.s].name, areaName(s.b, s.s, s.a), '[' + s.c + ']', s.t, VLABEL[s.v]]); });
+  return rows;
+}
+function planRows(g, items) {
+  var groups = groupsOfBand(bandOf(g));
+  var rows = [['학년', '월', '구분', '제목', '재구성 유형'].concat(groups).concat(['연결 성취기준', '비고'])];
+  items.slice().sort(function (a, b) { return mIdx(a.month) - mIdx(b.month); }).forEach(function (it) {
+    rows.push([g + '학년', it.month === 'pool' ? '미배치' : it.month + '월', it.kind === 'project' ? '프로젝트' : it.kind === 'unit' ? '단원' : '영역', it.title, it.rtype]
+      .concat(groups.map(function (k) { return (it.hours && it.hours[k]) || ''; })).concat([(it.stds || []).join(' '), it.note || '']));
+  });
+  return rows;
+}
+function mIdx(m) { var i = MONTHS.indexOf(String(m)); return i < 0 ? 99 : i; }
+
+/* ----- 장학 컨설팅: 여러 학교 백업 분석 ----- */
+function analyzeBackup(obj, fname) {
+  var st = normalizeState(obj && obj.state ? obj.state : obj);
+  var rep = { file: fname, school: st.school.name || '(학교명 없음)', office: st.school.office || '', year: st.school.year, grades: [], projects: st.projects.length };
+  for (var g = 1; g <= 6; g++) {
+    var items = st.plans[g]; if (!items.length) { rep.grades.push({ g: g, empty: true }); continue; }
+    var hc = hourCheck(g, items), cv = coverage(st, g);
+    rep.grades.push({ g: g, empty: false, items: items.length, issues: hc.filter(function (h) { return h.st === 'bad' || h.st === 'empty'; }).map(function (h) { return h.group + ' ' + h.msg; }),
+      warns: hc.filter(function (h) { return h.st === 'warn'; }).map(function (h) { return h.group + ' ' + h.msg; }), cov: cv.covered + '/' + cv.total, covRate: cv.total ? cv.covered / cv.total : 0,
+      proj: items.filter(function (i) { return i.kind === 'project'; }).length });
+  }
+  return rep;
+}
+
+if (typeof module !== 'undefined') module.exports = { bandOf: bandOf, pairOf: pairOf, filterStd: filterStd, suggest: suggest, recommend: recommend, phasePlan: phasePlan, autoHours: autoHours, rubric: rubric, planHours: planHours, hourCheck: hourCheck, coverage: coverage, seedAreas: seedAreas, distribute: distribute, csv: csv, defState: defState, normalizeState: normalizeState, analyzeBackup: analyzeBackup };
+
+/* ===== 화면 1: 대시보드 · 성취기준 탐색 · 학년·단원 ===== */
+function vBadge(v) { return '<span class="v v' + v + '" title="' + VLABEL[v] + '">' + v + '</span>'; }
+function subjChip(id) { var s = SUBJ[id]; return '<span class="chip" style="background:' + s.color + '1a;color:' + s.color + '">' + esc(s.name) + '</span>'; }
+function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+
+function viewHome() {
+  var cnt = { A: 0, B: 0, C: 0 }; STD.forEach(function (s) { cnt[s.v]++; });
+  var h = '<h2>대시보드</h2>';
+  h += '<div class="notice info">' + esc(D.meta.curriculum) + ' 초등학교 성취기준 <b>' + STD.length + '개</b>를 학년군·교과·영역별로 정리했습니다. 공문서·평가계획에 옮길 때는 <a href="https://ncic.re.kr" target="_blank" rel="noopener">국가교육과정정보센터(NCIC)</a> 원문으로 최종 확인하세요.</div>';
+  h += '<div class="grid g4">' +
+    '<div class="stat"><b>' + STD.length + '</b><span>전체 성취기준</span></div>' +
+    '<div class="stat"><b>' + D.subjects.length + '</b><span>교과(통합교과 포함)</span></div>' +
+    '<div class="stat"><b class="ok">' + cnt.A + '</b><span>' + vBadge('A') + ' 복수 출처 일치</span></div>' +
+    '<div class="stat"><b class="warn">' + (cnt.B + cnt.C) + '</b><span>' + vBadge('B') + ' 단일 출처·미확인</span></div></div>';
+  h += '<div class="card no-print"><h3>한눈에 보기 (그림으로 보는 교육과정)</h3><div class="vzcards">' +
+    [['overview', '🗺️ 전체 구조', '학년군별 교과 구성과 비중'], ['map', '🧩 학년군 교육과정 지도', '교과 × 영역 타일 지도'], ['flow', '📈 교과 계열 흐름', '1~6학년 영역이 이어지는 모습'], ['hours', '⏱️ 시간 배당 비교', '교과(군)별 시수 막대그래프'], ['annual', '📅 우리 학교 연간 지도', '재구성 계획을 월별 열지도로']]
+      .map(function (m) { return '<button data-act="vzOpen" data-m="' + m[0] + '"><b>' + m[1] + '</b><div class="small mute">' + m[2] + '</div></button>'; }).join('') + '</div></div>';
+  h += '<div class="card"><h3>교과 × 학년군 성취기준 지도 <span class="small mute">(숫자를 누르면 해당 목록으로 이동)</span></h3><div style="overflow-x:auto"><table class="matrix"><thead><tr><th>교과</th><th>1~2학년군</th><th>3~4학년군</th><th>5~6학년군</th></tr></thead><tbody>';
+  D.subjects.forEach(function (s) {
+    h += '<tr><th style="text-align:left">' + subjChip(s.id) + '</th>';
+    [2, 4, 6].forEach(function (b) {
+      var n = STD.filter(function (x) { return x.b === b && x.s === s.id; }).length;
+      h += '<td>' + (n ? '<button data-act="goStd" data-band="' + b + '" data-subj="' + s.id + '">' + n + '</button>' : '<span class="mute">—</span>') + '</td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div></div>';
+  h += '<div class="card"><h3>학년군별 시간 배당 기준 (2년 합계)</h3><div style="overflow-x:auto"><table><thead><tr><th>교과(군)</th><th class="num">1~2학년군</th><th class="num">3~4학년군</th><th class="num">5~6학년군</th></tr></thead><tbody>';
+  var gs = []; [2, 4, 6].forEach(function (b) { groupsOfBand(b).forEach(function (k) { if (gs.indexOf(k) < 0) gs.push(k); }); });
+  gs.forEach(function (k) { h += '<tr><td>' + esc(k) + '</td>' + [2, 4, 6].map(function (b) { return '<td class="num">' + (D.hours[b][k] || '—') + '</td>'; }).join('') + '</tr>'; });
+  h += '<tr><th>학년군별 총 수업 시간 수</th>' + [2, 4, 6].map(function (b) { return '<th class="num">' + D.total[b].toLocaleString() + '</th>'; }).join('') + '</tr></tbody></table></div>';
+  h += '<p class="small mute">학교는 교과(군)별 시수를 20% 범위 내에서 증감할 수 있으며 체육·예술(음악/미술)은 감축할 수 없습니다. 이 프로그램의 학년별 기준은 학년군 시수의 1/2로 계산합니다.</p></div>';
+  h += '<div class="card"><h3>교과서 구분</h3><ul>' + D.textbook.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+  h += '<div class="card"><h3>사용 순서</h3><ol><li><b>성취기준 탐색</b>에서 학년군·교과·키워드로 찾고 바구니에 담기</li><li><b>학년·단원</b>에서 우리 학교 교과서 단원을 등록하고 성취기준 연결</li><li><b>프로젝트 설계</b>에서 주제를 고르면 관련 성취기준 추천 → 차시·시수·루브릭 자동 초안</li><li><b>교육과정 재구성</b>에서 월별 보드에 배치하고 시수·누락 성취기준 자동 점검</li><li><b>장학 컨설팅</b>에서 여러 학교의 백업 파일을 한 번에 분석</li></ol></div>';
+  return h;
+}
+
+function viewExplore() {
+  var f = U.ex, list = filterStd(f);
+  var h = '<h2>성취기준 탐색</h2><div class="layout2"><div class="side"><div class="card no-print">';
+  h += '<label class="f">검색어<input type="search" id="exq" data-bind="ex.q" value="' + esc(f.q) + '" placeholder="예: 분수, 기후, 토론"></label><br>';
+  h += '<label class="f">학년군<select data-bind="ex.band">' + opt('', '전체') + [2, 4, 6].map(function (b) { return opt(b, BAND_LABEL[b], f.band); }).join('') + '</select></label><br>';
+  var subs = f.band ? subjsOfBand(f.band) : D.subjects;
+  h += '<label class="f">교과<select data-bind="ex.subj">' + opt('', '전체') + subs.map(function (s) { return opt(s.id, s.name, f.subj); }).join('') + '</select></label><br>';
+  if (f.band && f.subj) {
+    var as = {}; STD.forEach(function (s) { if (s.b === +f.band && s.s === f.subj) as[s.a] = 1; });
+    h += '<label class="f">영역<select data-bind="ex.area">' + opt('', '전체') + Object.keys(as).map(function (a) { return opt(a, areaName(+f.band, f.subj, +a), f.area); }).join('') + '</select></label><br>';
+  }
+  h += '<label class="f">검증 상태<select data-bind="ex.v">' + opt('', '전체') + opt('A', 'A 복수 출처 일치', f.v) + opt('B', 'B 단일 출처', f.v) + '</select></label><br>';
+  h += '<div class="row"><button class="btn sm" data-act="exReset">조건 초기화</button><button class="btn sm" data-act="exCsv">CSV 저장</button><button class="btn sm" data-act="exAddAll">결과 모두 담기</button></div></div></div><div>';
+  h += '<div class="row"><b>' + list.length + '개</b><span class="mute small">· 바구니 ' + S.basket.length + '개</span><span class="sp"></span><button class="btn sm no-print" data-act="print">인쇄</button></div><br>';
+  if (!list.length) h += '<div class="empty card">조건에 맞는 성취기준이 없습니다.</div>';
+  var lastKey = '';
+  list.slice(0, U.ex.limit).forEach(function (s) {
+    var key = s.b + s.s + s.a;
+    if (key !== lastKey) { h += '<h3>' + BAND_LABEL[s.b] + ' · ' + esc(SUBJ[s.s].name) + ' · (' + s.a + ') ' + esc(areaName(s.b, s.s, s.a)) + '</h3>'; lastKey = key; }
+    h += stdCard(s, true);
+  });
+  if (list.length > U.ex.limit) h += '<div class="row"><button class="btn" data-act="exMore">더 보기 (' + (list.length - U.ex.limit) + '개 남음)</button></div>';
+  h += '</div></div>';
+  return h;
+}
+function stdCard(s, detail) {
+  var inB = S.basket.indexOf(s.c) >= 0;
+  var h = '<div class="std' + (inB ? ' sel' : '') + '"><div class="h"><span class="code">[' + s.c + ']</span>' + subjChip(s.s) + vBadge(s.v) + '<span class="sp"></span>' +
+    '<button class="btn sm ghost no-print" data-act="copy" data-code="' + s.c + '" title="코드와 문구 복사">복사</button>' +
+    '<button class="btn sm no-print" data-act="basket" data-code="' + s.c + '">' + (inB ? '✓ 담김' : '+ 담기') + '</button></div><div class="t">' + esc(s.t) + '</div>';
+  if (detail) {
+    h += '<details><summary>수업 활동·평가 제안 <span class="ai">AI 초안</span></summary><ul class="small">';
+    suggest(s).forEach(function (x) { h += '<li><b>' + esc(x.type) + '</b>: ' + esc(x.act) + ' <span class="mute">/ 평가: ' + esc(x.eval) + '</span></li>'; });
+    h += '</ul><div class="small mute">출처: ' + (s.src.length ? esc(s.src.join(', ')) : '기초 목록') + '</div></details>';
+  }
+  return h + '</div>';
+}
+
+function viewUnits() {
+  var g = +U.un.grade, sem = +U.un.sem, b = bandOf(g);
+  var h = '<h2>학년·단원</h2><div class="row no-print">' + [1, 2, 3, 4, 5, 6].map(function (x) { return '<button class="btn' + (x === g ? ' pri' : '') + '" data-act="unGrade" data-g="' + x + '">' + x + '학년</button>'; }).join('') +
+    '<span class="sp"></span>' + [1, 2].map(function (x) { return '<button class="btn' + (x === sem ? ' pri' : '') + '" data-act="unSem" data-s="' + x + '">' + x + '학기</button>'; }).join('') + '</div><br>';
+  if (b === 2) {
+    var th = D.themes.filter(function (t) { return t.g === g && t.sem === sem; })[0];
+    if (th) h += '<div class="card"><h3>통합교과 주제 교과서 (' + g + '-' + sem + ') ' + vBadge(th.v) + '</h3><div class="row">' + th.names.map(function (n) { return '<span class="chip" style="font-size:14px;padding:4px 12px">' + esc(n) + '</span>'; }).join('') +
+      '</div><p class="small mute">출처: ' + esc(th.src) + '. 주제별로 바른·슬기로운·즐거운 생활 성취기준을 학교에서 연결해 운영합니다(아래 “단원 등록”에서 연결).</p></div>';
+  }
+  var mine = S.units.filter(function (u) { return +u.grade === g && +u.sem === sem; });
+  h += '<div class="card"><div class="row"><h3 style="margin:0">우리 학교 단원 (' + mine.length + ')</h3><span class="sp"></span><button class="btn pri no-print" data-act="unNew">+ 단원 등록</button></div>';
+  h += '<p class="small mute">3~6학년 사회·수학·과학·실과·체육·음악·미술·영어는 검정 교과서라 출판사별로 단원이 다릅니다. 사용하는 교과서의 단원명을 등록하고 성취기준을 연결하세요.</p>';
+  if (!mine.length) h += '<div class="empty">등록된 단원이 없습니다.</div>';
+  else {
+    h += '<table><thead><tr><th>교과</th><th>단원명</th><th>출판사</th><th class="num">차시</th><th>성취기준</th><th class="no-print"></th></tr></thead><tbody>';
+    mine.forEach(function (u) {
+      h += '<tr><td>' + subjChip(u.subj) + '</td><td><b>' + esc(u.name) + '</b>' + (u.note ? '<div class="small mute">' + esc(u.note) + '</div>' : '') + '</td><td>' + esc(u.pub || '') + '</td><td class="num">' + (u.hours || '') + '</td><td class="small">' +
+        (u.stds || []).map(function (c) { return '<span class="code" title="' + esc(BYCODE[c] ? BYCODE[c].t : '') + '">[' + c + ']</span>'; }).join(' ') + '</td><td class="no-print" style="white-space:nowrap">' +
+        '<button class="btn sm" data-act="unEdit" data-id="' + u.id + '">수정</button> <button class="btn sm" data-act="unToPlan" data-id="' + u.id + '">재구성 보드로</button> <button class="btn sm danger" data-act="unDel" data-id="' + u.id + '">삭제</button></td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  h += '</div><div class="card tree"><h3>' + BAND_LABEL[b] + ' 교육과정 영역과 성취기준</h3><p class="small mute">성취기준은 학년군(2년) 단위로 제시됩니다. ' + g + '학년과 ' + pairOf(g) + '학년이 나누어 지도합니다.</p>';
+  subjsOfBand(b).forEach(function (sj) {
+    var list = STD.filter(function (s) { return s.b === b && s.s === sj.id; });
+    h += '<details><summary style="font-size:15px">' + subjChip(sj.id) + ' ' + list.length + '개</summary>';
+    var last = 0;
+    list.forEach(function (s) {
+      if (s.a !== last) { if (last) h += '</ul></div>'; h += '<div class="area"><h4>(' + s.a + ') ' + esc(areaName(b, sj.id, s.a)) + '</h4><ul class="clean">'; last = s.a; }
+      h += '<li class="small"><span class="code">[' + s.c + ']</span> ' + esc(s.t) + ' ' + vBadge(s.v) + '</li>';
+    });
+    h += '</ul></div></details>';
+  });
+  return h + '</div>';
+}
+
+function stdPicker(band, selected, idp) {
+  var h = '<div class="row"><input type="search" id="' + idp + 'q" placeholder="코드·문구 검색" data-act-input="pickFilter" data-band="' + band + '"><select id="' + idp + 's" data-act-change="pickFilter"><option value="">전체 교과</option>' +
+    subjsOfBand(band).map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('') + '</select><span class="mute small">선택 <b id="' + idp + 'n">' + selected.length + '</b>개</span></div><div class="pick" id="' + idp + 'list">';
+  STD.forEach(function (s) {
+    if (s.b !== +band) return;
+    h += '<label data-s="' + s.s + '" data-txt="' + esc((s.c + ' ' + s.t).toLowerCase()) + '"><input type="checkbox" value="' + s.c + '"' + (selected.indexOf(s.c) >= 0 ? ' checked' : '') + '><span><span class="code">[' + s.c + ']</span> ' + esc(s.t) + '</span></label>';
+  });
+  return h + '</div>';
+}
+
+/* ===== 화면 2: 프로젝트 설계 · 교육과정 재구성 · 장학 컨설팅 · 자료 관리 ===== */
+var PJ_STEPS = ['1. 주제·학년', '2. 성취기준', '3. 차시·시수', '4. 평가', '5. 완성'];
+function curProject() { return S.projects.filter(function (p) { return p.id === U.pj.cur; })[0] || null; }
+
+function viewProject() {
+  var p = curProject();
+  if (!p) {
+    var h = '<h2>프로젝트 수업 설계</h2><div class="card"><div class="row"><h3 style="margin:0">주제 템플릿으로 시작</h3><span class="sp"></span><button class="btn pri" data-act="pjNew" data-tpl="">+ 빈 프로젝트</button></div><br><div class="grid g4">';
+    TEMPLATES.forEach(function (t) { h += '<button class="stat" style="text-align:left;cursor:pointer" data-act="pjNew" data-tpl="' + t.id + '"><b style="font-size:16px">' + esc(t.name) + '</b><span>' + esc(t.q) + '</span></button>'; });
+    h += '</div></div><div class="card"><h3>저장된 프로젝트 (' + S.projects.length + ')</h3>';
+    if (!S.projects.length) h += '<div class="empty">아직 만든 프로젝트가 없습니다.</div>';
+    else {
+      h += '<table><thead><tr><th>제목</th><th>학년</th><th class="num">차시</th><th class="num">성취기준</th><th></th></tr></thead><tbody>';
+      S.projects.forEach(function (q) { h += '<tr><td><b>' + esc(q.title || '(제목 없음)') + '</b><div class="small mute">' + esc(q.question || '') + '</div></td><td>' + q.grade + '학년</td><td class="num">' + q.total + '</td><td class="num">' + q.stds.length + '</td><td style="white-space:nowrap"><button class="btn sm pri" data-act="pjOpen" data-id="' + q.id + '">열기</button> <button class="btn sm" data-act="pjDup" data-id="' + q.id + '">복제</button> <button class="btn sm danger" data-act="pjDel" data-id="' + q.id + '">삭제</button></td></tr>'; });
+      h += '</tbody></table>';
+    }
+    return h + '</div>';
+  }
+  var st = U.pj.step, b = bandOf(p.grade);
+  var h2 = '<div class="row no-print"><button class="btn" data-act="pjClose">← 목록</button><h2 style="margin:0">' + esc(p.title || '새 프로젝트') + '</h2></div><br><div class="steps no-print">' +
+    PJ_STEPS.map(function (n, i) { return '<button class="' + (i === st ? 'on' : i < st ? 'done' : '') + '" data-act="pjStep" data-i="' + i + '">' + n + '</button>'; }).join('') + '</div>';
+  if (st === 0) {
+    h2 += '<div class="card grid g2"><label class="f">프로젝트 제목<input type="text" data-pj="title" value="' + esc(p.title) + '"></label>' +
+      '<label class="f">학년<select data-pj="grade">' + [1, 2, 3, 4, 5, 6].map(function (g) { return opt(g, g + '학년', p.grade); }).join('') + '</select></label>' +
+      '<label class="f" style="grid-column:1/-1">탐구 질문(Driving Question)<input type="text" data-pj="question" value="' + esc(p.question) + '"></label>' +
+      '<label class="f" style="grid-column:1/-1">핵심 키워드 (쉼표·띄어쓰기로 구분, 성취기준 추천에 사용)<input type="text" data-pj="kw" value="' + esc(p.kw) + '"></label>' +
+      '<label class="f">운영 시기<input type="text" data-pj="period" value="' + esc(p.period || '') + '" placeholder="예: 5월 2주~6월 1주"></label>' +
+      '<label class="f">총 차시<input type="number" min="1" max="200" data-pj="total" value="' + p.total + '"></label></div>';
+  } else if (st === 1) {
+    var rec = recommend(b, keywordsOf(p.kw), 40);
+    h2 += '<div class="card"><h3>추천 성취기준 <span class="small mute">키워드: ' + esc(p.kw || '없음') + ' · ' + BAND_LABEL[b] + '</span></h3>';
+    if (!rec.length) h2 += '<div class="empty">추천 결과가 없습니다. 1단계에서 키워드를 바꾸거나 아래 전체 목록에서 직접 고르세요.</div>';
+    rec.forEach(function (r) {
+      var on = p.stds.indexOf(r.s.c) >= 0;
+      h2 += '<div class="std' + (on ? ' sel' : '') + '"><div class="h"><span class="code">[' + r.s.c + ']</span>' + subjChip(r.s.s) + vBadge(r.s.v) + '<span class="small mute">일치: ' + esc(r.hit.join(', ')) + '</span><span class="sp"></span><button class="btn sm' + (on ? '' : ' pri') + '" data-act="pjToggle" data-code="' + r.s.c + '">' + (on ? '✓ 선택됨' : '+ 선택') + '</button></div><div class="t">' + esc(r.s.t) + '</div></div>';
+    });
+    h2 += '</div><div class="card"><h3>직접 선택 (' + BAND_LABEL[b] + ' 전체)</h3>' + stdPicker(b, p.stds, 'pjp') + '</div>';
+    if (S.basket.length) h2 += '<div class="row"><button class="btn" data-act="pjFromBasket">바구니의 ' + BAND_LABEL[b] + ' 성취기준 가져오기</button></div>';
+  } else if (st === 2) {
+    if (!p.phases || !p.phases.length) p.phases = phasePlan(p.total);
+    var sumP = p.phases.reduce(function (a, x) { return a + (+x.hours || 0); }, 0);
+    h2 += '<div class="card"><div class="row"><h3 style="margin:0">차시 흐름</h3><span class="sp"></span><button class="btn sm" data-act="pjPhaseAuto">총 ' + p.total + '차시로 자동 배분</button></div><table><thead><tr><th>단계</th><th class="num">차시</th><th>주요 활동</th></tr></thead><tbody>';
+    p.phases.forEach(function (x, i) { h2 += '<tr><td><b>' + esc(x.name) + '</b></td><td class="num"><input type="number" min="0" data-ph="' + i + '" data-k="hours" value="' + x.hours + '"></td><td><textarea data-ph="' + i + '" data-k="desc" rows="2">' + esc(x.desc) + '</textarea></td></tr>'; });
+    h2 += '</tbody></table><p class="' + (sumP === +p.total ? 'ok' : 'warn') + ' small">단계 합계 ' + sumP + '차시 / 총 ' + p.total + '차시</p></div>';
+    var grps = groupsOfBand(b), sumH = 0;
+    h2 += '<div class="card"><div class="row"><h3 style="margin:0">교과별 시수 배분</h3><span class="sp"></span><button class="btn sm" data-act="pjHoursAuto">성취기준 수 비율로 자동 배분</button></div><div class="grid g4">';
+    grps.forEach(function (k) { var v = (p.hours && p.hours[k]) || 0; sumH += +v; h2 += '<label class="f">' + esc(k) + '<input type="number" min="0" data-pjh="' + esc(k) + '" value="' + v + '"></label>'; });
+    h2 += '</div><p class="' + (sumH === +p.total ? 'ok' : 'warn') + ' small">교과 시수 합계 ' + sumH + ' / 총 ' + p.total + '차시</p></div>';
+  } else if (st === 3) {
+    if (!p.rubric || p.rubric.length !== p.stds.length) p.rubric = rubric(p.stds);
+    h2 += '<div class="card"><div class="row"><h3 style="margin:0">평가 루브릭 <span class="ai">AI 초안</span></h3><span class="sp"></span><button class="btn sm" data-act="pjRubricReset">초안 다시 만들기</button></div>';
+    if (!p.stds.length) h2 += '<div class="empty">2단계에서 성취기준을 먼저 선택하세요.</div>';
+    p.rubric.forEach(function (r, i) {
+      h2 += '<div class="std"><div class="h"><span class="code">[' + r.code + ']</span></div><div class="grid g3" style="margin-top:6px">' +
+        ['hi', 'mid', 'lo'].map(function (k) { return '<label class="f">' + { hi: '잘함', mid: '보통', lo: '노력 요함' }[k] + '<textarea data-rb="' + i + '" data-k="' + k + '">' + esc(r[k]) + '</textarea></label>'; }).join('') + '</div></div>';
+    });
+    h2 += '<label class="f">산출물·평가 방법<textarea data-pj="product">' + esc(p.product || '') + '</textarea></label></div>';
+  } else {
+    h2 += '<div class="card row no-print"><button class="btn pri" data-act="pjToPlan">재구성 보드에 추가</button><button class="btn" data-act="pjDoc">한글/워드용 문서 저장</button><button class="btn" data-act="print">인쇄·PDF</button></div>' + projectDoc(p);
+  }
+  h2 += '<div class="row end no-print">' + (st > 0 ? '<button class="btn" data-act="pjStep" data-i="' + (st - 1) + '">이전</button>' : '') + (st < 4 ? '<button class="btn pri" data-act="pjStep" data-i="' + (st + 1) + '">다음</button>' : '') + '</div>';
+  return h2;
+}
+function projectDoc(p) {
+  var b = bandOf(p.grade), h = '<div class="card" id="pjdoc"><h2 style="text-align:center">' + esc(p.title || '프로젝트 수업 계획') + '</h2><table>';
+  h += '<tr><th style="width:140px">학년</th><td>' + p.grade + '학년</td><th style="width:120px">총 차시</th><td>' + p.total + '차시</td></tr><tr><th>운영 시기</th><td colspan="3">' + esc(p.period || '') + '</td></tr><tr><th>탐구 질문</th><td colspan="3">' + esc(p.question || '') + '</td></tr>';
+  h += '<tr><th>교과별 시수</th><td colspan="3">' + Object.keys(p.hours || {}).filter(function (k) { return +p.hours[k]; }).map(function (k) { return esc(k) + ' ' + p.hours[k]; }).join(', ') + '</td></tr></table><h3>관련 성취기준</h3><table>';
+  p.stds.forEach(function (c) { var s = BYCODE[c]; h += '<tr><td style="width:110px" class="code">[' + c + ']</td><td style="width:90px">' + esc(SUBJ[s.s].name) + '</td><td>' + esc(s.t) + '</td></tr>'; });
+  h += '</table><h3>차시 흐름</h3><table><tr><th>단계</th><th class="num">차시</th><th>활동</th></tr>';
+  (p.phases || []).forEach(function (x) { h += '<tr><td>' + esc(x.name) + '</td><td class="num">' + x.hours + '</td><td>' + esc(x.desc) + '</td></tr>'; });
+  h += '</table><h3>평가 루브릭</h3><table><tr><th>성취기준</th><th>잘함</th><th>보통</th><th>노력 요함</th></tr>';
+  (p.rubric || []).forEach(function (r) { h += '<tr><td class="code">[' + r.code + ']</td><td>' + esc(r.hi) + '</td><td>' + esc(r.mid) + '</td><td>' + esc(r.lo) + '</td></tr>'; });
+  h += '</table>' + (p.product ? '<h3>산출물·평가 방법</h3><p>' + esc(p.product).replace(/\n/g, '<br>') + '</p>' : '') + '<p class="small mute">' + esc(D.meta.curriculum) + ' · ' + BAND_LABEL[b] + ' · 활동·루브릭은 자동 생성 초안이므로 학교 상황에 맞게 수정하여 사용</p></div>';
+  return h;
+}
+
+function viewRecon() {
+  var g = +U.rc.grade, b = bandOf(g), items = S.plans[g];
+  var h = '<h2>교육과정 재구성</h2><div class="row no-print">' + [1, 2, 3, 4, 5, 6].map(function (x) { return '<button class="btn' + (x === g ? ' pri' : '') + '" data-act="rcGrade" data-g="' + x + '">' + x + '학년</button>'; }).join('') + '<span class="sp"></span>' +
+    '<button class="btn" data-act="rcSeed">교육과정 영역 불러오기</button><button class="btn" data-act="rcNew">+ 항목 추가</button><button class="btn" data-act="rcDist">빈 시수 자동 배분</button><button class="btn" data-act="rcCsv">CSV 저장</button><button class="btn" data-act="print">인쇄</button><button class="btn danger" data-act="rcClear">초기화</button></div><br>';
+  if (!items.length) h += '<div class="notice info">“교육과정 영역 불러오기”를 누르면 ' + BAND_LABEL[b] + ' 각 교과의 영역이 카드로 만들어집니다(짝 학년 ' + pairOf(g) + '학년에 이미 배치된 영역은 제외). 학년·단원 탭의 단원이나 프로젝트도 보드로 보낼 수 있습니다.</div>';
+  var hc = hourCheck(g, items);
+  h += '<div class="card"><h3>' + g + '학년 시수 점검 <span class="small mute">(학년 기준 = 학년군 시수 ÷ 2)</span></h3><div class="grid g3">';
+  hc.forEach(function (x) {
+    var pct = x.base ? Math.min(150, Math.round(x.rate * 100)) : 0, cls = x.st === 'bad' ? 'bad' : x.st === 'warn' ? 'warn' : x.st === 'ok' ? 'ok' : '';
+    h += '<div><div class="row small"><b>' + esc(x.group) + '</b><span class="sp"></span>' + x.value + ' / ' + x.base + '시간</div><div class="bar ' + cls + '"><i style="width:' + Math.min(100, pct) + '%"></i></div><div class="small ' + cls + '">' + Math.round(x.rate * 100) + '% · ' + esc(x.msg) + '</div></div>';
+  });
+  var tot = hc.reduce(function (a, x) { return a + x.value; }, 0);
+  h += '</div><p class="small">편성 합계 <b>' + tot + '</b>시간 / 학년 기준 ' + (D.total[b] / 2) + '시간</p></div>';
+  var cv = coverage(S, g);
+  h += '<div class="card"><h3>' + BAND_LABEL[b] + ' 성취기준 반영 (' + g + '·' + pairOf(g) + '학년 합산)</h3><div class="bar ' + (cv.missing.length ? 'warn' : 'ok') + '"><i style="width:' + Math.round(cv.covered / cv.total * 100) + '%"></i></div><p class="small">' + cv.covered + ' / ' + cv.total + '개 반영 · 누락 <b class="' + (cv.missing.length ? 'bad' : 'ok') + '">' + cv.missing.length + '개</b></p>';
+  if (cv.missing.length) h += '<details><summary>누락 성취기준 보기</summary><ul class="small">' + cv.missing.map(function (s) { return '<li><span class="code">[' + s.c + ']</span> ' + esc(s.t) + '</li>'; }).join('') + '</ul></details>';
+  h += '</div><div class="board" id="board">';
+  ['pool'].concat(MONTHS).forEach(function (m) {
+    var its = items.filter(function (i) { return String(i.month) === m; });
+    var sum = its.reduce(function (a, i) { return a + Object.keys(i.hours || {}).reduce(function (x, k) { return x + (+i.hours[k] || 0); }, 0); }, 0);
+    h += '<div class="col" data-drop="' + m + '"><h4><span>' + (m === 'pool' ? '미배치' : m + '월') + '</span><span class="mute">' + sum + '시간</span></h4>';
+    its.forEach(function (it) {
+      var hs = Object.keys(it.hours || {}).filter(function (k) { return +it.hours[k]; }).map(function (k) { return k.replace('(음악/미술)', '') + ' ' + it.hours[k]; }).join(', ');
+      var col = it.kind === 'project' ? '#7c3aed' : (SUBJ[it.subj] ? SUBJ[it.subj].color : '#94a3b8');
+      h += '<div class="item" draggable="true" data-drag="' + it.id + '" style="border-left-color:' + col + '"><div class="tt">' + (it.kind === 'project' ? '★ ' : '') + esc(it.title) + '</div><div class="meta">' + esc(it.rtype) + ' · 성취기준 ' + (it.stds || []).length + '개' + (hs ? ' · ' + esc(hs) + (it.est ? '(추정)' : '') : '') + '</div>' +
+        '<div class="row no-print" style="margin-top:4px"><select class="small" data-move="' + it.id + '" aria-label="월 이동">' + opt('pool', '미배치', it.month) + MONTHS.map(function (x) { return opt(x, x + '월', it.month); }).join('') + '</select><button class="btn sm" data-act="rcEdit" data-id="' + it.id + '">편집</button></div></div>';
+    });
+    h += '</div>';
+  });
+  return h + '</div><p class="small mute no-print">카드를 끌어 다른 달로 옮기거나, 카드의 월 선택 상자로 이동할 수 있습니다(태블릿·키보드 사용 가능).</p>';
+}
+
+function viewConsult() {
+  var h = '<h2>장학 컨설팅 · 학교 교육과정 점검</h2><div class="notice info">각 학교에서 [자료 관리 → 백업 파일 저장]으로 만든 파일을 여러 개 한꺼번에 불러와 시수 기준 준수, 성취기준 반영률, 프로젝트 운영 현황을 비교합니다. 파일은 이 컴퓨터 안에서만 분석되고 어디에도 전송되지 않습니다.</div>';
+  h += '<div class="card no-print row"><label class="btn pri" for="cfile">학교 백업 파일 불러오기 (여러 개 선택 가능)</label><input id="cfile" type="file" accept=".json,application/json" multiple style="display:none" data-act-change="consultLoad"><button class="btn" data-act="consultSelf">현재 학교 데이터 추가</button><span class="sp"></span><button class="btn" data-act="consultCsv"' + (U.cs.reports.length ? '' : ' disabled') + '>점검 결과 CSV</button><button class="btn danger" data-act="consultClear">비우기</button></div>';
+  if (!U.cs.reports.length) return h + '<div class="empty card">불러온 학교가 없습니다.</div>';
+  h += '<div class="card" style="overflow-x:auto"><table><thead><tr><th>학교</th><th>학년</th><th class="num">항목</th><th class="num">프로젝트</th><th>성취기준 반영</th><th>기준 위반</th><th>주의</th></tr></thead><tbody>';
+  U.cs.reports.forEach(function (r) {
+    var gs = r.grades.filter(function (x) { return !x.empty; });
+    if (!gs.length) { h += '<tr><td><b>' + esc(r.school) + '</b><div class="small mute">' + esc(r.file) + '</div></td><td colspan="6" class="mute">재구성 계획 없음</td></tr>'; return; }
+    gs.forEach(function (x, i) {
+      h += '<tr>' + (i === 0 ? '<td rowspan="' + gs.length + '"><b>' + esc(r.school) + '</b><div class="small mute">' + esc(r.office) + ' ' + esc(r.year) + '<br>' + esc(r.file) + '</div></td>' : '') + '<td>' + x.g + '학년</td><td class="num">' + x.items + '</td><td class="num">' + x.proj + '</td><td><span class="' + (x.covRate >= 1 ? 'ok' : x.covRate >= 0.9 ? 'warn' : 'bad') + '">' + x.cov + ' (' + Math.round(x.covRate * 100) + '%)</span></td><td class="small bad">' + (x.issues.map(esc).join('<br>') || '<span class="ok">없음</span>') + '</td><td class="small warn">' + x.warns.map(esc).join('<br>') + '</td></tr>';
+    });
+  });
+  return h + '</tbody></table></div>';
+}
+
+function viewData() {
+  var h = '<h2>자료 관리</h2><div class="card grid g2"><label class="f">학교명<input type="text" data-sc="name" value="' + esc(S.school.name) + '"></label><label class="f">교육청·교육지원청<input type="text" data-sc="office" value="' + esc(S.school.office) + '"></label><label class="f">학년도<input type="number" data-sc="year" value="' + esc(S.school.year) + '"></label><label class="f">작성자<input type="text" data-sc="author" value="' + esc(S.school.author) + '"></label></div>';
+  h += '<div class="card"><h3>백업·복원</h3><p class="small mute">작업 내용은 이 브라우저에만 저장됩니다. 다른 컴퓨터로 옮기거나 장학 컨설팅에 제출할 때 백업 파일을 사용하세요.</p><div class="row"><button class="btn pri" data-act="backup">백업 파일 저장</button><label class="btn" for="rfile">백업 파일 불러오기</label><input id="rfile" type="file" accept=".json,application/json" style="display:none" data-act-change="restore"><button class="btn" data-act="allCsv">성취기준 ' + STD.length + '개 CSV</button><button class="btn danger" data-act="reset">모든 작업 삭제</button></div></div>';
+  h += '<div class="card"><h3>자료 출처와 검증</h3><p>' + vBadge('A') + ' 기초 목록과 공개 출처 2곳 이상이 같은 문구 · ' + vBadge('B') + ' 공개 출처 1곳에서만 확인 — NCIC 원문 확인 권장</p><ul>' +
+    D.sources.map(function (s) { return '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : esc(s.name)) + ' <span class="mute small">— ' + esc(s.role) + '</span></li>'; }).join('') + '</ul><h3>보정 내역</h3><ul class="small">' + D.meta.corrections.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul><p class="small mute">데이터 버전 ' + esc(D.meta.version) + ' · 생성일 ' + esc(D.meta.built) + '</p></div>';
+  return h;
+}
+
+/* ===== 한눈에 보기: SVG 인포그래픽 (DOM 비의존, 문자열 생성) ===== */
+var VZ_FONT = "'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+var BAND_COLOR = { 2: '#93c5fd', 4: '#3b82f6', 6: '#1e3a8a' };
+
+function textW(str, fs) { var w = 0; for (var i = 0; i < str.length; i++) w += str.charCodeAt(i) > 0x2e80 ? fs : fs * 0.56; return w; }
+function wrapText(str, maxW, fs, maxLines) {
+  var words = String(str).split(' '), lines = [], cur = '';
+  words.forEach(function (w) {
+    var t = cur ? cur + ' ' + w : w;
+    if (textW(t, fs) <= maxW) { cur = t; return; }
+    if (cur) lines.push(cur);
+    cur = '';
+    while (textW(w, fs) > maxW) { var n = Math.max(1, Math.floor(maxW / fs)); lines.push(w.slice(0, n)); w = w.slice(n); }
+    cur = w;
+  });
+  if (cur) lines.push(cur);
+  if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…'; }
+  return lines;
+}
+function svgText(x, y, lines, o) {
+  o = o || {}; var fs = o.fs || 13, lh = o.lh || Math.round(fs * 1.3);
+  return '<text x="' + x + '" y="' + y + '" font-size="' + fs + '"' + (o.fill ? ' fill="' + o.fill + '"' : '') + (o.weight ? ' font-weight="' + o.weight + '"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + '>' +
+    lines.map(function (l, i) { return '<tspan x="' + x + '" dy="' + (i ? lh : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>';
+}
+function svgWrap(w, h, body, title, sub) {
+  var head = '<rect width="' + w + '" height="' + h + '" fill="#ffffff"/>' +
+    '<text x="30" y="40" font-size="24" font-weight="800" fill="#0f2a5f">' + esc(title) + '</text>' +
+    (sub ? '<text x="30" y="64" font-size="14" fill="#6b7280">' + esc(sub) + '</text>' : '') +
+    '<text x="' + (w - 30) + '" y="' + (h - 14) + '" font-size="11" fill="#9ca3af" text-anchor="end">초등 교육과정 나침반 · ' + esc(D.meta.curriculum) + '</text>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" data-w="' + w + '" data-h="' + h + '" font-family="' + VZ_FONT + '" role="img" aria-label="' + esc(title) + '">' + head + body + '</svg>';
+}
+function lighten(hex, a) { // mix with white
+  var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  function m(c) { return Math.round(c + (255 - c) * a); }
+  return 'rgb(' + m(r) + ',' + m(g) + ',' + m(b) + ')';
+}
+/* 성취기준 한 줄 요약: 서술어 어미를 정리해 핵심 내용만 남김 */
+function stdBrief(t) {
+  return t.replace(/\s*(할 수 있다|한다|이다|가진다|갖는다|지닌다|기른다|느낀다|누린다)\.$/, '').replace(/\.$/, '');
+}
+function areasOf(b, s) {
+  var m = {}, order = [];
+  STD.forEach(function (x) { if (x.b === b && x.s === s) { if (!m[x.a]) { m[x.a] = []; order.push(x.a); } m[x.a].push(x); } });
+  return order.map(function (a) { return { a: a, name: areaName(b, s, a), list: m[a] }; });
+}
+
+/* 1. 전체 구조: 학년군별 교과 비중 막대 */
+function svgOverview() {
+  var W = 1400, x0 = 200, BW = W - x0 - 40, y = 100, body = '';
+  [2, 4, 6].forEach(function (b) {
+    var subs = subjsOfBand(b), tot = STD.filter(function (s) { return s.b === b; }).length, x = x0;
+    body += svgText(30, y + 30, [BAND_LABEL[b]], { fs: 18, weight: 800, fill: '#111827' }) +
+      svgText(30, y + 54, ['성취기준 ' + tot + '개 · ' + subs.length + '개 교과', '총 ' + D.total[b].toLocaleString() + '시간(2년)'], { fs: 12, fill: '#6b7280', lh: 16 });
+    subs.forEach(function (sj) {
+      var n = STD.filter(function (s) { return s.b === b && s.s === sj.id; }).length, w = BW * n / tot;
+      body += '<g data-act="vzGo" data-band="' + b + '" data-subj="' + sj.id + '" style="cursor:pointer"><title>' + esc(sj.name + ' ' + n + '개 (' + Math.round(n / tot * 100) + '%)') + '</title>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + (w - 2).toFixed(1) + '" height="84" rx="6" fill="' + sj.color + '"/>';
+      if (w > 44) body += svgText(x + w / 2, y + 36, wrapText(sj.name, w - 8, 13, 2), { fs: 13, weight: 700, fill: '#fff', anchor: 'middle', lh: 15 }) +
+        svgText(x + w / 2, y + 72, [n + '개'], { fs: 12, fill: '#fff', anchor: 'middle' });
+      body += '</g>';
+      x += w;
+    });
+    y += 130;
+  });
+  // 학년군별 교과 수 변화 요약
+  body += svgText(30, y + 10, ['읽는 법: 막대 길이 = 학년군 안에서 해당 교과 성취기준이 차지하는 비중. 막대를 누르면 성취기준 목록으로 이동합니다.'], { fs: 13, fill: '#374151' });
+  return svgWrap(W, y + 50, body, '초등 2022 개정 교육과정 전체 구조', '학년군별 교과 구성과 성취기준 수 (전체 ' + STD.length + '개)');
+}
+
+/* 2. 학년군 교육과정 지도: 교과 × 영역 타일 */
+function svgBandMap(b) {
+  b = +b; var W = 1400, x0 = 210, BW = W - x0 - 30, y = 90, body = '', subs = subjsOfBand(b);
+  var tot = STD.filter(function (s) { return s.b === b; }).length;
+  subs.forEach(function (sj) {
+    var ar = areasOf(b, sj.id), n = ar.reduce(function (a, x) { return a + x.list.length; }, 0), x = x0;
+    var tiles = ar.map(function (a) { var w = BW * a.list.length / n; return { a: a, w: w, lines: wrapText('(' + a.a + ') ' + a.name, w - 12, 12, 4) }; });
+    var maxL = tiles.reduce(function (m, t) { return Math.max(m, t.lines.length); }, 1), H = Math.max(66, 26 + maxL * 15 + 20);
+    body += '<rect x="20" y="' + y + '" width="' + (x0 - 30) + '" height="' + H + '" rx="8" fill="' + lighten(sj.color, 0.88) + '"/>' +
+      '<rect x="20" y="' + y + '" width="6" height="' + H + '" rx="3" fill="' + sj.color + '"/>' +
+      svgText(38, y + 28, [sj.name], { fs: 17, weight: 800, fill: sj.color }) +
+      svgText(38, y + 50, [n + '개 · 영역 ' + ar.length + '개'], { fs: 12, fill: '#4b5563' });
+    tiles.forEach(function (t, i) {
+      var key = b + '|' + sj.id + '|' + t.a.a, sel = U.vz && U.vz.sel === key;
+      body += '<g data-act="vzArea" data-key="' + key + '" style="cursor:pointer"><title>' + esc(t.a.name + ' — ' + t.a.list.length + '개\n' + t.a.list.map(function (s) { return '[' + s.c + '] ' + s.t; }).join('\n')) + '</title>' +
+        '<rect x="' + (x + 1).toFixed(1) + '" y="' + y + '" width="' + (t.w - 3).toFixed(1) + '" height="' + H + '" rx="6" fill="' + (i % 2 ? lighten(sj.color, 0.18) : sj.color) + '"' + (sel ? ' stroke="#111827" stroke-width="3"' : '') + '/>' +
+        svgText(x + 8, y + 20, t.lines, { fs: 12, weight: 700, fill: '#fff', lh: 15 }) +
+        svgText(x + 8, y + H - 10, [t.a.list.length + '개'], { fs: 12, fill: '#fff' }) + '</g>';
+      x += t.w;
+    });
+    y += H + 8;
+  });
+  body += svgText(30, y + 20, ['타일 너비 = 교과 안에서 영역이 차지하는 성취기준 비중. 타일을 누르면 아래에 성취기준이 표시됩니다.'], { fs: 13, fill: '#374151' });
+  return svgWrap(W, y + 55, body, BAND_LABEL[b] + ' 교육과정 지도', subs.length + '개 교과 · 성취기준 ' + tot + '개 · 시간 배당 ' + D.total[b].toLocaleString() + '시간(2년)');
+}
+
+/* 3. 교과 계열 흐름: 학년군별 영역 연결 */
+function svgProgression(s) {
+  var sj = SUBJ[s], bands = sj.bands, colW = 340, gap = 150, x0 = 40, W = Math.max(900, x0 * 2 + bands.length * colW + (bands.length - 1) * gap);
+  var cols = [], maxY = 0;
+  bands.forEach(function (b, ci) {
+    var x = x0 + ci * (colW + gap), y = 130, boxes = [];
+    areasOf(b, s).forEach(function (a) {
+      var lines = wrapText('(' + a.a + ') ' + a.name, colW - 70, 14, 3);
+      var items = a.list.map(function (z) { return z.c.slice(-5) + ' ' + stdBrief(z.t); });
+      var h = 14 + lines.length * 18 + items.length * 15 + 8;
+      boxes.push({ a: a, b: b, x: x, y: y, h: h, lines: lines, items: items }); y += h + 10;
+    });
+    cols.push(boxes); maxY = Math.max(maxY, y);
+  });
+  var body = '', norm = function (t) { return t.replace(/[\s·･,]/g, ''); };
+  // 연결선
+  for (var c = 0; c < cols.length - 1; c++) cols[c].forEach(function (p) {
+    cols[c + 1].forEach(function (q) {
+      if (norm(p.a.name) !== norm(q.a.name)) return;
+      var x1 = p.x + colW, y1 = p.y + p.h / 2, x2 = q.x, y2 = q.y + q.h / 2, mx = (x1 + x2) / 2;
+      body += '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" stroke="' + lighten(sj.color, 0.45) + '" stroke-width="' + Math.max(3, Math.min(p.a.list.length, q.a.list.length) * 1.5) + '" fill="none" opacity=".7"/>';
+    });
+  });
+  var linked = body.length > 0;
+  cols.forEach(function (boxes, ci) {
+    var b = bands[ci], x = x0 + ci * (colW + gap), n = boxes.reduce(function (a, k) { return a + k.a.list.length; }, 0);
+    body += '<rect x="' + x + '" y="88" width="' + colW + '" height="32" rx="16" fill="' + BAND_COLOR[b] + '"/>' + svgText(x + colW / 2, 109, [BAND_LABEL[b] + ' · ' + n + '개'], { fs: 15, weight: 800, fill: '#fff', anchor: 'middle' });
+    boxes.forEach(function (k) {
+      var key = k.b + '|' + s + '|' + k.a.a, sel = U.vz && U.vz.sel === key;
+      body += '<g data-act="vzArea" data-key="' + key + '" style="cursor:pointer"><title>' + esc(k.a.list.map(function (z) { return '[' + z.c + '] ' + z.t; }).join('\n')) + '</title>' +
+        '<rect x="' + x + '" y="' + k.y + '" width="' + colW + '" height="' + k.h + '" rx="8" fill="' + lighten(sj.color, 0.86) + '" stroke="' + (sel ? '#111827' : sj.color) + '" stroke-width="' + (sel ? 3 : 1.5) + '"/>' +
+        svgText(x + 12, k.y + 22, k.lines, { fs: 14, weight: 700, fill: '#111827', lh: 18 }) +
+        svgText(x + 12, k.y + 22 + k.lines.length * 18 + 2, k.items.map(function (t) { return wrapText(t, colW - 22, 11, 1)[0]; }), { fs: 11, fill: '#374151', lh: 15 }) +
+        '<rect x="' + (x + colW - 52) + '" y="' + (k.y + 9) + '" width="42" height="22" rx="11" fill="' + sj.color + '"/>' + svgText(x + colW - 31, k.y + 25, [k.a.list.length + '개'], { fs: 12, weight: 700, fill: '#fff', anchor: 'middle' }) + '</g>';
+    });
+  });
+  var note = bands.length < 2 ? '1~2학년군에만 있는 교과입니다.' : linked ? '같은 영역은 선으로 이어집니다. 선이 굵을수록 성취기준이 많습니다.' : '이 교과는 학년군마다 영역(주제)이 달라 선으로 잇지 않았습니다. 위에서 아래로 학습 순서를 확인하세요.';
+  body += svgText(40, maxY + 24, [note + ' 상자를 누르면 성취기준이 아래에 표시됩니다.'], { fs: 13, fill: '#374151' });
+  return svgWrap(W, maxY + 60, body, sj.name + ' 교과 계열 흐름', '학년군이 올라가며 영역과 성취기준이 어떻게 이어지는지 보여 줍니다');
+}
+
+/* 4. 시간 배당 비교 */
+function svgHours() {
+  var groups = []; [2, 4, 6].forEach(function (b) { groupsOfBand(b).forEach(function (k) { if (groups.indexOf(k) < 0) groups.push(k); }); });
+  groups.sort(function (a, b) { return (a === '창의적 체험활동') - (b === '창의적 체험활동'); });
+  var W = 1400, x0 = 220, BW = 950, y = 110, max = 0, body = '';
+  groups.forEach(function (k) { [2, 4, 6].forEach(function (b) { max = Math.max(max, D.hours[b][k] || 0); }); });
+  [2, 4, 6].forEach(function (b, i) { body += '<rect x="' + (x0 + i * 170) + '" y="78" width="16" height="16" rx="3" fill="' + BAND_COLOR[b] + '"/>' + svgText(x0 + i * 170 + 22, 91, [BAND_LABEL[b]], { fs: 13 }); });
+  groups.forEach(function (k) {
+    body += svgText(30, y + 24, wrapText(k, 180, 15, 2), { fs: 15, weight: 700, fill: '#111827', lh: 17 });
+    [2, 4, 6].forEach(function (b, i) {
+      var v = D.hours[b][k] || 0, w = BW * v / max, yy = y + i * 15;
+      if (v) body += '<rect x="' + x0 + '" y="' + yy + '" width="' + w.toFixed(1) + '" height="13" rx="3" fill="' + BAND_COLOR[b] + '"><title>' + esc(BAND_LABEL[b] + ' ' + k + ' ' + v + '시간') + '</title></rect>' + svgText(x0 + w + 6, yy + 11, [v + '시간 (학년당 ' + v / 2 + ')'], { fs: 11, fill: '#374151' });
+      else body += svgText(x0, yy + 11, ['— 해당 없음'], { fs: 11, fill: '#9ca3af' });
+    });
+    y += 58;
+    body += '<line x1="30" x2="' + (W - 30) + '" y1="' + (y - 8) + '" y2="' + (y - 8) + '" stroke="#e5e7eb"/>';
+  });
+  body += svgText(30, y + 18, ['학년군별 총 수업 시간 수: ' + [2, 4, 6].map(function (b) { return BAND_LABEL[b] + ' ' + D.total[b].toLocaleString() + '시간'; }).join(' · ')], { fs: 14, weight: 700 }) +
+    svgText(30, y + 42, ['교과(군)별 20% 범위 내 증감 가능 · 체육, 예술(음악/미술)은 감축 불가'], { fs: 13, fill: '#b45309' });
+  return svgWrap(W, y + 80, body, '학년군별 시간 배당 기준 비교', '2022 개정 초등학교 교과(군)·창의적 체험활동 시간 배당 (2년 합계)');
+}
+
+/* 5. 우리 학교 연간 지도 (재구성 계획 시각화) */
+function svgAnnual(g, state) {
+  g = +g; var b = bandOf(g), items = state.plans[g] || [], groups = groupsOfBand(b), cols = ['pool'].concat(MONTHS);
+  var W = 1400, x0 = 200, cw = 78, rh = 46, y0 = 120, body = '', cell = {}, tips = {}, max = 1;
+  items.forEach(function (it) {
+    Object.keys(it.hours || {}).forEach(function (k) {
+      var v = +it.hours[k] || 0; if (!v) return; var key = k + '|' + it.month;
+      cell[key] = (cell[key] || 0) + v; (tips[key] = tips[key] || []).push(it.title + ' ' + v + '시간'); max = Math.max(max, cell[key]);
+    });
+  });
+  cols.forEach(function (m, i) { body += svgText(x0 + i * cw + cw / 2, y0 - 12, [m === 'pool' ? '미배치' : m + '월'], { fs: 13, weight: 700, anchor: 'middle', fill: m === 'pool' ? '#9ca3af' : '#111827' }); });
+  body += svgText(x0 + cols.length * cw + 70, y0 - 12, ['합계 / 기준'], { fs: 13, weight: 700, anchor: 'middle' });
+  var hc = hourCheck(g, items), stColor = { ok: '#15803d', warn: '#b45309', bad: '#b91c1c', empty: '#9ca3af', info: '#9ca3af' };
+  groups.forEach(function (k, r) {
+    var y = y0 + r * rh;
+    body += svgText(30, y + 28, wrapText(k, 165, 14, 2), { fs: 14, weight: 700, lh: 16 });
+    cols.forEach(function (m, i) {
+      var v = cell[k + '|' + m] || 0, a = v ? 0.15 + 0.85 * v / max : 0;
+      body += '<rect x="' + (x0 + i * cw + 2) + '" y="' + (y + 2) + '" width="' + (cw - 4) + '" height="' + (rh - 4) + '" rx="6" fill="' + (v ? 'rgba(29,78,216,' + a.toFixed(2) + ')' : '#f3f4f6') + '">' + (v ? '<title>' + esc(tips[k + '|' + m].join('\n')) + '</title>' : '') + '</rect>';
+      if (v) body += svgText(x0 + i * cw + cw / 2, y + 28, [String(v)], { fs: 13, weight: 700, anchor: 'middle', fill: a > 0.5 ? '#fff' : '#1e3a8a' });
+    });
+    var h = hc.filter(function (z) { return z.group === k; })[0];
+    body += svgText(x0 + cols.length * cw + 70, y + 28, [h.value + ' / ' + h.base], { fs: 13, weight: 700, anchor: 'middle', fill: stColor[h.st] || '#111827' });
+  });
+  var y = y0 + groups.length * rh + 30, cv = coverage(state, g), pct = cv.total ? cv.covered / cv.total : 0;
+  body += svgText(30, y, [BAND_LABEL[b] + ' 성취기준 반영 (' + g + '·' + pairOf(g) + '학년 합산)'], { fs: 15, weight: 800 }) +
+    '<rect x="30" y="' + (y + 12) + '" width="800" height="18" rx="9" fill="#e5e7eb"/><rect x="30" y="' + (y + 12) + '" width="' + (800 * pct).toFixed(1) + '" height="18" rx="9" fill="' + (cv.missing.length ? '#b45309' : '#15803d') + '"/>' +
+    svgText(845, y + 26, [cv.covered + ' / ' + cv.total + '개 (' + Math.round(pct * 100) + '%) · 누락 ' + cv.missing.length + '개'], { fs: 14, weight: 700 });
+  var proj = items.filter(function (i) { return i.kind === 'project'; });
+  y += 60;
+  body += svgText(30, y, ['★ 프로젝트 ' + proj.length + '개' + (proj.length ? ': ' + proj.map(function (p) { return p.title + '(' + (p.month === 'pool' ? '미배치' : p.month + '월') + ')'; }).join(', ') : '')], { fs: 14, fill: '#7c3aed', weight: 700 });
+  var legend = '색이 진할수록 그 달에 편성한 시간이 많습니다 · 합계 색: 초록 적정 / 주황 주의 / 빨강 기준 위반';
+  body += svgText(30, y + 26, [legend], { fs: 12, fill: '#6b7280' });
+  return svgWrap(W, y + 60, body, (state.school.name ? state.school.name + ' ' : '') + g + '학년 교육과정 연간 지도', '교육과정 재구성 보드의 월별·교과(군)별 편성 시간 (항목 ' + items.length + '개)');
+}
+
+/* 화면 */
+var VZ_MODES = [['overview', '전체 구조'], ['map', '학년군 교육과정 지도'], ['flow', '교과 계열 흐름'], ['hours', '시간 배당 비교'], ['annual', '우리 학교 연간 지도']];
+function vzCurrentSvg() {
+  var v = U.vz;
+  if (v.mode === 'map') return svgBandMap(v.band);
+  if (v.mode === 'flow') return svgProgression(v.subj);
+  if (v.mode === 'hours') return svgHours();
+  if (v.mode === 'annual') return svgAnnual(v.grade, S);
+  return svgOverview();
+}
+function viewVisual() {
+  var v = U.vz, h = '<h2>한눈에 보기</h2><div class="steps no-print">' + VZ_MODES.map(function (m) { return '<button class="' + (v.mode === m[0] ? 'on' : '') + '" data-act="vzMode" data-m="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
+  h += '<div class="row no-print">';
+  if (v.mode === 'map') h += [2, 4, 6].map(function (b) { return '<button class="btn' + (+v.band === b ? ' pri' : '') + '" data-act="vzBand" data-b="' + b + '">' + BAND_LABEL[b] + '</button>'; }).join('');
+  if (v.mode === 'flow') h += D.subjects.map(function (s) { return '<button class="btn sm' + (v.subj === s.id ? ' pri' : '') + '" data-act="vzSubj" data-s="' + s.id + '">' + esc(s.name) + '</button>'; }).join('');
+  if (v.mode === 'annual') h += [1, 2, 3, 4, 5, 6].map(function (g) { return '<button class="btn' + (+v.grade === g ? ' pri' : '') + '" data-act="vzGrade" data-g="' + g + '">' + g + '학년</button>'; }).join('');
+  h += '<span class="sp"></span><button class="btn pri" data-act="vzPng">PNG 이미지 저장</button><button class="btn" data-act="vzSvg">SVG 저장</button><button class="btn" data-act="print">인쇄·PDF</button></div><br>';
+  if (v.mode === 'annual' && !(S.plans[v.grade] || []).length) h += '<div class="notice info">' + v.grade + '학년 재구성 보드가 비어 있습니다. <button class="btn sm" data-act="vzToRecon">교육과정 재구성으로 이동</button>에서 영역을 불러오거나 단원·프로젝트를 배치하면 이 지도가 채워집니다.</div>';
+  h += '<div class="card vz" style="overflow-x:auto;padding:8px">' + vzCurrentSvg() + '</div>';
+  if (v.sel && (v.mode === 'map' || v.mode === 'flow')) {
+    var p = v.sel.split('|'), list = STD.filter(function (s) { return s.b === +p[0] && s.s === p[1] && s.a === +p[2]; });
+    if (list.length) {
+      h += '<div class="card"><div class="row"><h3 style="margin:0">' + BAND_LABEL[+p[0]] + ' · ' + esc(SUBJ[p[1]].name) + ' · (' + p[2] + ') ' + esc(areaName(+p[0], p[1], +p[2])) + ' — ' + list.length + '개</h3><span class="sp"></span><button class="btn sm" data-act="vzAddArea">모두 바구니에 담기</button><button class="btn sm" data-act="vzClose">닫기</button></div><br>';
+      list.forEach(function (s) { h += stdCard(s, true); });
+      h += '</div>';
+    }
+  }
+  return h;
+}
+
+/* ===== 앱 제어 ===== */
+var S, U = { tab: 'home', vz: { mode: 'overview', band: 4, subj: '국', grade: 3, sel: '' }, ex: { band: '', subj: '', area: '', q: '', v: '', limit: 60 }, un: { grade: 3, sem: 1 }, pj: { step: 0, cur: null }, rc: { grade: 3 }, cs: { reports: [] } };
+var STORE_OK = true;
+function load() {
+  var raw = null;
+  try { raw = window.localStorage.getItem(KEY); } catch (e) { STORE_OK = false; }
+  try { S = normalizeState(raw ? JSON.parse(raw) : null); } catch (e) { S = defState(); }
+}
+function save() {
+  if (!STORE_OK) return;
+  try { window.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { STORE_OK = false; toast('브라우저 저장에 실패했습니다. [자료 관리]에서 백업 파일을 저장하세요.'); }
+}
+var TABS = [['home', '대시보드', viewHome], ['visual', '한눈에 보기', viewVisual], ['explore', '성취기준 탐색', viewExplore], ['units', '학년·단원', viewUnits], ['project', '프로젝트 설계', viewProject], ['recon', '교육과정 재구성', viewRecon], ['consult', '장학 컨설팅', viewConsult], ['data', '자료 관리', viewData]];
+function $(id) { return document.getElementById(id); }
+function render() {
+  $('tabs').innerHTML = TABS.map(function (t) { return '<button role="tab" aria-selected="' + (U.tab === t[0]) + '" data-act="tab" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+  var fn = TABS.filter(function (t) { return t[0] === U.tab; })[0] || TABS[0];
+  var html;
+  try { html = fn[2](); } catch (e) { html = '<div class="notice bad">화면을 표시하는 중 오류가 발생했습니다: ' + esc(e.message) + '<br>[자료 관리]에서 백업 후 새로고침해 주세요.</div>'; if (window.console) console.error(e); }
+  $('main').innerHTML = html;
+  $('school').textContent = S.school.name ? S.school.name + (S.school.year ? ' · ' + S.school.year + '학년도' : '') : '';
+  $('bcount').textContent = S.basket.length;
+  if (!STORE_OK) $('main').insertAdjacentHTML('afterbegin', '<div class="notice bad">이 브라우저에서는 자동 저장을 사용할 수 없습니다. 작업 후 반드시 백업 파일을 저장하세요.</div>');
+}
+function toast(msg) {
+  var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+}
+function download(name, content, type) {
+  var blob = (typeof Blob !== 'undefined' && content instanceof Blob) ? content : new Blob([content], { type: type || 'text/plain;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function fname(base, ext) { return (S.school.name ? S.school.name + '_' : '') + base + '_' + new Date().toISOString().slice(0, 10) + '.' + ext; }
+function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast('복사했습니다'); }, fallback); else fallback();
+  function fallback() { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('복사했습니다'); } catch (e) { toast('복사하지 못했습니다'); } ta.remove(); }
+}
+function findItem(id) { for (var g = 1; g <= 6; g++) { var it = S.plans[g].filter(function (i) { return i.id === id; })[0]; if (it) return { g: g, it: it }; } return null; }
+
+/* ----- 모달 ----- */
+function modal(html, onOk, okLabel) {
+  closeModal();
+  var bg = document.createElement('div'); bg.className = 'modal-bg'; bg.id = 'modal';
+  bg.innerHTML = '<div class="modal" role="dialog" aria-modal="true">' + html + '<div class="row end" style="margin-top:12px"><button class="btn" data-act="mClose">취소</button><button class="btn pri" data-act="mOk">' + (okLabel || '저장') + '</button></div></div>';
+  document.body.appendChild(bg); U.mOk = onOk;
+  var f = bg.querySelector('input,select,textarea'); if (f) f.focus();
+}
+function closeModal() { var m = $('modal'); if (m) m.remove(); U.mOk = null; }
+function picked(idp) { var out = []; var l = $(idp + 'list'); if (!l) return out; Array.prototype.forEach.call(l.querySelectorAll('input:checked'), function (c) { out.push(c.value); }); return out; }
+function unitModal(u) {
+  var isNew = !u; u = u || { id: uid(), grade: U.un.grade, sem: U.un.sem, subj: subjsOfBand(bandOf(U.un.grade))[0].id, name: '', pub: '', hours: '', stds: [], note: '' };
+  var b = bandOf(u.grade);
+  modal('<h3>' + (isNew ? '단원 등록' : '단원 수정') + ' (' + u.grade + '-' + u.sem + ')</h3><div class="grid g2"><label class="f">교과<select id="u_subj">' + subjsOfBand(b).map(function (s) { return opt(s.id, s.name, u.subj); }).join('') + '</select></label><label class="f">단원명<input type="text" id="u_name" value="' + esc(u.name) + '"></label><label class="f">출판사(검정)<input type="text" id="u_pub" value="' + esc(u.pub) + '"></label><label class="f">차시<input type="number" id="u_hours" min="0" value="' + esc(u.hours) + '"></label></div><label class="f">메모(학습 목표·주요 활동)<textarea id="u_note">' + esc(u.note) + '</textarea></label><h3>연결 성취기준</h3>' + stdPicker(b, u.stds, 'up'),
+    function () {
+      var name = $('u_name').value.trim(); if (!name) { toast('단원명을 입력하세요'); return false; }
+      u.subj = $('u_subj').value; u.name = name; u.pub = $('u_pub').value.trim(); u.hours = +$('u_hours').value || ''; u.note = $('u_note').value; u.stds = picked('up');
+      if (isNew) S.units.push(u); return true;
+    });
+}
+function itemModal(g, it) {
+  var isNew = !it, b = bandOf(g); it = it || { id: uid(), title: '', subj: '', kind: 'unit', month: 'pool', rtype: '유지', hours: {}, stds: [], note: '' };
+  var grps = groupsOfBand(b);
+  modal('<h3>' + g + '학년 재구성 항목 ' + (isNew ? '추가' : '편집') + '</h3><div class="grid g2"><label class="f">제목<input type="text" id="i_title" value="' + esc(it.title) + '"></label><label class="f">교과<select id="i_subj">' + opt('', '(여러 교과·프로젝트)', it.subj) + subjsOfBand(b).map(function (s) { return opt(s.id, s.name, it.subj); }).join('') + '</select></label>' +
+    '<label class="f">재구성 유형<select id="i_rtype">' + RTYPES.map(function (r) { return opt(r, r, it.rtype); }).join('') + '</select></label><label class="f">배치 월<select id="i_month">' + opt('pool', '미배치', it.month) + MONTHS.map(function (m) { return opt(m, m + '월', it.month); }).join('') + '</select></label></div>' +
+    '<h3>교과(군)별 시수</h3><div class="grid g4">' + grps.map(function (k) { return '<label class="f">' + esc(k) + '<input type="number" min="0" data-ih="' + esc(k) + '" value="' + ((it.hours && it.hours[k]) || '') + '"></label>'; }).join('') + '</div>' +
+    '<label class="f">재구성 사유·비고<textarea id="i_note">' + esc(it.note) + '</textarea></label><h3>연결 성취기준</h3>' + stdPicker(b, it.stds || [], 'ip') + (isNew ? '' : '<div class="row" style="margin-top:8px"><button class="btn danger" data-act="rcDel" data-id="' + it.id + '">이 항목 삭제</button></div>'),
+    function () {
+      var t = $('i_title').value.trim(); if (!t) { toast('제목을 입력하세요'); return false; }
+      it.title = t; it.subj = $('i_subj').value; it.rtype = $('i_rtype').value; it.month = $('i_month').value; it.note = $('i_note').value; it.stds = picked('ip'); it.hours = {}; it.est = false;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ih]'), function (inp) { var v = +inp.value; if (v > 0) it.hours[inp.getAttribute('data-ih')] = v; });
+      if (isNew) S.plans[g].push(it); return true;
+    });
+}
+
+/* ----- 프로젝트 ----- */
+function newProject(tplId) {
+  var t = TEMPLATES.filter(function (x) { return x.id === tplId; })[0];
+  var p = { id: uid(), title: t ? t.name + ' 프로젝트' : '', question: t ? t.q : '', kw: t ? t.kw.join(', ') : '', grade: U.rc.grade || 3, period: '', total: 20, stds: [], hours: {}, phases: [], rubric: [], product: '', created: new Date().toISOString() };
+  S.projects.unshift(p); U.pj.cur = p.id; U.pj.step = 0;
+}
+function projectToPlan(p) {
+  var g = +p.grade; var exists = S.plans[g].filter(function (i) { return i.pid === p.id; })[0];
+  var it = exists || { id: uid(), pid: p.id, kind: 'project', month: 'pool', rtype: '통합(주제 중심)', subj: '' };
+  it.title = p.title || '프로젝트'; it.hours = JSON.parse(JSON.stringify(p.hours || {})); it.stds = p.stds.slice(); it.note = p.question || '';
+  if (!exists) S.plans[g].push(it);
+  return !exists;
+}
+function wordDoc(title, inner) {
+  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:"맑은 고딕";font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:4px;vertical-align:top}th{background:#eee}</style></head><body>' + inner + '</body></html>';
+}
+
+/* ----- 동작 ----- */
+function vzName() { var v = U.vz, m = { overview: '전체구조', map: BAND_LABEL[v.band] + '_교육과정지도', flow: SUBJ[v.subj].name + '_계열흐름', hours: '시간배당비교', annual: v.grade + '학년_연간지도' }; return fname(m[v.mode].replace(/[~\s]/g, ''), ''); }
+function svgToPng(svg, name) {
+  var w = +(svg.match(/data-w="(\d+)"/) || [0, 1400])[1], hh = +(svg.match(/data-h="(\d+)"/) || [0, 800])[1], scale = 2;
+  var img = new Image();
+  img.onload = function () {
+    try {
+      var c = document.createElement('canvas'); c.width = w * scale; c.height = hh * scale;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.scale(scale, scale); x.drawImage(img, 0, 0, w, hh);
+      c.toBlob(function (b) { if (b) { download(name + 'png', b); toast('PNG 이미지를 저장했습니다'); } else fail(); }, 'image/png');
+    } catch (e) { fail(); }
+  };
+  img.onerror = fail;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  function fail() { download(name + 'svg', svg, 'image/svg+xml;charset=utf-8'); toast('이 브라우저에서 PNG 변환이 막혀 SVG로 저장했습니다'); }
+}
+var ACT = {
+  tab: function (el) { U.tab = el.dataset.tab; window.scrollTo && window.scrollTo(0, 0); },
+  vzOpen: function (el) { U.tab = 'visual'; U.vz.mode = el.dataset.m; U.vz.sel = ''; },
+  vzMode: function (el) { U.vz.mode = el.dataset.m; U.vz.sel = ''; },
+  vzBand: function (el) { U.vz.band = +el.dataset.b; U.vz.sel = ''; },
+  vzSubj: function (el) { U.vz.subj = el.dataset.s; U.vz.sel = ''; },
+  vzGrade: function (el) { U.vz.grade = +el.dataset.g; },
+  vzArea: function (el) { U.vz.sel = U.vz.sel === el.dataset.key ? '' : el.dataset.key; },
+  vzClose: function () { U.vz.sel = ''; },
+  vzAddArea: function () { var p = U.vz.sel.split('|'), n = 0; STD.forEach(function (s) { if (s.b === +p[0] && s.s === p[1] && s.a === +p[2] && S.basket.indexOf(s.c) < 0) { S.basket.push(s.c); n++; } }); save(); toast(n + '개를 바구니에 담았습니다'); },
+  vzGo: function (el) { U.tab = 'explore'; U.ex = { band: el.dataset.band, subj: el.dataset.subj, area: '', q: '', v: '', limit: 60 }; },
+  vzToRecon: function () { U.tab = 'recon'; U.rc.grade = U.vz.grade; },
+  vzPng: function () { svgToPng(vzCurrentSvg(), vzName()); return false; },
+  vzSvg: function () { download(vzName() + 'svg', vzCurrentSvg(), 'image/svg+xml;charset=utf-8'); return false; },
+  goStd: function (el) { U.tab = 'explore'; U.ex = { band: el.dataset.band, subj: el.dataset.subj, area: '', q: '', v: '', limit: 60 }; },
+  exReset: function () { U.ex = { band: '', subj: '', area: '', q: '', v: '', limit: 60 }; },
+  exMore: function () { U.ex.limit += 100; },
+  exCsv: function () { download(fname('성취기준_검색결과', 'csv'), csv(stdRows(filterStd(U.ex))), 'text/csv;charset=utf-8'); },
+  exAddAll: function () { var n = 0; filterStd(U.ex).forEach(function (s) { if (S.basket.indexOf(s.c) < 0) { S.basket.push(s.c); n++; } }); save(); toast(n + '개를 바구니에 담았습니다'); },
+  allCsv: function () { download('초등_성취기준_2022개정_' + STD.length + '개.csv', csv(stdRows(STD)), 'text/csv;charset=utf-8'); },
+  copy: function (el) { var s = BYCODE[el.dataset.code]; copyText('[' + s.c + '] ' + s.t); return false; },
+  basket: function (el) { var c = el.dataset.code, i = S.basket.indexOf(c); if (i >= 0) S.basket.splice(i, 1); else S.basket.push(c); save(); },
+  showBasket: function () {
+    var h = '<h3>성취기준 바구니 (' + S.basket.length + ')</h3>';
+    h += S.basket.length ? S.basket.map(function (c) { return stdCard(BYCODE[c], false); }).join('') : '<div class="empty">담은 성취기준이 없습니다. [성취기준 탐색]에서 “+ 담기”를 누르세요.</div>';
+    h += '<div class="row"><button class="btn" data-act="basketCsv">CSV 저장</button><button class="btn" data-act="basketCopy">모두 복사</button><button class="btn danger" data-act="basketClear">비우기</button></div>';
+    modal(h, function () { return true; }, '닫기');
+  },
+  basketCsv: function () { download(fname('성취기준_바구니', 'csv'), csv(stdRows(S.basket.map(function (c) { return BYCODE[c]; }))), 'text/csv;charset=utf-8'); return false; },
+  basketCopy: function () { copyText(S.basket.map(function (c) { return '[' + c + '] ' + BYCODE[c].t; }).join('\n')); return false; },
+  basketClear: function () { if (confirm('바구니를 비울까요?')) { S.basket = []; save(); closeModal(); } },
+  unGrade: function (el) { U.un.grade = +el.dataset.g; },
+  unSem: function (el) { U.un.sem = +el.dataset.s; },
+  unNew: function () { unitModal(null); return false; },
+  unEdit: function (el) { unitModal(S.units.filter(function (u) { return u.id === el.dataset.id; })[0]); return false; },
+  unDel: function (el) { if (confirm('이 단원을 삭제할까요?')) S.units = S.units.filter(function (u) { return u.id !== el.dataset.id; }); save(); },
+  unToPlan: function (el) {
+    var u = S.units.filter(function (x) { return x.id === el.dataset.id; })[0]; var g = +u.grade;
+    if (S.plans[g].some(function (i) { return i.uidRef === u.id; })) { toast('이미 재구성 보드에 있습니다'); return false; }
+    var hours = {}; if (u.hours) hours[SUBJ[u.subj].group] = +u.hours;
+    S.plans[g].push({ id: uid(), uidRef: u.id, kind: 'unit', title: SUBJ[u.subj].name + ' · ' + u.name, subj: u.subj, month: 'pool', rtype: '유지', hours: hours, stds: (u.stds || []).slice(), note: u.pub ? u.pub + ' 교과서' : '' });
+    save(); toast(g + '학년 재구성 보드에 추가했습니다');
+  },
+  pjNew: function (el) { newProject(el.dataset.tpl); save(); },
+  pjOpen: function (el) { U.pj.cur = el.dataset.id; U.pj.step = 0; },
+  pjClose: function () { U.pj.cur = null; },
+  pjDup: function (el) { var p = S.projects.filter(function (x) { return x.id === el.dataset.id; })[0]; var q = JSON.parse(JSON.stringify(p)); q.id = uid(); q.title = p.title + ' (복사본)'; S.projects.unshift(q); save(); },
+  pjDel: function (el) { if (!confirm('프로젝트를 삭제할까요? (재구성 보드의 카드는 남습니다)')) return false; S.projects = S.projects.filter(function (x) { return x.id !== el.dataset.id; }); save(); },
+  pjStep: function (el) { U.pj.step = +el.dataset.i; save(); window.scrollTo && window.scrollTo(0, 0); },
+  pjToggle: function (el) { var p = curProject(), c = el.dataset.code, i = p.stds.indexOf(c); if (i >= 0) p.stds.splice(i, 1); else p.stds.push(c); p.rubric = []; save(); },
+  pjFromBasket: function () { var p = curProject(), b = bandOf(p.grade), n = 0; S.basket.forEach(function (c) { if (BYCODE[c].b === b && p.stds.indexOf(c) < 0) { p.stds.push(c); n++; } }); p.rubric = []; save(); toast(n + '개를 추가했습니다'); },
+  pjPhaseAuto: function () { var p = curProject(); p.phases = phasePlan(p.total); save(); },
+  pjHoursAuto: function () { var p = curProject(); if (!p.stds.length) { toast('성취기준을 먼저 선택하세요'); return false; } p.hours = autoHours(p.stds, +p.total); save(); },
+  pjRubricReset: function () { var p = curProject(); p.rubric = rubric(p.stds); save(); },
+  pjToPlan: function () { var p = curProject(); var added = projectToPlan(p); save(); toast(p.grade + '학년 재구성 보드에 ' + (added ? '추가' : '갱신') + '했습니다'); },
+  pjDoc: function () { var p = curProject(); download(fname((p.title || '프로젝트').replace(/[\\/:*?"<>|]/g, ''), 'doc'), wordDoc(p.title, projectDoc(p)), 'application/msword'); return false; },
+  rcGrade: function (el) { U.rc.grade = +el.dataset.g; },
+  rcSeed: function () { var n = seedAreas(S, U.rc.grade); save(); toast(n ? n + '개 영역 카드를 추가했습니다' : '추가할 영역이 없습니다(이미 배치됨)'); },
+  rcNew: function () { itemModal(U.rc.grade, null); return false; },
+  rcEdit: function (el) { var f = findItem(el.dataset.id); if (f) itemModal(f.g, f.it); return false; },
+  rcDel: function (el) { var f = findItem(el.dataset.id); if (f && confirm('이 항목을 삭제할까요?')) { S.plans[f.g] = S.plans[f.g].filter(function (i) { return i.id !== el.dataset.id; }); save(); closeModal(); } },
+  rcDist: function () { if (!confirm('시수가 비어 있는 교과 카드에 남은 기준 시수를 성취기준 수 비율로 나눕니다. 진행할까요?')) return false; var n = distribute(S, U.rc.grade); save(); toast(n + '개 항목에 시수를 배분했습니다(추정치)'); },
+  rcCsv: function () { download(fname(U.rc.grade + '학년_교육과정재구성', 'csv'), csv(planRows(U.rc.grade, S.plans[U.rc.grade])), 'text/csv;charset=utf-8'); },
+  rcClear: function () { if (confirm(U.rc.grade + '학년 재구성 보드를 모두 지울까요? (되돌릴 수 없음)')) { S.plans[U.rc.grade] = []; save(); } },
+  consultSelf: function () { U.cs.reports.push(analyzeBackup(JSON.parse(JSON.stringify(S)), '현재 브라우저')); },
+  consultClear: function () { U.cs.reports = []; },
+  consultCsv: function () {
+    var rows = [['학교', '교육청', '학년도', '학년', '항목 수', '프로젝트 수', '성취기준 반영', '반영률(%)', '기준 위반', '주의']];
+    U.cs.reports.forEach(function (r) { r.grades.forEach(function (x) { if (!x.empty) rows.push([r.school, r.office, r.year, x.g, x.items, x.proj, x.cov, Math.round(x.covRate * 100), x.issues.join('; '), x.warns.join('; ')]); }); });
+    download('학교교육과정_점검결과_' + new Date().toISOString().slice(0, 10) + '.csv', csv(rows), 'text/csv;charset=utf-8');
+  },
+  backup: function () { download(fname('교육과정나침반_백업', 'json'), JSON.stringify({ app: 'cc2022', ver: 2, saved: new Date().toISOString(), state: S }, null, 1), 'application/json'); },
+  reset: function () { if (confirm('이 브라우저에 저장된 모든 작업(바구니·단원·프로젝트·재구성)을 삭제합니다. 먼저 백업하셨나요?')) { S = defState(); save(); toast('초기화했습니다'); } },
+  print: function () { window.print(); return false; },
+  mClose: function () { closeModal(); return false; },
+  mOk: function () { if (U.mOk && U.mOk() === false) return false; closeModal(); save(); }
+};
+function readFiles(files, cb) {
+  Array.prototype.forEach.call(files, function (f) {
+    var r = new FileReader();
+    r.onload = function () { try { cb(JSON.parse(r.result), f.name); } catch (e) { toast(f.name + ': 올바른 백업 파일이 아닙니다'); } };
+    r.readAsText(f, 'utf-8');
+  });
+}
+var CHG = {
+  restore: function (el) { readFiles(el.files, function (o) { if (!confirm('현재 작업을 백업 파일 내용으로 바꿀까요?')) return; S = normalizeState(o.state || o); save(); render(); toast('복원했습니다'); }); el.value = ''; },
+  consultLoad: function (el) { readFiles(el.files, function (o, n) { U.cs.reports.push(analyzeBackup(o, n)); render(); }); el.value = ''; },
+  pickFilter: function (el) {
+    var box = el.closest('.modal') || el.closest('.card') || document; var q = (box.querySelector('input[type=search][data-act-input]') || {}).value || ''; var sel = box.querySelector('select[data-act-change=pickFilter]'); var s = sel ? sel.value : '';
+    q = q.toLowerCase().trim();
+    Array.prototype.forEach.call(box.querySelectorAll('.pick label'), function (l) { l.style.display = ((!s || l.getAttribute('data-s') === s) && (!q || l.getAttribute('data-txt').indexOf(q) >= 0)) ? '' : 'none'; });
+  }
+};
+function onClick(e) {
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) { if (e.target.id === 'modal') closeModal(); return; }
+  var f = ACT[el.getAttribute('data-act')]; if (!f) return;
+  e.preventDefault();
+  var r = f(el);
+  if (r !== false) render();
+}
+function setPath(obj, path, val) { var p = path.split('.'); obj[p[0]][p[1]] = val; }
+var tmr;
+function onInput(e) {
+  var el = e.target, d = el.dataset || {};
+  if (d.bind) { setPath(U, d.bind, el.value); if (d.bind === 'ex.band') { U.ex.subj = ''; U.ex.area = ''; } if (d.bind === 'ex.subj') U.ex.area = ''; U.ex.limit = 60;
+    if (el.type === 'search') { clearTimeout(tmr); tmr = setTimeout(function () { render(); var q = $('exq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 300); } else render(); return; }
+  if (d.actInput && CHG[d.actInput]) { CHG[d.actInput](el); return; }
+  var p = curProject();
+  if (d.pj && p) { var v = el.value; if (d.pj === 'grade' || d.pj === 'total') v = Math.max(1, +v || 1); if (d.pj === 'grade' && +v !== +p.grade) { p.stds = []; p.hours = {}; p.rubric = []; } if (d.pj === 'total') p.phases = []; p[d.pj] = v; save(); if (el.tagName === 'SELECT') render(); return; }
+  if (d.pjh && p) { p.hours = p.hours || {}; p.hours[d.pjh] = Math.max(0, +el.value || 0); save(); return; }
+  if (d.ph && p) { p.phases[+d.ph][d.k] = d.k === 'hours' ? Math.max(0, +el.value || 0) : el.value; save(); return; }
+  if (d.rb && p) { p.rubric[+d.rb][d.k] = el.value; save(); return; }
+  if (d.sc) { S.school[d.sc] = el.value; save(); $('school').textContent = S.school.name || ''; return; }
+  if (el.type === 'checkbox' && el.closest('.pick')) { var l = el.closest('.pick'); var n = l.querySelectorAll('input:checked').length; var c = $(l.id.replace('list', 'n')); if (c) c.textContent = n; if (l.id === 'pjplist' && p) { p.stds = picked('pjp'); p.rubric = []; save(); } return; }
+}
+function onChange(e) {
+  var el = e.target, d = el.dataset || {};
+  if (d.actChange && CHG[d.actChange]) { CHG[d.actChange](el); return; }
+  if (d.move) { var f = findItem(d.move); if (f) { f.it.month = el.value; save(); render(); } return; }
+  if (d.pjh || d.ph || d.pj === 'total') render();
+}
+var dragId = null;
+function onDragStart(e) { var el = e.target.closest && e.target.closest('[data-drag]'); if (!el) return; dragId = el.getAttribute('data-drag'); el.classList.add('dragging'); try { e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'move'; } catch (x) { } }
+function onDragOver(e) { var c = e.target.closest && e.target.closest('[data-drop]'); if (!c || !dragId) return; e.preventDefault(); Array.prototype.forEach.call(document.querySelectorAll('.col.over'), function (x) { if (x !== c) x.classList.remove('over'); }); c.classList.add('over'); }
+function onDrop(e) { var c = e.target.closest && e.target.closest('[data-drop]'); if (!c || !dragId) return; e.preventDefault(); var f = findItem(dragId); if (f) { f.it.month = c.getAttribute('data-drop'); save(); } dragId = null; render(); }
+function onDragEnd() { dragId = null; Array.prototype.forEach.call(document.querySelectorAll('.col.over,.dragging'), function (x) { x.classList.remove('over'); x.classList.remove('dragging'); }); }
+function onKey(e) { if (e.key === 'Escape' && $('modal')) closeModal(); }
+function init() {
+  load();
+  document.addEventListener('click', onClick); document.addEventListener('input', onInput); document.addEventListener('change', onChange);
+  document.addEventListener('dragstart', onDragStart); document.addEventListener('dragover', onDragOver); document.addEventListener('drop', onDrop); document.addEventListener('dragend', onDragEnd); document.addEventListener('keydown', onKey);
+  render();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+})();</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* CLASS·OS 메인 셸 — 통합 프로그램 바 · 결과함 · 통합 세컨드 브레인 지도 */
+.osx-bar{margin-bottom:20px}
+.osx-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.osx-gh{font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.45);margin:0 0 6px 2px}
+.osx-tiles{display:flex;flex-wrap:wrap;gap:6px}
+.osx-tile{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 9px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#e7e5e4;transition:background .15s,border-color .15s,transform .15s}
+.osx-tile i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);font-size:12px}
+.osx-tile:hover{background:rgba(255,255,255,.09);border-color:color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-1px)}
+.osx-tn{white-space:nowrap}
+.osx-bd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:rgb(var(--ac));color:#fff;font-size:10.5px;font-weight:700}
+.osx-bd.soft{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-weight:600}
+.osx-fi{display:flex;align-items:center;gap:10px;padding:7px 8px;margin:0 -6px;border-radius:10px;cursor:pointer}
+.osx-fi:hover{background:rgba(255,255,255,.06)}
+.osx-fi.todo .osx-fic{box-shadow:0 0 0 2px rgb(var(--ac))}
+.osx-fic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-size:12px}
+.osx-todo{flex:none;font-size:10.5px;padding:2px 7px;border-radius:99px;background:rgb(var(--ac) / .18);color:rgb(var(--ac));font-weight:700}
+.osx-bstat{color:rgba(255,255,255,.62);margin-top:2px}
+.osx-link{color:rgb(var(--ac));margin-left:6px}
+.osx-link:hover{text-decoration:underline}
+/* 프로그램 창 */
+.osx-win .win-body{padding:0;overflow:hidden}
+.osx-win iframe.osx{width:100%;height:100%;border:0;display:block;background:#f6f5f2}
+/* 지도 */
+.kg{display:grid;grid-template-columns:minmax(0,1fr) 290px;height:100%}
+.kg-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.kg-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.kg-cv{flex:1;min-height:0;width:100%;cursor:grab;background:radial-gradient(circle at 50% 45%,rgb(var(--ac) / .08),transparent 60%)}
+.kg-help{position:absolute;left:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.4);pointer-events:none;margin:0}
+.kg-side{border-left:1px solid rgba(255,255,255,.06);padding:14px;overflow-y:auto}
+.kg-h{font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.45);margin:0 0 6px}
+.kg-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;border-radius:8px;font-size:12.5px}
+.kg-row:hover{background:rgba(255,255,255,.06)}
+.kg-dot{flex:none;width:9px;height:9px;border-radius:50%}
+@media (max-width:760px){.kg{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 220px}.kg-side{border-left:0;border-top:1px solid rgba(255,255,255,.06)}.osx-groups{grid-template-columns:1fr}}
+.osx-nethint{position:absolute;left:12px;top:10px;margin:0;font-size:11px;color:rgba(255,255,255,.42);pointer-events:none}
+#osxNet{cursor:grab}
+.osx-start{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:-2px 0 12px;border-radius:12px;background:rgb(var(--ac) / .12);border:1px solid rgb(var(--ac) / .35);font-size:13px;color:#e7e5e4}
+.osx-start>i{color:rgb(var(--ac));font-size:16px}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>무브런 모션 아케이드 - 몸으로 배우는 모션인식 학습게임</title>
+  <meta name="description" content="웹캠만으로 손가락·손모양·팔·전신 동작을 인식해 즐기는 교실용 학습 게임 모음" />
+  <meta name="theme-color" content="#1c2a5a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+<script src="../../js/unify.js" data-prog="moverun"></script>
+</head>
+<body>
+  <noscript>이 프로그램을 사용하려면 JavaScript를 켜 주세요.</noscript>
+
+  <!-- 홈 -->
+  <section id="home" class="screen active" aria-label="게임 선택">
+    <header class="topbar">
+      <div class="brand"><span class="logo">🕹️</span><div><h1>무브런 모션 아케이드</h1><p>웹캠으로 몸을 움직여 배우는 학습 게임</p></div></div>
+      <div class="top-actions">
+        <label class="nick">👤 <input id="nickname" maxlength="20" placeholder="닉네임(실명 대신)" aria-label="닉네임" /></label>
+        <button id="btnCamera" class="btn ghost" data-dwell>📷 카메라 켜기</button>
+        <button id="btnCheck" class="btn ghost" data-dwell>🔍 인식 점검</button>
+        <button id="btnSettings" class="btn ghost" data-dwell>⚙️ 설정</button>
+        <button id="btnTeacher" class="btn ghost">👩‍🏫 교사</button>
+      </div>
+    </header>
+    <div id="camStatus" class="cam-status" role="status">카메라가 꺼져 있어요. 카메라 없이도 키보드·마우스로 체험할 수 있어요.</div>
+    <nav class="chips" id="chips" aria-label="분류">
+      <button class="chip active" data-filter="all">전체</button>
+      <button class="chip" data-filter="hand">✋ 손·손가락</button>
+      <button class="chip" data-filter="pose">🧍 팔·전신</button>
+    </nav>
+    <main id="grid" class="grid"></main>
+    <footer class="foot">
+      <button class="link" id="btnPrivacy">🔒 개인정보 · 안전 안내</button>
+      <span>·</span><button class="link" id="btnAbout">ⓘ 제품 정보</button>
+      <span class="ver" id="ver"></span>
+    </footer>
+  </section>
+
+  <!-- 플레이 -->
+  <section id="play" class="screen" aria-label="게임 화면">
+    <canvas id="canvas"></canvas>
+    <div id="playLayer" class="play-layer"></div>
+    <div class="play-ctrl">
+      <button id="btnPause" class="btn small">⏸ 일시정지</button>
+      <button id="btnQuit" class="btn small danger">✖ 그만하기</button>
+    </div>
+  </section>
+
+  <!-- 나만의 퀴즈 (문제 출제) -->
+  <section id="maker" class="screen" aria-label="나만의 퀴즈">
+    <header class="topbar">
+      <div class="brand"><span class="logo">✏️</span><div><h1>나만의 퀴즈</h1><p>직접 문제를 출제하고 몸으로 풀어요</p></div></div>
+      <div class="top-actions"><button id="btnMakerBack" class="btn ghost" data-dwell>← 게임 목록</button></div>
+    </header>
+    <div id="makerBody" class="maker-body"></div>
+  </section>
+
+  <!-- 유튜브 댄스 따라하기 -->
+  <section id="dance" class="screen" aria-label="댄스 따라하기">
+    <header class="topbar">
+      <div class="brand"><span class="logo">💃</span><div><h1>유튜브 댄스 따라하기</h1><p>영상을 보며 따라 추면 동작 일치도로 점수!</p></div></div>
+      <div class="top-actions"><button id="btnDanceBack" class="btn ghost" data-dwell>← 게임 목록</button></div>
+    </header>
+    <div id="danceBody" class="maker-body"></div>
+  </section>
+
+  <!-- 교사 -->
+  <section id="teacher" class="screen" aria-label="교사 관리">
+    <header class="topbar">
+      <div class="brand"><span class="logo">👩‍🏫</span><div><h1>교사 관리</h1><p>학습 기록 · 문항 편집 · 운영 설정</p></div></div>
+      <div class="top-actions"><button id="btnTeacherBack" class="btn ghost">← 게임 화면으로</button></div>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="records">📊 학습 기록</button>
+      <button class="tab" data-tab="ox">⭕ OX 문항</button>
+      <button class="tab" data-tab="bubble">🫧 버블 주제</button>
+      <button class="tab" data-tab="quiz">🧩 나만의 퀴즈 분석</button>
+      <button class="tab" data-tab="admin">🔧 운영</button>
+    </nav>
+    <div class="tab-body" id="tab-records">
+      <div class="row">
+        <select id="recGame" aria-label="게임 필터"><option value="">모든 게임</option></select>
+        <input id="recName" placeholder="닉네임 검색" />
+        <button id="btnExport" class="btn">⬇ CSV(엑셀) 내보내기</button>
+        <button id="btnClearRec" class="btn danger">🗑 기록 전체 삭제</button>
+      </div>
+      <div id="recSummary" class="summary"></div>
+      <div class="table-wrap"><table id="recTable"><thead><tr><th>일시</th><th>닉네임</th><th>모둠/반</th><th>게임</th><th>난이도</th><th>점수</th><th>정확도</th><th>시간</th><th>입력</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="tab-body hidden" id="tab-ox">
+      <p class="hint">한 줄에 한 문항: <code>문장 | O 또는 X | 해설(선택)</code></p>
+      <textarea id="oxText" rows="16" spellcheck="false"></textarea>
+      <div class="row"><button id="btnOxSave" class="btn primary">💾 저장</button><span id="oxMsg" class="msg"></span></div>
+    </div>
+    <div class="tab-body hidden" id="tab-bubble">
+      <div class="row"><label>게임에 사용할 주제 <select id="bubbleActive"></select></label></div>
+      <div id="bubbleList" class="bubble-list"></div>
+      <h3>새 주제 추가</h3>
+      <div class="form">
+        <input id="bName" placeholder="주제 이름 (예: 겨울 낱말 찾기)" maxlength="30" />
+        <input id="bTargets" placeholder="정답 낱말 (쉼표로 구분, 2개 이상)" />
+        <input id="bDistractors" placeholder="오답 낱말 (쉼표로 구분, 2개 이상)" />
+        <div class="row"><button id="btnBubbleAdd" class="btn primary">➕ 추가</button><span id="bMsg" class="msg"></span></div>
+      </div>
+    </div>
+    <div class="tab-body hidden" id="tab-quiz">
+      <div class="row">
+        <select id="qaSet" aria-label="문제집 선택"></select>
+        <button id="btnQaOpen" class="btn">✏️ 문제집 만들기·수정</button>
+        <button id="btnQaReset" class="btn danger">통계 초기화</button>
+      </div>
+      <p class="hint">학생들이 푼 결과로 문항별 정답률을 보여 줘요. 정답률이 낮은 문항은 다시 지도하면 좋아요.</p>
+      <div id="qaBody"></div>
+    </div>
+    <div class="tab-body hidden" id="tab-admin">
+      <div class="card-box">
+        <h3>나만의 퀴즈 출제 권한</h3>
+        <label class="row"><input type="checkbox" id="allowMaker"> 학생도 문제집을 만들고 수정할 수 있어요 (끄면 교사 PIN 필요, 풀기는 항상 가능)</label>
+      </div>
+      <div class="card-box">
+        <h3>모둠/반 이름</h3>
+        <p class="hint">기록에 함께 저장됩니다 (예: 3-2, 1모둠).</p>
+        <div class="row"><input id="groupName" maxlength="20" placeholder="예: 4학년 2반" /><button id="btnGroupSave" class="btn">저장</button></div>
+      </div>
+      <div class="card-box">
+        <h3>콘텐츠 백업 / 공유</h3>
+        <p class="hint">문항·주제를 파일로 내보내 다른 교실 PC에서 불러올 수 있어요.</p>
+        <div class="row"><button id="btnContentExport" class="btn">⬇ 콘텐츠 내보내기(JSON)</button>
+          <label class="btn">⬆ 불러오기<input type="file" id="contentImport" accept="application/json,.json" hidden /></label>
+          <button id="btnContentReset" class="btn danger">기본 콘텐츠로 초기화</button></div>
+      </div>
+      <div class="card-box">
+        <h3>교사 PIN</h3>
+        <div class="row"><input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="새 PIN (4~8자리 숫자)" /><button id="btnPinChange" class="btn">PIN 변경</button></div>
+      </div>
+      <span id="adminMsg" class="msg"></span>
+    </div>
+  </section>
+
+  <!-- 모달 -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <div id="loading" class="loading hidden" role="alert"><div class="spinner"></div><p id="loadingText">불러오는 중…</p></div>
+  <div id="dwellCursor" class="dwell-cursor hidden"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="bg" /><circle cx="22" cy="22" r="18" class="fg" id="dwellRing" /></svg></div>
+  <video id="video" class="offscreen" playsinline muted></video>
+
+  <!-- 일반 스크립트 번들: index.html 더블클릭(file://)과 서버 실행 모두 지원. 원본은 js/*.js, 빌드: node tools/build.mjs -->
+  <script src="js/app.bundle.js"></script>
+</body>
+</html>

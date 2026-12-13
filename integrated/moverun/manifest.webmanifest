@@ -1,0 +1,15 @@
+{
+  "name": "무브런 모션 아케이드",
+  "short_name": "모션아케이드",
+  "description": "웹캠으로 손가락·손모양·팔·전신 동작을 인식하는 교실용 학습 게임",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#141d3f",
+  "theme_color": "#1c2a5a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

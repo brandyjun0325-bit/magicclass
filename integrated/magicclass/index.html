@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>매직클래스 통합 관리 시스템</title>
+<script>
+/* 통합 플랫폼에서 열 때: 학생 참여 링크(매직톡·키오스크)는 학생 기기에서 열 수 있는 공개 주소로, AI 답변은 허브(있으면) 또는 공개 주소로 */
+(function(){var h=location.hostname,local=location.protocol==='file:'||h==='localhost'||/^127\./.test(h)||/^192\.168\./.test(h)||/^10\./.test(h);
+var o=null;try{o=localStorage.getItem('magicclass-plus:public-base')}catch(e){}
+window.MAGIC_PUBLIC_BASE=o||(local?'https://magicclass-next.vercel.app/':'');
+window.MAGIC_API_BASE=location.protocol==='file:'?'https://magicclass-next.vercel.app':'';})();
+</script>
+<script src="../../js/magic-sync.js"></script>
+<script src="../../js/magic-link.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><script defer="defer" src="static/js/main.js"></script><link href="static/css/tailwind.css" rel="stylesheet"><link href="static/css/main.css" rel="stylesheet"></head><body><div id="root"></div></body></html>
