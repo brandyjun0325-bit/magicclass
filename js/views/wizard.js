@@ -95,7 +95,7 @@
       const st = S();
       const keep = { timetable: st.timetable, apps: st.apps, shop: st.shop, reasons: st.reasons, settings: st.settings, subjects: st.subjects };
       const lib = d.keepLib ? JSON.parse(JSON.stringify(sampleLib())) : [];
-      lib.forEach(x => { delete x.mr; delete x.uses; delete x.lastUse; if (x.body && x.body.songs) delete x.body.songs; });
+      lib.forEach(x => { delete x.mr; delete x.eg; delete x.uses; delete x.lastUse; if (x.body && x.body.songs) delete x.body.songs; });
       State.reset();
       const n = S();
       Object.keys(keep).forEach(k => { if (keep[k] !== undefined) n[k] = keep[k]; });

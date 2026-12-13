@@ -20,7 +20,7 @@
     stdset: { name: '성취기준 묶음', icon: '🎯', color: '#1d4ed8' }
   };
   const TEXT_KINDS = { reading: '읽기 자료', script: '대본', lyrics: '노래·랩 가사', letter: '안내문', worksheet: '활동지', anthology: '문집', plain: '글' };
-  const SRC = { excel: '엑셀·파일', paste: '붙여넣기', ai: 'AI', manual: '직접', compass: '교육과정 나침반', classos: 'CLASS·OS', writing: '글쓰기 숲', convert: '변환', sample: '예시', curri: '교육과정' };
+  const SRC = { excel: '엑셀·파일', paste: '붙여넣기', ai: 'AI', manual: '직접', compass: '교육과정 나침반', classos: 'CLASS·OS', writing: '글쓰기 숲', radio: '고전 라디오', convert: '변환', sample: '예시', curri: '교육과정' };
 
   /* ---------------- 교육과정 ---------------- */
   const C = window.MC_CURRI || { standards: [], subjects: [], areas: {} };

@@ -36,12 +36,15 @@
     { id: 'compass', g: '수업 프로그램', app: 'compass', name: '교육과정 나침반', fa: 'fa-compass', c: '#1d4ed8', d: '성취기준 바구니·프로젝트 ↔ 자료창고' },
     { id: 'voicecanvas', g: '수업 프로그램', app: 'voicecanvas', name: 'VoiceCanvas AI', fa: 'fa-microphone-lines', c: '#7c3aed', d: '글·대본 → AI 음성·말하는 사진' },
     { id: 'moverun', g: '수업 프로그램', app: 'moverun', name: '무브런', fa: 'fa-person-running', c: '#f97316', d: '퀴즈를 몸으로 · 기록 → 매직 점수' },
+    { id: 'edugame', g: '수업 프로그램', app: 'edugame', name: '에듀 게임 스테이션', fa: 'fa-gamepad', c: '#8b5cf6', d: '게임 15종 + 퀴즈 · 기록 → 매직 점수' },
+    { id: 'photo3d', g: '수업 프로그램', app: 'photo3d', name: '사진·자막 3D 스튜디오', fa: 'fa-cube', c: '#06b6d4', d: '사진·글자 → 3D 모델 · 이름표 · 3D 프린터' },
+    { id: 'radio', g: '수업 프로그램', app: 'radio', name: '고전 라디오', fa: 'fa-headphones', c: '#ff8a3d', d: '세계 고전 150 듣기 → 대본·글감·퀴즈' },
     { id: 'geulsup', g: '수업 프로그램', name: '글숲 서버', fa: 'fa-tree', c: '#15803d', d: '학생 기기로 글쓰기 (허브)', url: () => MCU('gs') },
     { id: 'apps', g: '수업 프로그램', name: '모든 프로그램', fa: 'fa-grip', c: '#94a3b8', d: '소리랩·웹 프로그램·내 PC 프로그램', url: () => MCU('apps') }
   ];
   P.forEach(p => { if (p.app) p.url = a => APU(p.app, a); });
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
-  const APP2P = { chroma: 'chroma', compass: 'compass', voicecanvas: 'voicecanvas', moverun: 'moverun', magicclass: 'magic', geulsup: 'geulsup', classos: null };
+  const APP2P = { chroma: 'chroma', compass: 'compass', voicecanvas: 'voicecanvas', moverun: 'moverun', magicclass: 'magic', geulsup: 'geulsup', classos: null, edugame: 'edugame', photo3d: 'photo3d', radio: 'radio' };
 
   /* 각 프로그램을 CLASS·OS 창으로 */
   P.filter(p => p.url).forEach(p => {
@@ -164,6 +167,7 @@
     const sub = (st.writings || []).filter(w => w.status === 'submitted').length; if (sub) b.write = [sub, '확인할 글'];
     const care = M.Class.careList().length; if (care) b.diary = [care, '살필 학생'];
     const pend = M.Bridge.moverunPending().length; if (pend) b.moverun = [pend, '새 기록'];
+    const egp = M.Bridge.edugamePending ? M.Bridge.edugamePending().length : 0; if (egp) b.edugame = [egp, '새 기록'];
     const songs = (st.lib || []).reduce((n, x) => n + (((x.body || {}).songs) || []).filter(s => s.status === 'queued' || s.status === 'running').length, 0); if (songs) b.apps = [songs, '노래 만드는 중'];
     const ms = (st.lib || []).filter(x => x.src === 'magicclass').reduce((n, x) => n + x.body.items.length, 0); if (ms) b.mastery = [ms, '개념'];
     b.lib = [(st.lib || []).length, '자료'];
@@ -181,7 +185,7 @@
     const go = () => { try { const f = qs('iframe.osx', w.el), M = f && f.contentWindow && f.contentWindow.MC; if (M && M.startWizard && f.contentWindow.document.querySelector('.view')) return M.startWizard(); } catch (e) { } if (++n < 60) setTimeout(go, 200); };
     go();
   }
-  function paintBarOnly() { paintBar({ S: () => ({}), Class: { careList: () => [] }, Bridge: { moverunPending: () => [] } }); }
+  function paintBarOnly() { paintBar({ S: () => ({}), Class: { careList: () => [] }, Bridge: { moverunPending: () => [], edugamePending: () => [] } }); }
   bar.addEventListener('click', e => {
     if (e.target.closest('[data-osx-start]')) return startWizard();
     const t = e.target.closest('[data-osx]'); if (t) return open(t.dataset.osx);

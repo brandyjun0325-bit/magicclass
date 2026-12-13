@@ -114,11 +114,15 @@
       const mr = {}; Object.entries(qs[sid]).forEach(([qid, v]) => { const m = /^mcq(\d+)$/.exec(qid); if (m) mr[m[1]] = { t: v.tries, c: v.correct }; });
       if (J(mr) !== J(x.mr || {})) { x.mr = mr; changed = true; }
     });
+    // 에듀 게임 스테이션: 게임 속 퀴즈 응답 → 자료창고 퀴즈 문항별 정답률
+    if (MC.Fusion && MC.Fusion.EG.stats()) changed = true;
     if (changed) State.save(true);
     return changed;
   }
   /** 아직 점수로 옮기지 않은 무브런 기록 */
   function moverunPending() { const since = ((S().moverun || {}).last) || 0; return rd('ma.records', []).filter(r => r && r.at > since); }
+  /** 아직 점수로 옮기지 않은 에듀 게임 기록 */
+  function edugamePending() { return MC.Fusion ? MC.Fusion.EG.pending() : []; }
 
   /* ================= 결과함 ================= */
   const PROG = {
@@ -126,7 +130,8 @@
     quiz: ['퀴즈', 'fa-circle-question', '#3b82f6'], write: ['글쓰기 숲', 'fa-pen-nib', '#16a34a'], geulsup: ['글숲', 'fa-tree', '#15803d'],
     moverun: ['무브런', 'fa-person-running', '#f97316'], sorilab: ['소리랩', 'fa-music', '#f59e0b'], chroma: ['크로마키', 'fa-clapperboard', '#ec4899'],
     compass: ['나침반', 'fa-compass', '#1d4ed8'], voice: ['VoiceCanvas', 'fa-microphone-lines', '#7c3aed'], classos: ['CLASS·OS', 'fa-brain', '#ff6a4a'],
-    diary: ['마음일기', 'fa-heart', '#f43f5e'], lib: ['자료창고', 'fa-box-archive', '#64748b']
+    diary: ['마음일기', 'fa-heart', '#f43f5e'], lib: ['자료창고', 'fa-box-archive', '#64748b'],
+    edugame: ['에듀 게임', 'fa-gamepad', '#8b5cf6'], photo3d: ['3D 스튜디오', 'fa-cube', '#06b6d4'], radio: ['고전 라디오', 'fa-headphones', '#ff8a3d']
   };
   function feed(limit) {
     const st = S(), out = [];
@@ -138,10 +143,12 @@
     (st.lib || []).forEach(x => {
       ((x.body || {}).songs || []).forEach(s => push(s.ts, 'sorilab', `노래 '${s.title}' ${s.status === 'done' ? '완성 — 들어 보기' : s.status === 'failed' ? '만들지 못했어요' : '만드는 중'}`, { route: 'lib-' + x.id }));
       if (x.mr) { const t = Object.values(x.mr).reduce((a, v) => Math.max(a, v.t), 0); if (t) push(x.upd || x.ts, 'moverun', `'${x.title}' 무브런에서 ${t}번 풀이 · 문항별 정답률 반영`, { route: 'lib-' + x.id }); }
-      if (['magicclass', 'compass', 'classos'].includes(x.src)) push(x.upd || x.ts, x.src === 'magicclass' ? 'magic' : x.src, `자료창고에 '${x.title}'`, { route: 'lib-' + x.id });
+      if (x.eg) { const t = Object.values(x.eg).reduce((a, v) => Math.max(a, v.t), 0); if (t) push(x.upd || x.ts, 'edugame', `'${x.title}' 에듀 게임에서 ${t}번 풀이 · 문항별 정답률 반영`, { route: 'lib-' + x.id }); }
+      if (['magicclass', 'compass', 'classos', 'radio'].includes(x.src)) push(x.upd || x.ts, x.src === 'magicclass' ? 'magic' : x.src, `자료창고에 '${x.title}'`, { route: 'lib-' + x.id });
     });
     const pend = moverunPending(); if (pend.length) push(Math.max(...pend.map(r => r.at)), 'moverun', `무브런 새 기록 ${pend.length}판 — 매직 점수로 옮기기`, { app: 'moverun' }, { todo: true });
-    (st.points || []).filter(p => p.src === 'magicclass' || p.src === 'moverun').slice(-40).forEach(p => push(p.ts, p.src === 'moverun' ? 'moverun' : 'magic', `${Class.name(p.sid)} ${p.amt > 0 ? '+' : ''}${p.amt} ${p.reason}`, { route: 'class' }));
+    const egp = edugamePending(); if (egp.length) push(Math.max(...egp.map(r => r.end || r.ts || 0)), 'edugame', `에듀 게임 새 기록 ${egp.length}판 — 매직 점수로 옮기기`, { app: 'edugame' }, { todo: true });
+    (st.points || []).filter(p => p.src === 'magicclass' || p.src === 'moverun' || p.src === 'edugame').slice(-40).forEach(p => push(p.ts, p.src === 'magicclass' ? 'magic' : p.src, `${Class.name(p.sid)} ${p.amt > 0 ? '+' : ''}${p.amt} ${p.reason}`, { route: 'class' }));
     (st.diary || []).filter(d => d.help && !d.reply).forEach(d => push(d.ts, 'diary', `${Class.name(d.sid)} 마음일기 — 선생님께 이야기하고 싶어요`, { route: 'diary' }, { todo: true }));
     rd('magic_talk_mastery_history', []).slice(0, 20).forEach(h => push(Date.parse(h.createdAt || h.updatedAt || '') || 0, 'talk', `매직톡 → 완전 학습 '${String(h.term || h.title || '').slice(0, 40)}'`, { route: 'mc-mastery' }));
     (st.lessons || []).slice(0, 60).forEach(l => { if (l.type === 'app' || l.type === 'lib') push(l.ts, l.type === 'lib' ? 'lib' : 'mc', l.text, { route: l.type === 'lib' ? 'lib' : 'apps' }); });
@@ -154,10 +161,11 @@
     quizshow: ['퀴즈쇼·키오스크', '#3b82f6', { route: 'kiosk' }], write: ['글쓰기 숲', '#16a34a', { route: 'write' }], geulsup: ['글숲 서버', '#15803d', { route: 'gs' }],
     moverun: ['무브런', '#f97316', { app: 'moverun' }], sorilab: ['소리랩', '#f59e0b', { route: 'lib' }], chroma: ['크로마키 교실무대', '#ec4899', { app: 'chroma' }],
     compass: ['교육과정 나침반', '#1d4ed8', { app: 'compass' }], voicecanvas: ['VoiceCanvas', '#7c3aed', { app: 'voicecanvas' }], classos: ['CLASS·OS 노트', '#ff6a4a', { os: 'brain' }],
-    zep: ['ZEP 파일', '#8b5cf6', { route: 'lib' }]
+    zep: ['ZEP 파일', '#8b5cf6', { route: 'lib' }],
+    edugame: ['에듀 게임 스테이션', '#8b5cf6', { app: 'edugame' }], photo3d: ['3D 스튜디오', '#06b6d4', { app: 'photo3d' }], radio: ['고전 라디오', '#ff8a3d', { app: 'radio' }]
   };
-  const USE2P = { chroma: 'chroma', compass: 'compass', voicecanvas: 'voicecanvas', classos: 'classos', moverun: 'moverun', sorilab: 'sorilab', writing: 'write', kiosk: 'quizshow', quizshow: 'quizshow', zep: 'zep', magicclass: 'magic' };
-  const SRC2P = { magicclass: 'magic', compass: 'compass', classos: 'classos', writing: 'write' };
+  const USE2P = { chroma: 'chroma', compass: 'compass', voicecanvas: 'voicecanvas', classos: 'classos', moverun: 'moverun', sorilab: 'sorilab', writing: 'write', kiosk: 'quizshow', quizshow: 'quizshow', zep: 'zep', magicclass: 'magic', edugame: 'edugame', photo3d: 'photo3d', radio: 'radio' };
+  const SRC2P = { magicclass: 'magic', compass: 'compass', classos: 'classos', writing: 'write', radio: 'radio' };
   function graph(opt) {
     opt = opt || {};
     const st = S(), N = new Map(), E = [];
@@ -174,10 +182,12 @@
       if (SRC2P[x.src]) edge('p:' + SRC2P[x.src], id, '가져옴');
       if ((x.body || {}).songs && x.body.songs.length) edge(id, 'p:sorilab', '노래');
       if (x.mr) edge(id, 'p:moverun', '무브런 결과');
+      if (x.eg) edge(id, 'p:edugame', '에듀 게임 결과');
       if (opt.tags) (x.tags || []).forEach(t => { node('t:' + t, { kind: 'tag', label: '#' + t, color: '#94a3b8', icon: '#', open: { route: 'lib' } }); edge(id, 't:' + t, '태그'); });
     });
     (st.kq || []).forEach(k => edge('l:' + k.lib, 'p:quizshow', '키오스크'));
     Object.values(((st.moverun || {}).sets) || {}).forEach(lid => edge('l:' + lid, 'p:moverun', '무브런'));
+    Object.values(((st.edugame || {}).sets) || {}).forEach(lid => edge('l:' + lid, 'p:edugame', '에듀 게임'));
     const res = {}; (st.quizRes || []).forEach(r => res[r.lib] = (res[r.lib] || 0) + 1);
     Object.entries(res).forEach(([lid, n]) => { const x = N.get('l:' + lid); if (x) x.badge = `${n}명 응시`; });
     (st.wassign || []).forEach(a => {
@@ -188,11 +198,11 @@
       if (((st.gs || {}).prompts || {})[a.id]) edge('w:' + a.id, 'p:geulsup', '글숲');
     });
     edge('p:mc', 'p:magic', '같은 학급'); edge('p:mc', 'p:classos', '같은 학급');
-    ['quizshow', 'write', 'chroma', 'compass', 'voicecanvas', 'moverun', 'sorilab', 'geulsup', 'zep'].forEach(p => edge('p:mc', 'p:' + p, '연결'));
+    ['quizshow', 'write', 'chroma', 'compass', 'voicecanvas', 'moverun', 'sorilab', 'geulsup', 'zep', 'edugame', 'photo3d', 'radio'].forEach(p => edge('p:mc', 'p:' + p, '연결'));
     return { nodes: [...N.values()], edges: E };
   }
 
-  MC.Bridge = { syncOS, auto, feed, graph, moverunPending, PROG };
+  MC.Bridge = { syncOS, auto, feed, graph, moverunPending, edugamePending, PROG };
 
   /* CLASS·OS 창 안에서는 다른 프로그램을 CLASS·OS 창으로 열기 (프로그램끼리 나란히) */
   const OSP = (() => { try { return window.parent !== window && window.parent.OS ? window.parent.OS : null; } catch (e) { return null; } })();

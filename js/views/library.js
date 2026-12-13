@@ -187,12 +187,13 @@
   function quizResults(host, x) {
     const res = (S().quizRes || []).filter(r => r.lib === x.id);
     const mr = x.mr || {}, mrN = Object.values(mr).reduce((a, v) => Math.max(a, v.t || 0), 0);
-    if (!res.length && !mrN) { host.innerHTML = `<h2>${icon('chart')}학생 결과</h2><p class="muted small" style="margin:0">학생 키오스크에서 풀면 문항별 정답률과 학생별 점수가 여기 쌓여요. 많이 틀린 문항으로 보충 자료도 만들 수 있어요.</p>`; return; }
+    const eg = x.eg || {}, egN = Object.values(eg).reduce((a, v) => Math.max(a, v.t || 0), 0);
+    if (!res.length && !mrN && !egN) { host.innerHTML = `<h2>${icon('chart')}학생 결과</h2><p class="muted small" style="margin:0">학생 키오스크에서 풀면 문항별 정답률과 학생별 점수가 여기 쌓여요. 많이 틀린 문항으로 보충 자료도 만들 수 있어요.</p>`; return; }
     const its = x.body.items, n = its.length;
-    const rate = its.map((q, i) => { const tried = res.filter(r => r.ans && r.ans[i] != null); const m = mr[i] || { t: 0, c: 0 }; const t = tried.length + m.t; return t ? (tried.filter(r => r.ok && r.ok[i]).length + m.c) / t : null; });
+    const rate = its.map((q, i) => { const tried = res.filter(r => r.ans && r.ans[i] != null); const m = mr[i] || { t: 0, c: 0 }, g = eg[i] || { t: 0, c: 0 }; const t = tried.length + m.t + g.t; return t ? (tried.filter(r => r.ok && r.ok[i]).length + m.c + g.c) / t : null; });
     const avg = res.length ? Math.round(MC.sum(res.map(r => r.score / r.total)) / res.length * 100) : null;
     const hard = rate.map((r, i) => ({ r, i })).filter(o => o.r != null && o.r < 0.6).sort((a, b) => a.r - b.r);
-    host.innerHTML = `<h2>${icon('chart')}학생 결과 ${res.length ? `<span class="pill blue">키오스크 ${res.length}명 · 평균 ${avg}점</span>` : ''}${mrN ? `<span class="pill gold">🕹️ 무브런 ${mrN}번 풀이</span>` : ''}</h2>
+    host.innerHTML = `<h2>${icon('chart')}학생 결과 ${res.length ? `<span class="pill blue">키오스크 ${res.length}명 · 평균 ${avg}점</span>` : ''}${mrN ? `<span class="pill gold">🕹️ 무브런 ${mrN}번 풀이</span>` : ''}${egN ? `<span class="pill grape">🎮 에듀 게임 ${egN}번 풀이</span>` : ''}</h2>
       <div class="qbars">${rate.map((r, i) => `<div title="${i + 1}번 ${esc(its[i].q)}"><i style="height:${r == null ? 0 : Math.max(6, r * 100)}%;background:${r == null ? 'var(--line)' : r < 0.6 ? 'var(--coral)' : r < 0.8 ? 'var(--gold)' : 'var(--mint)'}"></i><span>${i + 1}</span></div>`).join('')}</div>
       ${hard.length ? `<div class="row" style="margin-top:10px"><span class="small"><b>많이 틀린 문항:</b> ${hard.slice(0, 5).map(o => `${o.i + 1}번(${Math.round(o.r * 100)}%)`).join(', ')}</span><span class="grow"></span><button class="btn sm grape" id="remedial">${icon('spark')}보충 자료 만들기</button></div>` : ''}
       <details style="margin-top:10px"><summary class="small muted">학생별 점수</summary>${res.slice().sort((a, b) => b.ts - a.ts).map(r => `<div class="list-row small"><b>${esc(Class.name(r.sid))}</b><span class="grow"></span><span>${r.score}/${r.total}</span><span class="muted">${ago(r.ts)}</span></div>`).join('')}</details>`;
@@ -214,11 +215,13 @@
       add('수업에서 바로', '📺', '퀴즈쇼 (큰 화면)', () => MC.go('quizshow-' + x.id), 'hot');
       add('수업에서 바로', '📱', '학생 키오스크로 풀기', () => assignKiosk(x));
       add('수업에서 바로', '🕹️', '무브런: 몸으로 푸는 퀴즈 (웹캠)', () => MC.openApp('moverun', { lib: x }), 'hot');
+      add('수업에서 바로', '🎮', '에듀 게임 스테이션: 게임하며 푸는 퀴즈', () => MC.openApp('edugame', { lib: x }), 'hot');
       add('수업에서 바로', '🎧', '듣기평가로 읽어 주기', () => voice(x, Lib.Export.voiceScript(x, { answers: false })));
     }
     if (t === 'words') {
       add('수업에서 바로', '🃏', '낱말 카드 넘기기 (큰 화면)', () => MC.go('quizshow-' + x.id + '~cards'), 'hot');
       add('수업에서 바로', '🕹️', '무브런: 뜻 보고 낱말 고르기 (웹캠)', () => MC.openApp('moverun', { lib: x }));
+      add('수업에서 바로', '🎮', '에듀 게임 스테이션: 뜻 보고 낱말 고르기', () => MC.openApp('edugame', { lib: x }));
       add('다른 프로그램으로', '🧠', '매직클래스 완전 학습에 넣기', () => MC.openApp('magicclass', { lib: x }));
       add('수업에서 바로', '🎧', '받아쓰기 불러 주기', () => voice(x, Lib.Export.voiceScript(x)));
     }
@@ -233,6 +236,8 @@
       add('다른 프로그램으로', '🎧', '랩 스튜디오로 (가사 복사)', () => { UI.copy(b.text, '가사를 복사했어요'); MC.launchApp('rap', { topic: x.title }); });
     }
     if (hasQuiz) add('다른 프로그램으로', '🗺️', '퀴즈 탐험대로 (문제 복사)', () => { UI.copy(Lib.toText(x), '문제를 복사했어요 — 퀴즈 탐험대에 붙여넣기 하세요'); MC.launchApp('quiz', {}); });
+    if (x.src === 'radio' && x.rid != null) add('수업에서 바로', '📻', '고전 라디오로 듣기', () => MC.openApp('radio', { lib: x }), 'hot');
+    add('다른 프로그램으로', '🧊', '사진·자막 3D 스튜디오: 제목을 입체 글자로', () => MC.openApp('photo3d', { lib: x }));
     if (t === 'stdset' || (x.stds || []).length) add('다른 프로그램으로', '🧭', '교육과정 나침반 바구니에 담기', () => MC.openApp('compass', { lib: x }));
     add('다른 프로그램으로', '🧠', 'CLASS·OS 세컨드 브레인에 저장', () => MC.openApp('classos', { lib: x }));
     if (hasQuiz) {
