@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도트 게임 메이커 - 클래스용</title>
+<style id="runtimeStyle">
+.dgm-stage{position:relative;display:inline-block;max-width:100%;user-select:none;-webkit-user-select:none}
+.dgm-stage canvas.dgm-screen{display:block;max-width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #000;border-radius:6px;background:#000;touch-action:none}
+.dgm-modal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+.dgm-modal.show{display:flex}
+.dgm-card{background:#FFF1E8;color:#1D2B53;border:4px solid #1D2B53;border-radius:8px;padding:16px;width:min(92%,460px);font-family:inherit;box-shadow:0 6px 0 #000}
+.dgm-card h3{margin:0 0 10px;font-size:20px}
+.dgm-card .dgm-q{font-size:18px;font-weight:bold;margin-bottom:12px;word-break:keep-all}
+.dgm-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dgm-choices button{font-size:16px;padding:10px;border:3px solid #1D2B53;border-radius:6px;background:#FFEC27;cursor:pointer;font-weight:bold}
+.dgm-choices button:hover{background:#FFA300}
+.dgm-fb{min-height:22px;margin-top:10px;font-weight:bold}
+.dgm-touch{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.dgm-touch .pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:4px}
+.dgm-touch button{font-size:20px;border:3px solid #000;border-radius:8px;background:#C2C3C7;touch-action:none;user-select:none;-webkit-user-select:none}
+.dgm-touch button:active,.dgm-touch button.on{background:#FFEC27}
+.dgm-touch .jump{width:90px;height:92px;border-radius:50%;background:#FF004D;color:#fff;font-weight:bold;font-size:16px}
+.dgm-ex{margin-top:6px;color:#1D2B53;font-weight:normal;font-size:15px}
+.sa-card{background:#FFF1E8;color:#1D2B53;border:4px solid #000;border-radius:10px;padding:16px;max-width:420px;margin:12px auto;text-align:left;box-shadow:0 5px 0 #000}
+.sa-card.wide{max-width:760px}
+.sa-card h2{margin:0 0 10px;font-size:22px}.sa-card h3{margin:0 0 6px}
+.sa-lb{display:block;font-weight:bold;margin:10px 0 4px}
+.sa-in{width:100%;font-size:18px;padding:10px;border:3px solid #1D2B53;border-radius:8px;font-family:inherit}
+.sa-btn{font-family:inherit;font-size:18px;font-weight:bold;padding:10px 16px;margin-top:12px;border:3px solid #000;border-radius:8px;background:#00E436;cursor:pointer;box-shadow:0 3px 0 #000}
+.sa-btn.sm{font-size:14px;padding:6px 10px;margin:0}.sa-btn.blue{background:#29ADFF}
+.sa-link{display:block;margin-top:12px;background:none;border:0;color:#7E2553;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px;padding:0}
+.sa-err{color:#FF004D;font-weight:bold;min-height:20px;margin:8px 0 0}
+.sa-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 10px;color:#FFF1E8}
+.sa-game{text-align:center}.sa-note{text-align:center;font-weight:bold;color:#FFEC27;min-height:20px}
+.sa-tb{border-collapse:collapse;width:100%;font-size:14px}.sa-tb td,.sa-tb th{border:2px solid #1D2B53;padding:4px 6px;text-align:center}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:#1D2B53;color:#FFF1E8}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;background:#000;border-bottom:4px solid #FF004D}
+header h1{margin:0;font-size:22px;letter-spacing:1px}
+header h1 span{color:#FFEC27}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+nav button,.btn{font-family:inherit;font-size:15px;padding:8px 12px;border:3px solid #000;border-radius:6px;background:#C2C3C7;color:#000;cursor:pointer;font-weight:bold;box-shadow:0 3px 0 #000}
+nav button.active{background:#FFEC27}
+.btn.primary{background:#00E436}.btn.warn{background:#FF77A8}.btn.blue{background:#29ADFF}
+.btn:active,nav button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+main{padding:14px 16px;max-width:1280px;margin:0 auto}
+.panel{display:none}.panel.active{display:block}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.box{background:#FFF1E8;color:#1D2B53;border:4px solid #000;border-radius:8px;padding:12px}
+.box h2{margin:0 0 8px;font-size:18px}
+.help{background:#7E2553;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px;line-height:1.6}
+.sprite-list,.tile-list{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.item-btn{display:flex;align-items:center;gap:8px;padding:6px;border:3px solid #1D2B53;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold;text-align:left}
+.item-btn.active{background:#FFEC27;border-color:#FF004D}
+.item-btn canvas{width:32px;height:32px;image-rendering:pixelated;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px}
+#spriteCanvas{image-rendering:pixelated;border:3px solid #000;cursor:crosshair;touch-action:none;max-width:100%;background:#fff}
+#mapCanvas{image-rendering:pixelated;border:3px solid #000;cursor:crosshair;touch-action:none;max-width:100%;height:auto;display:block}
+.palette{display:grid;grid-template-columns:repeat(4,36px);gap:4px}
+.swatch{width:36px;height:36px;border:3px solid #000;border-radius:4px;cursor:pointer}
+.swatch.active{outline:4px solid #FF004D;outline-offset:1px}
+.swatch.clear{background:repeating-conic-gradient(#bbb 0 25%,#fff 0 50%) 0 0/12px 12px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tools .btn{font-size:13px;padding:6px 9px}
+.tools .btn.active{background:#FFEC27}
+#preview{width:96px;height:96px;image-rendering:pixelated;border:3px solid #000}
+.quiz-card{border:3px solid #1D2B53;border-radius:8px;padding:10px;margin-bottom:10px;background:#fff}
+.quiz-card input[type=text]{width:100%;padding:6px;font-size:15px;font-family:inherit;border:2px solid #5F574F;border-radius:4px}
+.quiz-card .ch{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;margin-top:6px}
+label.f{display:block;margin:8px 0 2px;font-weight:bold}
+input[type=number],select,input[type=text].in{padding:6px;font-size:15px;font-family:inherit;border:2px solid #5F574F;border-radius:4px}
+.status{font-size:14px;margin-top:6px}
+.warn-text{color:#FF004D;font-weight:bold}
+#playArea{text-align:center}
+table.result{border-collapse:collapse;width:100%}table.result td,table.result th{border:2px solid #1D2B53;padding:4px 8px;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#FFEC27;padding:10px 18px;border:3px solid #FFEC27;border-radius:8px;display:none;z-index:9;font-weight:bold}
+[hidden]{display:none!important}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#1D2B53 repeating-linear-gradient(45deg,transparent 0 20px,rgba(255,255,255,.03) 20px 40px)}
+.gate-inner{text-align:center;width:100%;max-width:640px}
+#gate h1{font-size:40px;margin:0}#gate h1 span{color:#FFEC27}.sub{opacity:.85}
+.gate-choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.big{font-family:inherit;font-size:42px;font-weight:bold;width:240px;padding:22px 10px;border:4px solid #000;border-radius:14px;cursor:pointer;box-shadow:0 6px 0 #000;line-height:1.3}
+.big small{display:block;font-size:15px;margin-top:6px}
+.big.teacher{background:#FFEC27}.big.student{background:#00E436}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #000}
+#studentMode{padding:10px;text-align:center}
+nav button.logout{background:#FF77A8}
+.auto-box{margin-top:10px;padding:10px;border:3px dashed #7E2553;border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff}
+.auto-box .status{flex-basis:100%;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.steps>div{background:#fff;border:2px solid #C2C3C7;border-radius:8px;padding:8px;line-height:1.8}
+textarea{width:100%;font-family:inherit;font-size:14px;padding:6px;border:2px solid #5F574F;border-radius:4px}
+.err-list{color:#FF004D;font-size:13px;max-height:120px;overflow:auto;margin:4px 0 0;padding-left:18px}
+.class-list{display:flex;flex-direction:column;gap:6px}
+.class-list button{text-align:left}
+.class-code{font-family:monospace;font-size:26px;letter-spacing:4px;background:#000;color:#FFEC27;padding:2px 10px;border-radius:6px}
+.cls-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.cls-sec{margin-top:14px;border-top:3px solid #1D2B53;padding-top:8px}
+.cls-sec h3{margin:0 0 6px}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+.tbl td,.tbl th{border:2px solid #1D2B53;padding:4px 6px;text-align:center}
+.tbl th{background:#FFEC27}
+.tbl .mini{font-size:12px;padding:2px 6px;box-shadow:none;margin:1px}
+.bar{display:inline-block;height:10px;background:#00E436;border:1px solid #000;vertical-align:middle}
+.pin{font-family:monospace;font-size:15px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#C2C3C7;font-size:13px;font-weight:bold}
+.badge.ok{background:#00E436}.badge.no{background:#FF77A8}
+</style>
+<script src="../js/unify.js" data-prog="dotgame"></script>
+</head>
+<body>
+<!-- 시작 화면 -->
+<div id="gate">
+  <div class="gate-inner">
+    <h1>🕹️ 도트 게임 <span>메이커</span></h1>
+    <p class="sub">픽셀 게임을 만들고, 우리 반 친구들과 함께 플레이해요</p>
+    <div id="gateHome" class="gate-choices">
+      <button class="big teacher" id="btnTeacher">👩‍🏫<br>선생님<small>게임 만들기 · 클래스 관리</small></button>
+      <button class="big student" id="btnStudent">🧒<br>학생<small>클래스에 입장해서 게임하기</small></button>
+    </div>
+    <div id="gateTeacher" class="sa-card" hidden>
+      <h2 id="tpTitle">선생님 PIN</h2>
+      <p id="tpHelp"></p>
+      <input class="sa-in" type="password" id="tpPin" inputmode="numeric" maxlength="12" placeholder="PIN (숫자 4~12자리)" autocomplete="off">
+      <input class="sa-in" type="password" id="tpPin2" inputmode="numeric" maxlength="12" placeholder="PIN 한 번 더" autocomplete="off" style="margin-top:8px" hidden>
+      <button class="sa-btn" id="tpGo">확인</button>
+      <p class="sa-err" id="tpMsg"></p>
+      <button class="sa-link" id="tpBack">← 처음 화면</button>
+      <button class="sa-link" id="tpReset">PIN을 잊어버렸어요</button>
+    </div>
+    <div id="gateStudent" class="sa-card" hidden>
+      <h2>🏫 클래스 입장</h2>
+      <label class="sa-lb">선생님이 알려 준 클래스 코드</label>
+      <input class="sa-in" id="stCode" maxlength="8" placeholder="예) K7MP2Q" autocomplete="off" style="text-transform:uppercase">
+      <button class="sa-btn" id="stGo">다음 ▶</button>
+      <p class="sa-err" id="stMsg"></p>
+      <button class="sa-link" id="stBack">← 처음 화면</button>
+    </div>
+  </div>
+</div>
+<div id="studentMode" hidden></div>
+
+<div id="teacherMode" hidden>
+<header>
+  <h1>🕹️ 도트 게임 <span>메이커</span></h1>
+  <nav id="tabs">
+    <button data-tab="sprite" class="active">🎨 캐릭터</button>
+    <button data-tab="map">🗺️ 맵</button>
+    <button data-tab="quiz">❓ 퀴즈</button>
+    <button data-tab="settings">⚙️ 설정</button>
+    <button data-tab="play">▶ 테스트</button>
+    <button data-tab="class">🏫 클래스</button>
+    <button data-tab="file">💾 저장</button>
+    <button id="btnLogout" class="logout">🔒 나가기</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-sprite">
+  <div class="help">① 왼쪽에서 그릴 대상을 고르고 ② 색을 골라 칸을 클릭·드래그하세요. 프레임 1과 2를 다르게 그리면 <b>움직이는 애니메이션</b>이 됩니다. (Ctrl+Z 되돌리기)</div>
+  <div class="row">
+    <div class="box"><h2>그릴 대상</h2><div class="sprite-list" id="spriteList"></div></div>
+    <div class="box">
+      <h2 id="spriteTitle">주인공</h2>
+      <div class="tools"><button class="btn active" data-frame="0">프레임 1</button><button class="btn" data-frame="1">프레임 2</button></div>
+      <canvas id="spriteCanvas" width="320" height="320"></canvas>
+      <div class="tools">
+        <button class="btn active" data-tool="pen">✏️ 펜</button><button class="btn" data-tool="erase">🧽 지우개</button>
+        <button class="btn" data-tool="fill">🪣 채우기</button><button class="btn" data-tool="pick">💧 색 뽑기</button>
+      </div>
+      <div class="tools">
+        <button class="btn" id="btnCopyFrame">현재 프레임 → 다른 프레임 복사</button><button class="btn" id="btnFlip">↔ 좌우 반전</button>
+        <button class="btn" id="btnShift">→ 한 칸 이동</button><button class="btn warn" id="btnClearSprite">지우기</button>
+        <button class="btn" id="btnResetSprite">기본 그림</button><button class="btn" id="btnUndo1">↶ 되돌리기</button>
+      </div>
+    </div>
+    <div class="box"><h2>색 팔레트</h2><div class="palette" id="palette"></div><h2 style="margin-top:12px">미리보기</h2><canvas id="preview" width="16" height="16"></canvas></div>
+  </div>
+</section>
+
+<section class="panel" id="panel-map">
+  <div class="help">타일을 고른 뒤 맵을 클릭·드래그해서 칠하세요. <b>오른쪽 클릭</b>은 지우기. 🧍시작 위치는 1개, 🚩깃발에 닿으면 클리어! 붙어 있는 ❓퀴즈 블록은 <b>하나의 문</b>이 되어 정답을 맞히면 한꺼번에 열려요.</div>
+  <div class="row">
+    <div class="box"><h2>타일</h2><div class="tile-list" id="tileList"></div></div>
+    <div class="box" style="flex:1;min-width:300px">
+      <h2>맵</h2>
+      <canvas id="mapCanvas"></canvas>
+      <div class="tools" style="margin-top:8px">
+        가로 <input type="number" id="mapW" min="10" max="60" style="width:64px"> 세로 <input type="number" id="mapH" min="8" max="30" style="width:64px">
+        <button class="btn" id="btnResize">크기 적용</button><button class="btn" id="btnBorder">테두리 벽</button>
+        <button class="btn warn" id="btnClearMap">맵 비우기</button><button class="btn blue" id="btnSampleMap">예제 맵</button>
+        <button class="btn" id="btnUndo2">↶ 되돌리기</button><button class="btn primary" id="btnTestPlay">▶ 바로 테스트</button>
+      </div>
+      <div class="auto-box">
+        <b>🤖 문제 자동 배치</b>
+        <span>개수 <input type="number" id="autoCount" min="1" max="30" style="width:60px"></span>
+        <select id="autoStyle">
+          <option value="gate">🚪 길목에 퀴즈 문 (꼭 풀어야 통과)</option>
+          <option value="scatter">✨ 곳곳에 흩어 놓기 (머리로 쳐서 풀기)</option>
+        </select>
+        <label><input type="checkbox" id="autoClear" checked> 기존 퀴즈 블록 지우고 배치</label>
+        <button class="btn primary" id="btnAutoPlace">배치하기</button>
+        <div class="status" id="autoMsg"></div>
+      </div>
+      <div class="status" id="mapStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-quiz">
+  <div class="help">퀴즈 블록(❓)에 부딪히면 문제가 나와요. 정답이면 블록이 열리고 +50점! 맞힌 뒤에는 <b>해설</b>이 보여요.</div>
+  <div class="box" style="margin-bottom:14px">
+    <h2>📋 템플릿으로 문제 한꺼번에 넣기</h2>
+    <div class="steps">
+      <div><b>1. 템플릿 받기</b><br>
+        <button class="btn blue" id="btnTplXlsx">⬇ 엑셀 템플릿(.xlsx)</button>
+        <button class="btn" id="btnTplCsv">⬇ CSV 템플릿</button>
+        <button class="btn" id="btnQuizXlsx">⬇ 지금 문제를 엑셀로</button>
+      </div>
+      <div><b>2. 엑셀에서 문제 작성</b><br><small>문제 · 보기1~4 · 정답(1~4 번호 또는 보기 글자) · 해설(선택)<br>O/X 문제는 보기 칸을 비우고 정답에 O 또는 X</small></div>
+      <div><b>3. 올리기</b><br>
+        <label><input type="radio" name="impMode" value="append" checked> 기존 문제 뒤에 추가</label>
+        <label><input type="radio" name="impMode" value="replace"> 기존 문제 모두 바꾸기</label><br>
+        <label class="btn primary">📤 파일 올리기 (.xlsx / .csv)<input type="file" id="quizFile" accept=".xlsx,.csv,.tsv,.txt" hidden></label>
+      </div>
+    </div>
+    <details style="margin-top:8px"><summary>엑셀에서 복사해서 붙여넣기</summary>
+      <textarea id="quizPaste" rows="5" placeholder="엑셀에서 문제~해설 칸을 드래그해 복사(Ctrl+C)한 뒤 여기에 붙여넣기(Ctrl+V)"></textarea>
+      <button class="btn primary" id="btnQuizPaste">붙여넣은 문제 넣기</button>
+    </details>
+    <div class="status" id="importMsg"></div>
+  </div>
+  <div class="box">
+    <h2>문제 목록 <span id="quizCount"></span></h2>
+    <div id="quizList"></div>
+    <button class="btn primary" id="btnAddQuiz">+ 문제 추가</button>
+    <button class="btn warn" id="btnClearQuiz">문제 모두 지우기</button>
+  </div>
+</section>
+
+<section class="panel" id="panel-settings">
+  <div class="row"><div class="box" style="min-width:320px">
+    <h2>게임 설정</h2>
+    <label class="f">게임 이름</label><input type="text" class="in" id="setName" maxlength="40" style="width:100%">
+    <label class="f">게임 방식</label>
+    <select id="setMode"><option value="platform">🏃 횡스크롤 점프 게임 (중력 있음)</option><option value="top">🧭 위에서 보는 탐험 게임 (중력 없음)</option></select>
+    <label class="f">이동 속도 <span id="vSpeed"></span></label><input type="range" id="setSpeed" min="40" max="200" style="width:100%">
+    <label class="f">점프 힘 <span id="vJump"></span></label><input type="range" id="setJump" min="150" max="400" style="width:100%">
+    <label class="f">중력 <span id="vGravity"></span></label><input type="range" id="setGravity" min="300" max="1200" style="width:100%">
+    <label class="f">목숨 수</label><input type="number" id="setLives" min="1" max="9">
+    <label class="f">적 이동 속도 <span id="vEnemy"></span></label><input type="range" id="setEnemy" min="0" max="120" style="width:100%">
+    <label class="f"><input type="checkbox" id="setAllCoins"> 코인을 모두 모아야 깃발 통과</label>
+    <label class="f"><input type="checkbox" id="setShuffle"> 퀴즈 순서를 매번 섞기</label>
+    <label class="f">배경색</label><input type="color" id="setBg">
+  </div></div>
+</section>
+
+<section class="panel" id="panel-play">
+  <div class="help">선생님 테스트용 플레이입니다(클래스 기록에 남지 않아요). ⌨️ 방향키/WASD 이동 · 스페이스 점프 · R 다시 시작 · 숫자 1~4로 퀴즈 답하기</div>
+  <div id="playArea"></div>
+  <div style="text-align:center;margin-top:8px"><button class="btn primary" id="btnRestart">🔄 다시 시작</button></div>
+</section>
+
+<section class="panel" id="panel-class">
+  <div class="row">
+    <div class="box" style="min-width:220px">
+      <h2>내 클래스</h2>
+      <div class="class-list" id="classList"></div>
+      <input type="text" class="in" id="newClassName" maxlength="40" placeholder="예) 5학년 2반" style="width:100%;margin-top:8px">
+      <button class="btn primary" id="btnNewClass" style="width:100%;margin-top:6px">+ 클래스 개설</button>
+    </div>
+    <div class="box" style="flex:1;min-width:320px" id="classDetail"></div>
+  </div>
+</section>
+
+<section class="panel" id="panel-file">
+  <div class="row"><div class="box" style="max-width:640px">
+    <h2>저장·공유</h2>
+    <p>작업 내용과 클래스 기록은 이 브라우저에 <b>자동 저장</b>됩니다. <span id="saveState"></span></p>
+    <div class="tools">
+      <button class="btn primary" id="btnExportHtml">🎮 게임만 내보내기(HTML)</button>
+      <button class="btn blue" id="btnExportJson">📦 게임 프로젝트 저장(.json)</button>
+      <label class="btn">📂 게임 프로젝트 불러오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+      <button class="btn warn" id="btnNew">🆕 새 게임(기본 예제)</button>
+    </div>
+    <h2 style="margin-top:16px">전체 백업 (게임 + 클래스 + 기록)</h2>
+    <div class="tools">
+      <button class="btn blue" id="btnBackup">💾 전체 백업 파일 저장</button>
+      <label class="btn">♻ 전체 백업 복원<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
+    </div>
+    <p style="font-size:14px;line-height:1.6">• <b>게임만 내보내기</b>: 로그인 없이 누구나 하는 게임 파일<br>• <b>학생용 클래스 파일</b>은 [🏫 클래스] 탭에서 만들어요 (로그인 + 기록 저장)<br>• 브라우저 기록을 지우면 자동 저장도 지워지므로 <b>전체 백업</b>을 정기적으로 해 두세요.</p>
+  </div></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script id="engine">
+/* ===== DotEngine: 순수 게임 로직 (DOM 사용 안 함) ===== */
+var DotEngine = (function () {
+  var T = 16;
+  var PALETTE = ['#000000','#1D2B53','#7E2553','#008751','#AB5236','#5F574F','#C2C3C7','#FFF1E8',
+                 '#FF004D','#FFA300','#FFEC27','#00E436','#29ADFF','#83769C','#FF77A8','#FFCCAA'];
+  var TILE_TYPES = [
+    { id: 'P', name: '시작 위치', sprite: 'player' },
+    { id: 'W', name: '벽', sprite: 'wall', solid: true },
+    { id: 'G', name: '땅', sprite: 'ground', solid: true },
+    { id: 'C', name: '코인', sprite: 'coin' },
+    { id: 'E', name: '적', sprite: 'enemy' },
+    { id: 'S', name: '가시', sprite: 'spike' },
+    { id: 'Q', name: '퀴즈 블록', sprite: 'quiz', solid: true },
+    { id: 'F', name: '골인 깃발', sprite: 'goal' }
+  ];
+  var SPRITE_NAMES = { player: '주인공', wall: '벽', ground: '땅', coin: '코인', enemy: '적', spike: '가시', quiz: '퀴즈 블록', goal: '골인 깃발' };
+  var BLANK = new Array(17).join('.');
+  function art(rows) {
+    var out = [];
+    for (var i = 0; i < 16; i++) out.push(((rows[i] || '') + BLANK).slice(0, 16));
+    return out.join('');
+  }
+  function brick() {
+    var A = '4444444544444445', B = '4445444444454444', M = '5555555555555555';
+    return art([A, A, A, M, B, B, B, M, A, A, A, M, B, B, B, M]);
+  }
+  var DEFAULT_SPRITES = {
+    player: [
+      art(['', '.....444444.....', '....44444444....', '....4ffffff4....', '....f0ff0fff....', '....ffffffff....', '....fff88fff....', '.....ffffff.....',
+           '...cccccccccc...', '..f.cccccccc.f..', '..f.cccccccc.f..', '....cccccccc....', '....11111111....', '....111..111....', '....111..111....', '...000....000...']),
+      art(['', '.....444444.....', '....44444444....', '....4ffffff4....', '....f0ff0fff....', '....ffffffff....', '....fff88fff....', '.....ffffff.....',
+           '...cccccccccc...', '...fccccccccf...', '....cccccccc....', '....cccccccc....', '....11111111....', '...111....111...', '..111......111..', '..00........00..'])
+    ],
+    wall: null,
+    ground: null,
+    coin: [
+      art(['', '', '......9999......', '.....9aaaa9.....', '....9aa77aa9....', '....9a7aaaa9....', '....9aaaaaa9....', '....9aaaaaa9....',
+           '....9aaaaaa9....', '....9aaaaaa9....', '....9aaaaa99....', '.....9aaaa9.....', '......9999......']),
+      art(['', '', '.......99.......', '......9aa9......', '......97a9......', '......9aa9......', '......9aa9......', '......9aa9......',
+           '......9aa9......', '......9aa9......', '......9aa9......', '......9aa9......', '.......99.......'])
+    ],
+    enemy: [
+      art(['', '', '', '', '', '', '......3333......', '....33bbbb33....', '...3bbbbbbbb3...', '..3bb0bbbb0bb3..', '..3bb0bbbb0bb3..',
+           '..3bbbbbbbbbb3..', '.3bbbbbbbbbbbb3.', '.3bbbbbbbbbbbb3.', '.33333333333333.']),
+      art(['', '', '', '', '', '', '', '......3333......', '....33bbbb33....', '..33bbbbbbbb33..', '.3bb0bbbbbb0bb3.',
+           '.3bb0bbbbbb0bb3.', '3bbbbbbbbbbbbbb3', '3bbbbbbbbbbbbbb3', '3333333333333333'])
+    ],
+    spike: null,
+    quiz: null,
+    goal: [
+      art(['...6............', '...688888.......', '...68888888.....', '...6888888888...', '...68888888.....', '...688888.......', '...6............', '...6............',
+           '...6............', '...6............', '...6............', '...6............', '...6............', '...6............', '..555...........', '.55555..........']),
+      art(['...6............', '...68888........', '...6888888......', '...68888888888..', '...688888888....', '...6888.........', '...6............', '...6............',
+           '...6............', '...6............', '...6............', '...6............', '...6............', '...6............', '..555...........', '.55555..........'])
+    ]
+  };
+  var w = brick(); DEFAULT_SPRITES.wall = [w, w];
+  var g = art(['bbbbbbbbbbbbbbbb', '3bbb3bbb3bbb3bbb', '3333333333333333', '4444444444444444', '4449444444449444', '4444444444444444', '4444444944444444',
+               '4444444444444444', '4944444444444494', '4444444444444444', '4444449444444444', '4444444444444444', '4444444444494444', '4494444444444444', '4444444444444444', '4444444444444444']);
+  DEFAULT_SPRITES.ground = [g, g];
+  var s = art(['', '', '', '', '', '', '', '...6.......6....', '..666.....666...', '..666.....666...', '.66666...66666..', '.66666...66666..',
+               '6666666.6666666.', '6666666666666666', '5555555555555555', '5555555555555555']);
+  DEFAULT_SPRITES.spike = [s, s];
+  var q = art(['9999999999999999', '9aaaaaaaaaaaaaa9', '9aaaaa0000aaaaa9', '9aaaa00aa00aaaa9', '9aaaaaaaa00aaaa9', '9aaaaaaa00aaaaa9', '9aaaaaa00aaaaaa9',
+               '9aaaaaa00aaaaaa9', '9aaaaaaaaaaaaaa9', '9aaaaaa00aaaaaa9', '9aaaaaa00aaaaaa9', '9aaaaaaaaaaaaaa9', '9aaaaaaaaaaaaaa9', '9aaaaaaaaaaaaaa9', '9aaaaaaaaaaaaaa9', '9999999999999999']);
+  DEFAULT_SPRITES.quiz = [q, q.replace(/9/g, '4')];
+
+  var SAMPLE_MAP = [
+    'WWWWWWWWWWWWWWWWWWWW',
+    'W..............W...W',
+    'W..............W.C.W',
+    'W..............W...W',
+    'W....C..C......Q.F.W',
+    'W..........GGGGGGGGW',
+    'W..................W',
+    'W..................W',
+    'W...GGGGG..........W',
+    'W..................W',
+    'WP..C....SS...E...CW',
+    'GGGGGGGGGGGGGGGGGGGG'
+  ];
+  var DEFAULT_QUIZZES = [
+    { q: '3 × 4 = ?', choices: ['7', '12', '14', '16'], answer: 1 },
+    { q: '대한민국의 수도는 어디일까요?', choices: ['부산', '대구', '서울', '광주'], answer: 2 },
+    { q: '물이 얼면 무엇이 될까요?', choices: ['얼음', '수증기', '구름', '이슬'], answer: 0 }
+  ];
+  var DEFAULT_SETTINGS = { name: '나의 첫 도트 게임', mode: 'platform', speed: 90, jump: 270, gravity: 650, lives: 3, enemySpeed: 30, requireAllCoins: false, shuffleQuiz: false, bg: '#29ADFF' };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function defaultProject() {
+    return { version: 1, settings: clone(DEFAULT_SETTINGS), sprites: clone(DEFAULT_SPRITES),
+             map: { w: 20, h: 12, rows: SAMPLE_MAP.slice() }, quizzes: clone(DEFAULT_QUIZZES) };
+  }
+  function blankRows(wd, ht) { var r = []; for (var i = 0; i < ht; i++) r.push(new Array(wd + 1).join('.')); return r; }
+  function resizeMap(map, nw, nh) {
+    var rows = blankRows(nw, nh);
+    for (var y = 0; y < nh; y++) {
+      var src = map.rows[y] || '';
+      rows[y] = (src + new Array(nw + 1).join('.')).slice(0, nw);
+    }
+    return { w: nw, h: nh, rows: rows };
+  }
+  function setTile(map, x, y, ch) {
+    if (x < 0 || y < 0 || x >= map.w || y >= map.h) return false;
+    if (ch === 'P') { // 시작 위치는 1개만
+      for (var yy = 0; yy < map.h; yy++) if (map.rows[yy].indexOf('P') >= 0) map.rows[yy] = map.rows[yy].replace(/P/g, '.');
+    }
+    var r = map.rows[y];
+    if (r[x] === ch) return false;
+    map.rows[y] = r.slice(0, x) + ch + r.slice(x + 1);
+    return true;
+  }
+  var VALID_TILE = /^[.PWGCESQF]$/;
+  var VALID_SPRITE = /^[.0-9a-f]{256}$/;
+  function validateProject(o) {
+    if (!o || typeof o !== 'object') throw new Error('프로젝트 형식이 아닙니다.');
+    var p = defaultProject();
+    if (o.settings && typeof o.settings === 'object') {
+      for (var k in DEFAULT_SETTINGS) if (o.settings[k] !== undefined && typeof o.settings[k] === typeof DEFAULT_SETTINGS[k]) p.settings[k] = o.settings[k];
+    }
+    p.settings.mode = p.settings.mode === 'top' ? 'top' : 'platform';
+    p.settings.lives = Math.max(1, Math.min(9, Math.round(p.settings.lives)));
+    p.settings.name = String(p.settings.name).slice(0, 40);
+    if (!/^#[0-9a-fA-F]{6}$/.test(p.settings.bg)) p.settings.bg = DEFAULT_SETTINGS.bg;
+    if (o.sprites) for (var n in SPRITE_NAMES) {
+      var fr = o.sprites[n];
+      if (Array.isArray(fr) && fr.length === 2 && VALID_SPRITE.test(fr[0]) && VALID_SPRITE.test(fr[1])) p.sprites[n] = [fr[0], fr[1]];
+    }
+    if (o.map && Array.isArray(o.map.rows)) {
+      var mw = Math.max(10, Math.min(60, o.map.w | 0)), mh = Math.max(8, Math.min(30, o.map.h | 0));
+      var rows = o.map.rows.map(function (r) { return String(r).split('').map(function (c) { return VALID_TILE.test(c) ? c : '.'; }).join(''); });
+      p.map = resizeMap({ w: mw, h: mh, rows: rows }, mw, mh);
+    }
+    if (Array.isArray(o.quizzes)) {
+      p.quizzes = o.quizzes.filter(function (z) { return z && typeof z.q === 'string' && Array.isArray(z.choices); }).slice(0, 200).map(function (z) {
+        var ch = z.choices.slice(0, 4).map(String); while (ch.length < 4) ch.push('');
+        var a = z.answer | 0; if (a < 0 || a > 3) a = 0;
+        var out = { q: z.q.slice(0, 200), choices: ch.map(function (c) { return c.slice(0, 60); }), answer: a };
+        if (typeof z.explain === 'string' && z.explain) out.explain = z.explain.slice(0, 200);
+        return out;
+      });
+    }
+    return p;
+  }
+
+  function isSolidCh(c) { return c === 'W' || c === 'G' || c === 'Q'; }
+  function isSolid(s, tx, ty) {
+    if (tx < 0 || tx >= s.W || ty < 0) return true;
+    if (ty >= s.H) return s.mode === 'top';
+    return isSolidCh(s.grid[ty][tx]);
+  }
+  function hits(s, x, y, w, h) {
+    var out = [];
+    var x0 = Math.floor(x / T), x1 = Math.floor((x + w - 0.001) / T), y0 = Math.floor(y / T), y1 = Math.floor((y + h - 0.001) / T);
+    for (var ty = y0; ty <= y1; ty++) for (var tx = x0; tx <= x1; tx++) if (isSolid(s, tx, ty)) out.push({ tx: tx, ty: ty });
+    return out;
+  }
+  function overlap(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+
+  function createGame(project) {
+    var p = project, W = p.map.w, H = p.map.h, grid = [], start = { x: 1, y: 1 };
+    var coins = [], enemies = [], spikes = [], goals = [];
+    for (var y = 0; y < H; y++) {
+      var row = [];
+      for (var x = 0; x < W; x++) {
+        var c = (p.map.rows[y] || '')[x] || '.';
+        row.push(isSolidCh(c) ? c : '.');
+        if (c === 'P') start = { x: x, y: y };
+        else if (c === 'C') coins.push({ x: x * T + 3, y: y * T + 3, w: 10, h: 10, taken: false });
+        else if (c === 'E') enemies.push({ x: x * T + 1, y: y * T + 4, w: 14, h: 12, dir: -1, alive: true });
+        else if (c === 'S') spikes.push({ x: x * T + 1, y: y * T + 8, w: 14, h: 8 });
+        else if (c === 'F') goals.push({ x: x * T + 2, y: y * T, w: 12, h: 16 });
+      }
+      grid.push(row);
+    }
+    var st = {
+      p: p, mode: p.settings.mode, W: W, H: H, grid: grid, start: start,
+      player: { x: start.x * T + 2, y: start.y * T + 2, w: 12, h: 14, vx: 0, vy: 0, onGround: false, face: 1, anim: 0 },
+      coins: coins, enemies: enemies, spikes: spikes, goals: goals, totalCoins: coins.length,
+      score: 0, lives: p.settings.lives, status: 'play', time: 0, invuln: 0, quizCooldown: 0,
+      pendingQuiz: null, quizCounter: 0, blockQ: {}, message: '', msgTime: 0, order: [],
+      stats: { correct: 0, wrong: 0, stomped: 0, deaths: 0, answers: [] }
+    };
+    for (var qi = 0; qi < p.quizzes.length; qi++) st.order.push(qi);
+    if (p.settings.shuffleQuiz) for (var i2 = st.order.length - 1; i2 > 0; i2--) { var j2 = Math.floor(Math.random() * (i2 + 1)), tmp = st.order[i2]; st.order[i2] = st.order[j2]; st.order[j2] = tmp; }
+    return st;
+  }
+  function say(s, m, t) { s.message = m; s.msgTime = t || 1.6; }
+  function coinsLeft(s) { var n = 0; for (var i = 0; i < s.coins.length; i++) if (!s.coins[i].taken) n++; return n; }
+
+  function hurt(s, why) {
+    s.lives--; s.stats.deaths++;
+    if (s.lives <= 0) { s.lives = 0; s.status = 'lose'; say(s, '게임 오버', 99); return; }
+    var pl = s.player;
+    pl.x = s.start.x * T + 2; pl.y = s.start.y * T + 2; pl.vx = pl.vy = 0;
+    s.invuln = 1.5; say(s, why + ' 목숨 -1');
+  }
+  function bumpQuiz(s, list) {
+    if (s.quizCooldown > 0 || s.status !== 'play') return;
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      if (h.tx < 0 || h.ty < 0 || h.tx >= s.W || h.ty >= s.H || s.grid[h.ty][h.tx] !== 'Q') continue;
+      var qs = s.p.quizzes, cells = qGroup(s.grid, h.tx, h.ty);
+      if (!qs.length) { cells.forEach(function (c) { s.grid[c.y][c.x] = '.'; }); say(s, '퀴즈가 없어 블록이 열렸어요'); return; }
+      var key = cells[0].x + ',' + cells[0].y;
+      if (s.blockQ[key] === undefined) { s.blockQ[key] = s.order[s.quizCounter % s.order.length]; s.quizCounter++; }
+      s.pendingQuiz = { cells: cells, qi: s.blockQ[key] };
+      s.status = 'quiz';
+      return;
+    }
+  }
+  // 서로 붙어 있는 퀴즈 블록은 하나의 '퀴즈 문'으로 함께 열림
+  function qGroup(grid, x, y) {
+    var out = [], seen = {}, st = [[x, y]];
+    while (st.length) {
+      var c = st.pop(), cx = c[0], cy = c[1], k = cx + ',' + cy;
+      if (seen[k] || cy < 0 || cy >= grid.length || cx < 0 || cx >= grid[0].length || grid[cy][cx] !== 'Q') continue;
+      seen[k] = 1; out.push({ x: cx, y: cy });
+      st.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
+    }
+    out.sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+    return out;
+  }
+  function currentQuiz(s) { return s.pendingQuiz ? s.p.quizzes[s.pendingQuiz.qi] : null; }
+  function answerQuiz(s, choice) {
+    var pq = s.pendingQuiz; if (!pq) return null;
+    var q = s.p.quizzes[pq.qi], ok = choice === q.answer;
+    s.stats.answers.push([pq.qi, ok ? 1 : 0]);
+    if (ok) { pq.cells.forEach(function (c) { s.grid[c.y][c.x] = '.'; }); s.score += 50; s.stats.correct++; say(s, '정답! +50'); }
+    else {
+      s.stats.wrong++; s.quizCooldown = 1; say(s, '오답! 다시 도전해요');
+      var pl = s.player, back = pl.face * -6;
+      if (!hits(s, pl.x + back, pl.y, pl.w, pl.h).length) pl.x += back;
+      pl.vx = 0;
+    }
+    s.pendingQuiz = null; s.status = 'play';
+    return { correct: ok, answerText: q.choices[q.answer], explain: q.explain || '' };
+  }
+
+  /* ---------- 문제 자동 배치 ---------- */
+  function rng(seed) { var a = (seed >>> 0) || 1; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function findTile(m, ch) { for (var y = 0; y < m.h; y++) { var x = m.rows[y].indexOf(ch); if (x >= 0) return { x: x, y: y }; } return null; }
+  // 맵에서 시작→깃발까지 가는 길(칸 목록)을 찾음. 못 찾으면 null
+  function findPath(m, mode, set, blocked, qOpen) {
+    var W = m.w, H = m.h;
+    function ch(x, y) { return m.rows[y][x]; }
+    function solid(x, y) {
+      if (x < 0 || x >= W || y < 0) return true;
+      if (y >= H) return mode === 'top';
+      if (blocked && blocked[x + ',' + y]) return true;
+      var c = ch(x, y); return c === 'W' || c === 'G' || (c === 'Q' && !qOpen);
+    }
+    var P = findTile(m, 'P'), F = findTile(m, 'F'); if (!P || !F) return null;
+    if (mode === 'top') {
+      var prev = {}, q = [[P.x, P.y]], key0 = P.x + ',' + P.y; prev[key0] = null;
+      while (q.length) {
+        var c = q.shift();
+        if (c[0] === F.x && c[1] === F.y) { var path = [], k = c[0] + ',' + c[1]; while (k) { var sp = k.split(','); path.unshift({ x: +sp[0], y: +sp[1] }); k = prev[k]; } return path; }
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+          var nx = c[0] + d[0], ny = c[1] + d[1], nk = nx + ',' + ny;
+          if (ny >= H || solid(nx, ny) || nk in prev) return; prev[nk] = c[0] + ',' + c[1]; q.push([nx, ny]);
+        });
+      }
+      return null;
+    }
+    // 횡스크롤: '서 있을 수 있는 칸'을 노드로 보고 걷기(비용1)/점프·낙하(비용3)로 연결
+    function standing(x, y) { return y >= 0 && y < H - 1 && !solid(x, y) && solid(x, y + 1); }
+    function drop(x, y) { while (y < H - 1 && !solid(x, y + 1)) y++; return standing(x, y) ? { x: x, y: y } : null; }
+    var S = drop(P.x, P.y), G = drop(F.x, F.y); if (!S || !G) return null;
+    var J = Math.max(1, Math.floor(set.jump * set.jump / (2 * set.gravity) / T)), R = 4;
+    function clearV(x, a, b) { for (var y = Math.min(a, b); y <= Math.max(a, b); y++) if (solid(x, y)) return false; return true; }
+    function clearH(y, a, b) { for (var x = Math.min(a, b); x <= Math.max(a, b); x++) if (solid(x, y)) return false; return true; }
+    var dist = {}, prv = {}, open = [S], sk = S.x + ',' + S.y; dist[sk] = 0; prv[sk] = null;
+    while (open.length) {
+      var bi = 0; for (var i = 1; i < open.length; i++) if (dist[open[i].x + ',' + open[i].y] < dist[open[bi].x + ',' + open[bi].y]) bi = i;
+      var n = open.splice(bi, 1)[0], nkey = n.x + ',' + n.y;
+      if (n.x === G.x && n.y === G.y) { var out = [], kk = nkey; while (kk) { var s2 = kk.split(','); out.unshift({ x: +s2[0], y: +s2[1] }); kk = prv[kk]; } return out; }
+      for (var dx = -R; dx <= R; dx++) for (var dy = -J; dy < H; dy++) {
+        if (!dx && !dy) continue;
+        var tx = n.x + dx, ty = n.y + dy; if (tx < 0 || tx >= W || !standing(tx, ty)) continue;
+        var ok = dy <= 0 ? clearV(n.x, n.y, ty) && clearH(ty, n.x, tx) : clearH(n.y, n.x, tx) && clearV(tx, n.y, ty);
+        if (dy === 0 && Math.abs(dx) > 1 && n.y > 0) ok = ok && clearH(n.y - 1, n.x, tx); // 평지 점프는 머리 위 공간 필요
+        if (!ok) continue;
+        var cost = dist[nkey] + (dy === 0 && Math.abs(dx) === 1 ? 1 : 3), tk = tx + ',' + ty;
+        if (dist[tk] === undefined || cost < dist[tk]) { if (dist[tk] === undefined) open.push({ x: tx, y: ty }); dist[tk] = cost; prv[tk] = nkey; }
+      }
+    }
+    return null;
+  }
+  function autoPlaceQuizzes(project, opts) {
+    opts = opts || {};
+    var p = clone(project), m = p.map, mode = p.settings.mode, set = p.settings;
+    var count = Math.max(1, Math.min(30, opts.count | 0 || 1)), style = opts.style === 'scatter' ? 'scatter' : 'gate';
+    var rand = rng(opts.seed || Date.now());
+    if (opts.clear !== false) m.rows = m.rows.map(function (r) { return r.replace(/Q/g, '.'); });
+    var P = findTile(m, 'P'), F = findTile(m, 'F');
+    if (!P) return { ok: false, project: project, placed: 0, gates: 0, scattered: 0, message: '시작 위치(🧍)를 먼저 놓아 주세요.' };
+    var placedCells = [];
+    function cell(x, y) { return (x < 0 || y < 0 || x >= m.w || y >= m.h) ? '#' : m.rows[y][x]; }
+    function solidAt(x, y) { var c = cell(x, y); return c === '#' ? (y >= m.h ? mode === 'top' : true) : (c === 'W' || c === 'G' || c === 'Q'); }
+    function nearSE(x, y) { return (Math.abs(x - P.x) <= 2 && Math.abs(y - P.y) <= 2) || (F && Math.abs(x - F.x) <= 1 && Math.abs(y - F.y) <= 2); }
+    function farFromOthers(x, y, d) { return placedCells.every(function (c) { return Math.abs(c.x - x) + Math.abs(c.y - y) >= d; }); }
+    function put(cells) { cells.forEach(function (c) { setTile(m, c.x, c.y, 'Q'); placedCells.push(c); }); }
+    var gates = 0, scattered = 0, note = '';
+    if (style === 'gate') {
+      if (!F) note = '골인 깃발이 없어 길목을 찾지 못했어요. ';
+      var path = F ? findPath(m, mode, set, null, true) : null;
+      if (F && !path) note = '시작에서 깃발까지 가는 길을 찾지 못했어요. ';
+      if (path) {
+        var cands = [];
+        for (var i = 1; i < path.length - 1; i++) {
+          var a = path[i - 1], b = path[i], cells = [];
+          if (nearSE(b.x, b.y) || cell(b.x, b.y) !== '.') continue;
+          if (mode === 'top') {
+            var horiz = a.y === b.y, okc = true;
+            cells.push(b);
+            [-1, 1].forEach(function (sgn) {
+              var x = b.x, y = b.y;
+              for (var n = 0; n < 12; n++) { if (horiz) y += sgn; else x += sgn; if (solidAt(x, y)) return; if (cell(x, y) !== '.') { okc = false; return; } cells.push({ x: x, y: y }); }
+              okc = false;
+            });
+            if (!okc) continue;
+          } else {
+            if (a.y !== b.y || Math.abs(a.x - b.x) !== 1) continue; // 걷는 구간에만 세움
+            var y2 = b.y, okp = true;
+            while (y2 >= 0 && !solidAt(b.x, y2)) { if (cell(b.x, y2) !== '.') { okp = false; break; } cells.push({ x: b.x, y: y2 }); y2--; }
+            if (!okp || !cells.length) continue;
+          }
+          cands.push({ i: i, cells: cells });
+        }
+        // 길 전체에 고르게: 목표 위치에 가까운 후보부터, 실제로 길을 막는(우회 불가) 문만 채택
+        var used = {}, blocked = {};
+        for (var k = 0; k < count && cands.length; k++) {
+          var target = (k + 1) * path.length / (count + 1);
+          var order = cands.filter(function (c) { return !used[c.i]; }).sort(function (x, y) { return Math.abs(x.i - target) - Math.abs(y.i - target); });
+          for (var o = 0; o < order.length; o++) {
+            var c = order[o]; used[c.i] = 1;
+            if (!c.cells.every(function (q) { return cell(q.x, q.y) === '.' && farFromOthers(q.x, q.y, 3); })) continue;
+            var test = Object.assign({}, blocked); c.cells.forEach(function (q) { test[q.x + ',' + q.y] = 1; });
+            if (findPath(m, mode, set, test, true)) continue; // 돌아갈 수 있으면 필수 문이 아님
+            blocked = test; put(c.cells); gates++; break;
+          }
+        }
+      }
+    }
+    var remain = count - gates;
+    if (remain > 0) {
+      // 흩어 놓기: 횡스크롤은 머리로 치는 공중 블록, 탐험은 빈 바닥 칸
+      var spots = [];
+      for (var y = 1; y < m.h - 1; y++) for (var x = 1; x < m.w - 1; x++) {
+        if (cell(x, y) !== '.' || nearSE(x, y)) continue;
+        if (mode === 'top') {
+          var free = 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { if (!solidAt(x + d[0], y + d[1])) free++; });
+          if (free >= 3) spots.push({ x: x, y: y });
+        } else if (y + 2 < m.h && cell(x, y + 1) === '.' && solidAt(x, y + 3) && cell(x, y + 2) === '.' && !solidAt(x, y - 1)) spots.push({ x: x, y: y });
+      }
+      for (var s = spots.length - 1; s > 0; s--) { var r = Math.floor(rand() * (s + 1)), t = spots[s]; spots[s] = spots[r]; spots[r] = t; }
+      for (var z = 0; z < spots.length && scattered < remain; z++) {
+        var sp = spots[z]; if (cell(sp.x, sp.y) !== '.' || !farFromOthers(sp.x, sp.y, 4)) continue;
+        put([sp]); scattered++;
+      }
+    }
+    var placed = gates + scattered;
+    var msg = note + (placed ? '퀴즈 ' + placed + '개 배치 완료' + (gates ? ' (꼭 풀어야 지나가는 퀴즈 문 ' + gates + '개' + (scattered ? ', 흩어 놓은 블록 ' + scattered + '개' : '') + ')' : ' (흩어 놓은 블록 ' + scattered + '개)') : '퀴즈를 놓을 빈 자리를 찾지 못했어요.');
+    if (placed && placed < count) msg += ' · 요청한 ' + count + '개 중 자리가 부족했어요';
+    return { ok: placed > 0, project: p, placed: placed, gates: gates, scattered: scattered, message: msg };
+  }
+
+  function moveX(s, e, dx) {
+    var nx = e.x + dx, hl = hits(s, nx, e.y, e.w, e.h);
+    if (!hl.length) { e.x = nx; return null; }
+    if (dx > 0) e.x = Math.floor((nx + e.w) / T) * T - e.w; else if (dx < 0) e.x = (Math.floor(nx / T) + 1) * T;
+    return hl;
+  }
+  function moveY(s, e, dy) {
+    var ny = e.y + dy, hl = hits(s, e.x, ny, e.w, e.h);
+    if (!hl.length) { e.y = ny; return null; }
+    if (dy > 0) e.y = Math.floor((ny + e.h) / T) * T - e.h; else if (dy < 0) e.y = (Math.floor(ny / T) + 1) * T;
+    return hl;
+  }
+
+  function step(s, input, dt) {
+    if (s.status !== 'play') return s;
+    dt = Math.min(dt, 1 / 30);
+    s.time += dt;
+    if (s.invuln > 0) s.invuln -= dt;
+    if (s.quizCooldown > 0) s.quizCooldown -= dt;
+    if (s.msgTime > 0) s.msgTime -= dt;
+    var set = s.p.settings, pl = s.player, ix = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    if (ix) pl.face = ix;
+    if (s.mode === 'top') {
+      var iy = (input.down ? 1 : 0) - (input.up ? 1 : 0), k = ix && iy ? 0.7071 : 1;
+      pl.vx = ix * set.speed * k; pl.vy = iy * set.speed * k;
+      var hx = moveX(s, pl, pl.vx * dt); if (hx) { pl.vx = 0; bumpQuiz(s, hx); }
+      var hy = moveY(s, pl, pl.vy * dt); if (hy) { pl.vy = 0; bumpQuiz(s, hy); }
+      pl.anim = (ix || iy) ? pl.anim + dt : 0;
+    } else {
+      pl.vx = ix * set.speed;
+      if ((input.jump || input.up) && pl.onGround) pl.vy = -set.jump;
+      pl.vy = Math.min(pl.vy + set.gravity * dt, 520);
+      var hx2 = moveX(s, pl, pl.vx * dt); if (hx2) { pl.vx = 0; bumpQuiz(s, hx2); }
+      pl.onGround = false;
+      var vyBefore = pl.vy, hy2 = moveY(s, pl, pl.vy * dt);
+      if (hy2) { if (vyBefore > 0) pl.onGround = true; pl.vy = 0; bumpQuiz(s, hy2); }
+      pl.anim = ix ? pl.anim + dt : 0;
+      if (pl.y > s.H * T + 32) { hurt(s, '떨어졌어요!'); return s; }
+    }
+    if (s.status !== 'play') return s;
+    var prevBottom = pl.y + pl.h - (s.mode === 'platform' ? pl.vy * dt : 0);
+    // 적
+    for (var i = 0; i < s.enemies.length; i++) {
+      var e = s.enemies[i]; if (!e.alive) continue;
+      var dx = e.dir * set.enemySpeed * dt;
+      if (dx) {
+        var blocked = hits(s, e.x + dx, e.y, e.w, e.h).length > 0;
+        if (!blocked && s.mode === 'platform') {
+          var under = Math.floor((e.y + e.h + 1) / T);
+          var hereGround = isSolid(s, Math.floor((e.x + e.w / 2) / T), under);
+          var frontX = Math.floor((e.dir > 0 ? e.x + e.w + dx : e.x + dx) / T);
+          if (hereGround && !isSolid(s, frontX, under)) blocked = true;
+        }
+        if (blocked) e.dir = -e.dir; else e.x += dx;
+      }
+      if (overlap(pl, e)) {
+        if (s.mode === 'platform' && pl.vy >= 0 && prevBottom <= e.y + 6) {
+          e.alive = false; s.score += 20; s.stats.stomped++; pl.vy = -set.jump * 0.6; say(s, '적을 물리쳤어요! +20');
+        } else if (s.invuln <= 0) { hurt(s, '적과 부딪혔어요!'); return s; }
+      }
+    }
+    for (var j = 0; j < s.coins.length; j++) {
+      var c = s.coins[j];
+      if (!c.taken && overlap(pl, c)) { c.taken = true; s.score += 10; say(s, '코인 +10', 0.8); }
+    }
+    if (s.invuln <= 0) for (var k2 = 0; k2 < s.spikes.length; k2++) if (overlap(pl, s.spikes[k2])) { hurt(s, '가시에 찔렸어요!'); return s; }
+    for (var m = 0; m < s.goals.length; m++) {
+      if (overlap(pl, s.goals[m])) {
+        var left = coinsLeft(s);
+        if (set.requireAllCoins && left > 0) { if (s.msgTime <= 0.2) say(s, '코인 ' + left + '개가 더 필요해요!'); }
+        else { s.score += 100 + s.lives * 20; s.status = 'win'; say(s, '클리어!', 99); }
+        break;
+      }
+    }
+    return s;
+  }
+
+  return { T: T, PALETTE: PALETTE, TILE_TYPES: TILE_TYPES, SPRITE_NAMES: SPRITE_NAMES, DEFAULT_SPRITES: DEFAULT_SPRITES, SAMPLE_MAP: SAMPLE_MAP,
+           defaultProject: defaultProject, validateProject: validateProject, resizeMap: resizeMap, setTile: setTile, blankRows: blankRows,
+           createGame: createGame, step: step, autoPlaceQuizzes: autoPlaceQuizzes, findPath: findPath, qGroup: qGroup, answerQuiz: answerQuiz, currentQuiz: currentQuiz, coinsLeft: coinsLeft, isSolid: isSolid };
+})();
+if (typeof module !== 'undefined') module.exports = DotEngine;
+</script>
+<script id="runtime">
+/* ===== DotRuntime: 화면 그리기 + 조작 + 퀴즈 창 (내보낸 게임에도 그대로 들어감) ===== */
+var DotRuntime = (function () {
+  var cache = new Map(), SCALE = 3, T = DotEngine.T;
+  function spriteCanvas(data) {
+    var c = cache.get(data); if (c) return c;
+    if (cache.size > 600) cache.clear();
+    c = document.createElement('canvas'); c.width = c.height = 16;
+    var x = c.getContext('2d');
+    for (var i = 0; i < 256; i++) { var ch = data[i]; if (ch !== '.') { x.fillStyle = DotEngine.PALETTE[parseInt(ch, 16)]; x.fillRect(i % 16, (i / 16) | 0, 1, 1); } }
+    cache.set(data, c); return c;
+  }
+  function draw(ctx, data, x, y, flip) {
+    var c = spriteCanvas(data);
+    if (flip) { ctx.save(); ctx.translate(Math.round(x) + 16, Math.round(y)); ctx.scale(-1, 1); ctx.drawImage(c, 0, 0); ctx.restore(); }
+    else ctx.drawImage(c, Math.round(x), Math.round(y));
+  }
+  function viewSize(p) { return { w: Math.min(p.map.w, 20) * T, h: Math.min(p.map.h, 12) * T }; }
+  function render(ctx, s, cam, vw, vh) {
+    var p = s.p, sp = p.sprites, f = Math.floor(s.time * 4) % 2;
+    ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = p.settings.bg; ctx.fillRect(0, 0, vw, vh);
+    ctx.save(); ctx.translate(-Math.round(cam.x), -Math.round(cam.y));
+    var x0 = Math.max(0, Math.floor(cam.x / T)), x1 = Math.min(s.W - 1, Math.floor((cam.x + vw) / T));
+    var y0 = Math.max(0, Math.floor(cam.y / T)), y1 = Math.min(s.H - 1, Math.floor((cam.y + vh) / T));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var c = s.grid[y][x];
+      if (c === 'W') draw(ctx, sp.wall[f], x * T, y * T); else if (c === 'G') draw(ctx, sp.ground[f], x * T, y * T); else if (c === 'Q') draw(ctx, sp.quiz[f], x * T, y * T);
+    }
+    s.spikes.forEach(function (o) { draw(ctx, sp.spike[f], o.x - 1, o.y - 8); });
+    s.goals.forEach(function (o) { draw(ctx, sp.goal[f], o.x - 2, o.y); });
+    s.coins.forEach(function (o) { if (!o.taken) draw(ctx, sp.coin[f], o.x - 3, o.y - 3); });
+    s.enemies.forEach(function (o) { if (o.alive) draw(ctx, sp.enemy[f], o.x - 1, o.y - 4, o.dir > 0); });
+    var pl = s.player;
+    if (!(s.invuln > 0 && Math.floor(s.time * 12) % 2)) draw(ctx, sp.player[Math.floor(pl.anim * 7) % 2], pl.x - 2, pl.y - 2, pl.face < 0);
+    ctx.restore();
+    // HUD
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, vw, 11);
+    ctx.font = 'bold 8px monospace'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFEC27'; ctx.fillText('점수 ' + s.score, 3, 2);
+    ctx.fillStyle = '#FFA300'; ctx.fillText('코인 ' + (s.totalCoins - DotEngine.coinsLeft(s)) + '/' + s.totalCoins, 70, 2);
+    ctx.fillStyle = '#FF77A8'; ctx.fillText('♥ ' + s.lives, vw - 30, 2);
+    if (s.msgTime > 0 && s.status === 'play') {
+      ctx.textAlign = 'center'; var tw = ctx.measureText(s.message).width + 10;
+      ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(vw / 2 - tw / 2, 16, tw, 12);
+      ctx.fillStyle = '#fff'; ctx.fillText(s.message, vw / 2, 18);
+    }
+    if (s.status === 'win' || s.status === 'lose') {
+      ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(0, 0, vw, vh);
+      ctx.textAlign = 'center'; ctx.font = 'bold 16px monospace';
+      ctx.fillStyle = s.status === 'win' ? '#FFEC27' : '#FF004D';
+      ctx.fillText(s.status === 'win' ? '★ 클리어! ★' : 'GAME OVER', vw / 2, vh / 2 - 24);
+      ctx.font = 'bold 8px monospace'; ctx.fillStyle = '#fff';
+      ctx.fillText('점수 ' + s.score + '  ·  퀴즈 정답 ' + s.stats.correct + ' / 오답 ' + s.stats.wrong, vw / 2, vh / 2);
+      ctx.fillText('R 키 또는 [다시 시작]', vw / 2, vh / 2 + 14);
+    }
+  }
+  function mount(container, project, opts) {
+    opts = opts || {};
+    container.innerHTML = '';
+    var stage = document.createElement('div'); stage.className = 'dgm-stage';
+    var vs = viewSize(project);
+    var cv = document.createElement('canvas'); cv.className = 'dgm-screen'; cv.width = vs.w * SCALE; cv.height = vs.h * SCALE; cv.tabIndex = 0;
+    var modal = document.createElement('div'); modal.className = 'dgm-modal';
+    modal.innerHTML = '<div class="dgm-card"><h3>❓ 퀴즈 블록</h3><div class="dgm-q"></div><div class="dgm-choices"></div><div class="dgm-fb"></div></div>';
+    stage.appendChild(cv); stage.appendChild(modal);
+    var touch = document.createElement('div'); touch.className = 'dgm-touch';
+    touch.innerHTML = '<div class="pad"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div>' +
+      '<button class="jump" data-k="jump">점프</button>';
+    var wrap = document.createElement('div'); wrap.style.display = 'inline-block'; wrap.style.maxWidth = '100%';
+    wrap.appendChild(stage); wrap.appendChild(touch); container.appendChild(wrap);
+    var ctx = cv.getContext('2d');
+    var input = { left: false, right: false, up: false, down: false, jump: false };
+    var s, cam = { x: 0, y: 0 }, last = 0, raf = 0, running = true, quizOpen = false, ended = false;
+    var KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'jump', KeyZ: 'jump', KeyX: 'jump' };
+    function typing(e) { var t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'); }
+    function kd(e) {
+      if (!running || typing(e)) return;
+      if (e.code === 'KeyR') { restart(); return; }
+      if (quizOpen && /^Digit[1-4]$/.test(e.code)) { choose(+e.code.slice(5) - 1); return; }
+      var k = KEYS[e.code]; if (k) { input[k] = true; e.preventDefault(); }
+    }
+    function ku(e) { var k = KEYS[e.code]; if (k) input[k] = false; }
+    window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
+    window.addEventListener('blur', clearInput);
+    function clearInput() { for (var k in input) input[k] = false; }
+    touch.querySelectorAll('button').forEach(function (b) {
+      var k = b.getAttribute('data-k');
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); input[k] = true; b.classList.add('on'); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { input[k] = false; b.classList.remove('on'); }); });
+    });
+    function choose(i) {
+      if (!quizOpen) return;
+      quizOpen = false;
+      var r = DotEngine.answerQuiz(s, i), fb = modal.querySelector('.dgm-fb');
+      fb.textContent = r.correct ? '⭕ 정답이에요! 블록이 열렸어요.' : '❌ 아쉬워요. 다시 도전해 보세요!';
+      fb.style.color = r.correct ? '#008751' : '#FF004D';
+      if (r.correct && r.explain) { var ex = document.createElement('div'); ex.className = 'dgm-ex'; ex.textContent = '💡 ' + r.explain; fb.appendChild(ex); }
+      setTimeout(function () { modal.classList.remove('show'); cv.focus(); }, r.correct && r.explain ? 2200 : 900);
+      clearInput();
+    }
+    function openQuiz() {
+      var q = DotEngine.currentQuiz(s); quizOpen = true;
+      modal.querySelector('.dgm-q').textContent = q.q;
+      modal.querySelector('.dgm-fb').textContent = '';
+      var box = modal.querySelector('.dgm-choices'); box.innerHTML = '';
+      q.choices.forEach(function (t, i) {
+        if (t === '') return;
+        var b = document.createElement('button'); b.textContent = (i + 1) + '. ' + t;
+        b.addEventListener('click', function () { choose(i); }); box.appendChild(b);
+      });
+      modal.classList.add('show'); clearInput();
+    }
+    function restart() {
+      s = DotEngine.createGame(project); ended = false; quizOpen = false; modal.classList.remove('show'); clearInput();
+      if (opts.onStart) opts.onStart(s);
+    }
+    function loop(t) {
+      if (!running) return;
+      var dt = last ? (t - last) / 1000 : 0; last = t;
+      if (s.status === 'play') DotEngine.step(s, input, dt);
+      if (s.status === 'quiz' && !quizOpen && !modal.classList.contains('show')) openQuiz();
+      if ((s.status === 'win' || s.status === 'lose') && !ended) { ended = true; if (opts.onEnd) opts.onEnd(s); }
+      var tx = s.player.x + 6 - vs.w / 2, ty = s.player.y + 7 - vs.h / 2;
+      cam.x = Math.max(0, Math.min(s.W * T - vs.w, tx)); cam.y = Math.max(0, Math.min(s.H * T - vs.h, ty));
+      render(ctx, s, cam, vs.w, vs.h);
+      raf = requestAnimationFrame(loop);
+    }
+    restart(); raf = requestAnimationFrame(loop); setTimeout(function () { cv.focus(); }, 50);
+    return {
+      restart: restart, getState: function () { return s; },
+      stop: function () { running = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); window.removeEventListener('blur', clearInput); container.innerHTML = ''; }
+    };
+  }
+  return { mount: mount, spriteCanvas: spriteCanvas, render: render };
+})();
+</script>
+<script id="classlib">
+/* ===== DotClass: 클래스·학생·기록 데이터 처리 (DOM 사용 안 함) ===== */
+var DotClass = (function () {
+  // --- SHA-256 (순수 JS, 오프라인 파일에서도 동작) ---
+  var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function sha256(str) {
+    var bytes = new TextEncoder().encode(String(str)), l = bytes.length, n = ((l + 9 + 63) >> 6) << 6, b = new Uint8Array(n);
+    b.set(bytes); b[l] = 0x80; var bits = l * 8; b[n - 4] = bits >>> 24; b[n - 3] = bits >>> 16 & 255; b[n - 2] = bits >>> 8 & 255; b[n - 1] = bits & 255;
+    b[n - 5] = Math.floor(l / 0x20000000) & 255;
+    var h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], w = new Array(64);
+    for (var off = 0; off < n; off += 64) {
+      for (var i = 0; i < 16; i++) w[i] = (b[off + i * 4] << 24) | (b[off + i * 4 + 1] << 16) | (b[off + i * 4 + 2] << 8) | b[off + i * 4 + 3];
+      for (i = 16; i < 64; i++) {
+        var x = w[i - 15], y = w[i - 2];
+        var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3), s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = h[0], bb = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)), ch = (e & f) ^ (~e & g);
+        var t1 = (hh + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10)), mj = (a & bb) ^ (a & c) ^ (bb & c);
+        var t2 = (S0 + mj) | 0;
+        hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      h[0] = (h[0] + a) | 0; h[1] = (h[1] + bb) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0; h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + hh) | 0;
+    }
+    return h.map(function (v) { return ('00000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  function randInt(n) {
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+    return Math.floor(Math.random() * n);
+  }
+  var ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function rid(len, alph) { alph = alph || ALPH; var s = ''; for (var i = 0; i < len; i++) s += alph[randInt(alph.length)]; return s; }
+  function newPin() { return rid(4, '0123456789'); }
+  function pinHash(code, no, pin) { return sha256('dgm|' + code + '|' + no + '|' + pin); }
+
+  function newClass(name, existing) {
+    var codes = (existing || []).map(function (c) { return c.code; }), code;
+    do { code = rid(6); } while (codes.indexOf(code) >= 0);
+    return { id: rid(10), code: code, name: String(name || '새 클래스').slice(0, 40), createdAt: new Date().toISOString(), students: [], project: null, gameId: null, assignedAt: null, records: [] };
+  }
+  // "3 홍길동" / "3,홍길동" / "3\t홍길동" / "홍길동" 한 줄에 한 명
+  function parseStudentLines(text) {
+    var out = [];
+    String(text || '').split(/\r?\n/).forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      var m = line.match(/^(\d{1,3})\s*(?:번)?\s*[,\t ]\s*(.+)$/) || line.match(/^(\d{1,3})번?$/);
+      if (m) out.push({ no: +m[1], name: (m[2] || '').trim().slice(0, 20) });
+      else out.push({ no: null, name: line.slice(0, 20) });
+    });
+    return out;
+  }
+  function addStudents(cls, text) {
+    var list = parseStudentLines(text), added = [], skipped = [];
+    var used = {}; cls.students.forEach(function (s) { used[s.no] = 1; });
+    var next = 1; function nextNo() { while (used[next]) next++; return next; }
+    list.forEach(function (it) {
+      var no = it.no;
+      if (no === null) no = nextNo();
+      if (no < 1 || no > 999) { skipped.push(it.name + ' (번호 오류)'); return; }
+      if (used[no]) { skipped.push(no + '번 ' + it.name + ' (이미 있는 번호)'); return; }
+      used[no] = 1;
+      var st = { no: no, name: it.name || (no + '번'), pin: newPin() };
+      cls.students.push(st); added.push(st);
+    });
+    cls.students.sort(function (a, b) { return a.no - b.no; });
+    return { added: added, skipped: skipped };
+  }
+  function roster(cls) {
+    return { code: cls.code, name: cls.name, gameId: cls.gameId, students: cls.students.map(function (s) { return { no: s.no, name: s.name, h: pinHash(cls.code, s.no, s.pin) }; }) };
+  }
+  function login(ros, no, pin) {
+    no = +no; var s = ros.students.filter(function (x) { return x.no === no; })[0];
+    if (!s) return null;
+    if (s.h) return s.h === pinHash(ros.code, no, String(pin).trim()) ? s : null;
+    return String(s.pin) === String(pin).trim() ? s : null; // 교사 기기의 원본 명단
+  }
+  function makeRecord(code, gameId, no, st) {
+    return { id: rid(12), classCode: code, gameId: gameId || null, no: no, at: new Date().toISOString(), win: st.status === 'win', score: st.score,
+      coins: st.totalCoins - st.coins.filter(function (c) { return !c.taken; }).length, totalCoins: st.totalCoins,
+      correct: st.stats.correct, wrong: st.stats.wrong, time: Math.round(st.time * 10) / 10, answers: st.stats.answers.slice(0, 500) };
+  }
+  function checksum(code, records) { return sha256(JSON.stringify(records) + '|' + code).slice(0, 16); }
+  function resultFile(code, no, name, records) {
+    return { type: 'dotgame-results', v: 1, classCode: code, no: no, name: name, exportedAt: new Date().toISOString(), records: records, check: checksum(code, records) };
+  }
+  function cleanRecord(r) {
+    var num = function (v, max) { v = +v; return isFinite(v) ? Math.max(0, Math.min(max, v)) : 0; };
+    return { id: String(r.id).slice(0, 20), classCode: String(r.classCode), gameId: r.gameId ? String(r.gameId).slice(0, 20) : null, no: num(r.no, 999) | 0,
+      at: String(r.at).slice(0, 30), win: !!r.win, score: num(r.score, 1e7) | 0, coins: num(r.coins, 9999) | 0, totalCoins: num(r.totalCoins, 9999) | 0,
+      correct: num(r.correct, 9999) | 0, wrong: num(r.wrong, 9999) | 0, time: num(r.time, 1e6),
+      answers: Array.isArray(r.answers) ? r.answers.slice(0, 500).filter(Array.isArray).map(function (a) { return [num(a[0], 999) | 0, a[1] ? 1 : 0]; }) : [] };
+  }
+  function addRecord(cls, rec) {
+    if (cls.records.some(function (r) { return r.id === rec.id; })) return false;
+    cls.records.push(cleanRecord(rec)); return true;
+  }
+  // 학생이 제출한 결과 파일 합치기 (같은 기록은 한 번만)
+  function importResults(cls, obj) {
+    var res = { added: 0, duplicate: 0, rejected: 0, warning: '' };
+    if (!obj || obj.type !== 'dotgame-results' || !Array.isArray(obj.records)) throw new Error('결과 파일 형식이 아니에요.');
+    if (obj.classCode !== cls.code) throw new Error('다른 클래스(' + obj.classCode + ')의 결과 파일이에요.');
+    if (obj.check !== checksum(obj.classCode, obj.records)) res.warning = '파일 내용이 바뀐 흔적이 있어요(검사값 불일치). ';
+    var nos = {}; cls.students.forEach(function (s) { nos[s.no] = 1; });
+    obj.records.forEach(function (r) {
+      if (!r || r.classCode !== cls.code || !nos[+r.no]) { res.rejected++; return; }
+      if (addRecord(cls, r)) res.added++; else res.duplicate++;
+    });
+    return res;
+  }
+  function summary(cls) {
+    return cls.students.map(function (s) {
+      var rs = cls.records.filter(function (r) { return r.no === s.no; });
+      var c = 0, w = 0, best = 0, clears = 0, last = '';
+      rs.forEach(function (r) { c += r.correct; w += r.wrong; if (r.score > best) best = r.score; if (r.win) clears++; if (r.at > last) last = r.at; });
+      return { no: s.no, name: s.name, pin: s.pin, plays: rs.length, clears: clears, best: best, correct: c, wrong: w, rate: c + w ? Math.round(c / (c + w) * 100) : null, last: last };
+    });
+  }
+  function questionStats(cls) {
+    var quizzes = cls.project ? cls.project.quizzes : [], st = quizzes.map(function (q) { return { q: q.q, tries: 0, correct: 0, firstTry: 0, firstOk: 0 }; });
+    cls.records.forEach(function (r) {
+      if (r.gameId !== cls.gameId) return;
+      var seen = {};
+      r.answers.forEach(function (a) {
+        var x = st[a[0]]; if (!x) return; x.tries++; if (a[1]) x.correct++;
+        if (!seen[a[0]]) { seen[a[0]] = 1; x.firstTry++; if (a[1]) x.firstOk++; }
+      });
+    });
+    return st;
+  }
+  function csvCell(v) { v = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function fmt(iso) { if (!iso) return ''; var d = new Date(iso); if (isNaN(d)) return iso; var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function recordsCSV(cls) {
+    var names = {}; cls.students.forEach(function (s) { names[s.no] = s.name; });
+    var rows = [['클래스', '번호', '이름', '시각', '결과', '점수', '코인', '퀴즈정답', '퀴즈오답', '시간(초)']];
+    cls.records.slice().sort(function (a, b) { return a.no - b.no || (a.at < b.at ? -1 : 1); }).forEach(function (r) {
+      rows.push([cls.name, r.no, names[r.no] || '', fmt(r.at), r.win ? '클리어' : '실패', r.score, r.coins + '/' + r.totalCoins, r.correct, r.wrong, r.time]);
+    });
+    return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  }
+  function summaryCSV(cls) {
+    var rows = [['번호', '이름', '플레이 횟수', '클리어 횟수', '최고 점수', '퀴즈 정답', '퀴즈 오답', '정답률(%)', '마지막 플레이']];
+    summary(cls).forEach(function (s) { rows.push([s.no, s.name, s.plays, s.clears, s.best, s.correct, s.wrong, s.rate === null ? '' : s.rate, fmt(s.last)]); });
+    return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  }
+  function validateClasses(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (c) { return c && typeof c.code === 'string' && Array.isArray(c.students); }).map(function (c) {
+      return { id: String(c.id || rid(10)), code: c.code.slice(0, 8), name: String(c.name || '클래스').slice(0, 40), createdAt: String(c.createdAt || ''),
+        students: c.students.filter(function (s) { return s && +s.no > 0; }).map(function (s) { return { no: +s.no | 0, name: String(s.name || '').slice(0, 20), pin: String(s.pin || newPin()).slice(0, 8) }; }),
+        project: c.project || null, gameId: c.gameId || null, assignedAt: c.assignedAt || null,
+        records: Array.isArray(c.records) ? c.records.filter(function (r) { return r && r.id; }).map(cleanRecord) : [] };
+    });
+  }
+  return { sha256: sha256, rid: rid, newPin: newPin, pinHash: pinHash, newClass: newClass, parseStudentLines: parseStudentLines, addStudents: addStudents,
+    roster: roster, login: login, makeRecord: makeRecord, resultFile: resultFile, checksum: checksum, addRecord: addRecord, importResults: importResults,
+    summary: summary, questionStats: questionStats, recordsCSV: recordsCSV, summaryCSV: summaryCSV, fmt: fmt, validateClasses: validateClasses };
+})();
+if (typeof module !== 'undefined') module.exports = DotClass;
+</script>
+<script id="studentapp">
+/* ===== StudentApp: 학생 로그인 → 게임 → 기록 (메이커와 학생용 파일에서 공통 사용) ===== */
+var StudentApp = (function () {
+  function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function download(name, text, type) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  // 학생용 파일에서 쓰는 이 기기 저장소
+  function localStore(code) {
+    var key = 'dotGameMaker.class.' + code;
+    function all() { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+    return {
+      all: all,
+      add: function (rec) { var a = all(); a.push(rec); if (a.length > 2000) a.shift(); try { localStorage.setItem(key, JSON.stringify(a)); return true; } catch (e) { return false; } },
+      mine: function (no) { return all().filter(function (r) { return r.no === no; }); }
+    };
+  }
+  /* 매직클래스 캐릭터 스튜디오: 학생마다 만든 캐릭터를 주인공 그림으로 (cfg.chars = { 번호: [그림1, 그림2] }) */
+  function withChar(p, fr) {
+    if (!p || !Array.isArray(fr)) return p;
+    var ok = fr.map(String).filter(function (f) { return /^[0-9a-fA-F.]{256}$/.test(f); }).slice(0, 2);
+    if (!ok.length) return p;
+    if (ok.length < 2) ok.push(ok[0]);
+    var q = JSON.parse(JSON.stringify(p)); q.sprites = q.sprites || {}; q.sprites.player = ok.map(function (f) { return f.toLowerCase(); });
+    return q;
+  }
+  function mount(root, cfg) {
+    var ros = cfg.roster, player = null, fails = 0, lockUntil = 0, me = null;
+    function clear() { if (player) { player.stop(); player = null; } root.innerHTML = ''; }
+    function loginView() {
+      clear(); me = null;
+      var box = h('div', 'sa-card');
+      box.appendChild(h('h2', '', '🏫 ' + ros.name));
+      if (!cfg.project) { box.appendChild(h('p', 'sa-err', '아직 선생님이 이 클래스에 게임을 배정하지 않았어요.')); }
+      var sel = h('select', 'sa-in'); sel.appendChild(new Option('내 번호와 이름을 고르세요', ''));
+      ros.students.forEach(function (s) { sel.appendChild(new Option(s.no + '번 ' + s.name, s.no)); });
+      var pin = h('input', 'sa-in'); pin.type = 'password'; pin.inputMode = 'numeric'; pin.maxLength = 8; pin.placeholder = '비밀번호(PIN) 4자리'; pin.autocomplete = 'off';
+      var go = h('button', 'sa-btn', '입장하기 ▶'), msg = h('p', 'sa-err', '');
+      box.appendChild(h('label', 'sa-lb', '① 나는 누구인가요?')); box.appendChild(sel);
+      box.appendChild(h('label', 'sa-lb', '② 선생님께 받은 비밀번호')); box.appendChild(pin);
+      box.appendChild(go); box.appendChild(msg);
+      function tryLogin() {
+        if (Date.now() < lockUntil) { msg.textContent = '비밀번호를 여러 번 틀렸어요. ' + Math.ceil((lockUntil - Date.now()) / 1000) + '초 뒤에 다시 해 보세요.'; return; }
+        if (!sel.value) { msg.textContent = '번호와 이름을 먼저 골라 주세요.'; return; }
+        var s = DotClass.login(ros, +sel.value, pin.value);
+        if (!s) { fails++; if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; } msg.textContent = '비밀번호가 맞지 않아요. 선생님께 확인해 보세요.'; pin.value = ''; pin.focus(); return; }
+        if (!cfg.project) { msg.textContent = '아직 배정된 게임이 없어요.'; return; }
+        fails = 0; me = s; playView();
+      }
+      go.onclick = tryLogin; pin.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryLogin(); });
+      if (cfg.onExit) { var back = h('button', 'sa-link', '← 처음 화면'); back.onclick = function () { clear(); cfg.onExit(); }; box.appendChild(back); }
+      if (cfg.standalone) {
+        var all = h('button', 'sa-link', '선생님용: 이 기기의 모든 학생 결과 파일 저장');
+        all.onclick = function () {
+          var recs = cfg.store.all(); if (!recs.length) { alert('이 기기에 저장된 결과가 없어요.'); return; }
+          download(ros.name + '_이기기_전체결과.dotresult.json', JSON.stringify(DotClass.resultFile(ros.code, 0, '전체', recs)), 'application/json');
+        };
+        box.appendChild(all);
+      }
+      root.appendChild(box);
+    }
+    function recordsTable(box) {
+      box.innerHTML = '';
+      var rs = cfg.myRecords(me.no).slice().reverse();
+      box.appendChild(h('h3', '', '📒 나의 기록 (' + rs.length + '회)'));
+      if (!rs.length) { box.appendChild(h('p', '', '아직 기록이 없어요. 첫 도전을 해 보세요!')); return; }
+      var best = 0, clears = 0, c = 0, w = 0; rs.forEach(function (r) { best = Math.max(best, r.score); if (r.win) clears++; c += r.correct; w += r.wrong; });
+      box.appendChild(h('p', '', '최고 점수 ' + best + ' · 클리어 ' + clears + '회 · 퀴즈 정답률 ' + (c + w ? Math.round(c / (c + w) * 100) + '%' : '-')));
+      var t = h('table', 'sa-tb'), tr = h('tr');
+      ['시각', '결과', '점수', '정답', '오답', '시간(초)'].forEach(function (x) { tr.appendChild(h('th', '', x)); }); t.appendChild(tr);
+      rs.slice(0, 10).forEach(function (r) {
+        var row = h('tr'); [DotClass.fmt(r.at), r.win ? '⭐ 클리어' : '다시 도전', r.score, r.correct, r.wrong, r.time].forEach(function (x) { row.appendChild(h('td', '', String(x))); }); t.appendChild(row);
+      });
+      box.appendChild(t);
+    }
+    function playView() {
+      clear();
+      var bar = h('div', 'sa-bar');
+      bar.appendChild(h('b', '', '👋 ' + me.no + '번 ' + me.name + ' · ' + cfg.project.settings.name));
+      var out = h('button', 'sa-btn sm', '로그아웃'); out.onclick = loginView; bar.appendChild(out);
+      if (cfg.standalone) {
+        var sv = h('button', 'sa-btn sm blue', '📤 결과 파일 저장(제출용)');
+        sv.onclick = function () {
+          var rs = cfg.myRecords(me.no); if (!rs.length) { alert('먼저 게임을 한 번 해 주세요.'); return; }
+          download(ros.name + '_' + me.no + '번_' + me.name + '.dotresult.json', JSON.stringify(DotClass.resultFile(ros.code, me.no, me.name, rs)), 'application/json');
+        };
+        bar.appendChild(sv);
+      }
+      var game = h('div', 'sa-game'), recBox = h('div', 'sa-card wide'), note = h('p', 'sa-note', '');
+      root.appendChild(bar); root.appendChild(game); root.appendChild(note); root.appendChild(recBox);
+      recordsTable(recBox);
+      player = DotRuntime.mount(game, withChar(cfg.project, cfg.chars && cfg.chars[me.no]), {
+        onEnd: function (st) {
+          var rec = DotClass.makeRecord(ros.code, ros.gameId, me.no, st), ok = cfg.onRecord(rec, me);
+          note.textContent = ok === false ? '⚠ 기록 저장에 실패했어요. 선생님께 알려 주세요.' : '✔ 기록이 저장됐어요.' + (cfg.standalone ? ' 끝나면 [결과 파일 저장]으로 선생님께 제출하세요.' : '');
+          recordsTable(recBox);
+        }
+      });
+    }
+    loginView();
+    return { stop: clear, current: function () { return me; } };
+  }
+  return { mount: mount, localStore: localStore, download: download, withChar: withChar };
+})();
+</script>
+<script id="importlib">
+/* ===== DotImport: 퀴즈 템플릿(CSV·엑셀) 읽기/만들기 ===== */
+var DotImport = (function () {
+  var HEADER = ['문제', '보기1', '보기2', '보기3', '보기4', '정답(번호 1~4 또는 보기 내용)', '해설(선택)'];
+  var EXAMPLES = [
+    ['3 × 4 = ?', '7', '12', '14', '16', '2', '3씩 4번 더하면 12예요.'],
+    ['대한민국의 수도는?', '부산', '서울', '대구', '광주', '서울', ''],
+    ['물은 0℃에서 얼어요.', 'O', 'X', '', '', 'O', 'O/X 문제는 보기 2개만 써도 돼요.'],
+    ['식물이 양분을 만드는 작용은?', '광합성', '호흡', '증산 작용', '', '1', '']
+  ];
+  // 텍스트(CSV/TSV) → 2차원 배열. 따옴표·줄바꿈 처리, 구분자 자동 감지
+  function parseDelimited(text) {
+    text = String(text || '').replace(/^\ufeff/, '');
+    var first = text.split(/\r?\n/)[0] || '', delim = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; continue; }
+      if (c === '"' && cell === '') q = true;
+      else if (c === delim) { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.map(function (r) { return r.map(function (x) { return x.trim(); }); }).filter(function (r) { return r.some(function (x) { return x !== ''; }); });
+  }
+  // 바이트 → 문자열 (UTF-8 우선, 실패하면 한글 엑셀 CSV(EUC-KR/CP949))
+  function decodeText(buf) {
+    var u8 = new Uint8Array(buf);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { }
+    try { return new TextDecoder('euc-kr').decode(u8); } catch (e2) { return new TextDecoder('utf-8').decode(u8); }
+  }
+  var CIRCLED = { '①': 0, '②': 1, '③': 2, '④': 3 };
+  function quizzesFromRows(rows) {
+    var quizzes = [], errors = [], start = 0;
+    if (rows.length && /문제|질문|question/i.test(rows[0][0] || '')) start = 1;
+    for (var i = start; i < rows.length; i++) {
+      var r = rows[i], line = i + 1, q = (r[0] || '').trim();
+      var choices = [1, 2, 3, 4].map(function (k) { return String(r[k] === undefined ? '' : r[k]).trim().slice(0, 60); });
+      var ans = String(r[5] === undefined ? '' : r[5]).trim(), explain = String(r[6] || '').trim().slice(0, 200);
+      if (!q) { errors.push(line + '행: 문제가 비어 있어요'); continue; }
+      if (choices.every(function (c) { return !c; }) && /^[OXox○×]$/.test(ans)) choices = ['O', 'X', '', ''];
+      var filled = choices.filter(function (c) { return c; }).length;
+      if (filled < 2) { errors.push(line + '행: 보기를 2개 이상 써 주세요'); continue; }
+      var a = -1;
+      if (/^[1-4](\.0+)?$/.test(ans)) a = parseInt(ans, 10) - 1;
+      else if (CIRCLED[ans] !== undefined) a = CIRCLED[ans];
+      else if (ans) {
+        var norm = function (s) { return s.replace(/\s+/g, '').toLowerCase().replace('○', 'o').replace('×', 'x'); };
+        for (var k = 0; k < 4; k++) if (choices[k] && norm(choices[k]) === norm(ans)) { a = k; break; }
+      }
+      if (a < 0) { errors.push(line + '행: 정답 "' + ans + '"을(를) 알 수 없어요 (1~4 번호 또는 보기와 같은 글자)'); continue; }
+      if (!choices[a]) { errors.push(line + '행: ' + (a + 1) + '번 보기가 비어 있는데 정답으로 지정됐어요'); continue; }
+      var item = { q: q.slice(0, 200), choices: choices, answer: a }; if (explain) item.explain = explain;
+      quizzes.push(item);
+    }
+    return { quizzes: quizzes, errors: errors };
+  }
+
+  /* --- 최소 ZIP/XLSX 읽기 --- */
+  function u16(d, o) { return d[o] | (d[o + 1] << 8); }
+  function u32(d, o) { return (d[o] | (d[o + 1] << 8) | (d[o + 2] << 16) | (d[o + 3] << 24)) >>> 0; }
+  function inflateRaw(data) {
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('이 브라우저는 엑셀 파일 읽기를 지원하지 않아요. CSV로 저장해서 올려 주세요.'));
+    var ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter(); w.write(data); w.close();
+    return new Response(ds.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function unzip(buf) {
+    var d = new Uint8Array(buf), eocd = -1;
+    for (var i = d.length - 22; i >= Math.max(0, d.length - 66000); i--) if (u32(d, i) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) return Promise.reject(new Error('엑셀(.xlsx) 파일이 아니에요.'));
+    var n = u16(d, eocd + 10), p = u32(d, eocd + 16), entries = {};
+    for (var k = 0; k < n; k++) {
+      if (u32(d, p) !== 0x02014b50) break;
+      var method = u16(d, p + 10), csize = u32(d, p + 20), nl = u16(d, p + 28), el = u16(d, p + 30), cl = u16(d, p + 32), lo = u32(d, p + 42);
+      var name = new TextDecoder().decode(d.subarray(p + 46, p + 46 + nl));
+      entries[name] = { method: method, csize: csize, lo: lo };
+      p += 46 + nl + el + cl;
+    }
+    return Promise.resolve({ names: Object.keys(entries), read: function (name) {
+      var e = entries[name]; if (!e) return Promise.resolve(null);
+      var start = e.lo + 30 + u16(d, e.lo + 26) + u16(d, e.lo + 28), data = d.subarray(start, start + e.csize);
+      var bytes = e.method === 0 ? Promise.resolve(data) : e.method === 8 ? inflateRaw(data) : Promise.reject(new Error('지원하지 않는 압축 형식'));
+      return bytes.then(function (b) { return new TextDecoder().decode(b); });
+    } });
+  }
+  function xmlText(s) { return s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (m, c) { return String.fromCharCode(+c); }).replace(/&#x([0-9a-f]+);/gi, function (m, c) { return String.fromCharCode(parseInt(c, 16)); }).replace(/&amp;/g, '&'); }
+  function colIndex(ref) { var m = /^([A-Z]+)/.exec(ref || ''), n = 0; if (!m) return -1; for (var i = 0; i < m[1].length; i++) n = n * 26 + m[1].charCodeAt(i) - 64; return n - 1; }
+  function readXlsx(buf) {
+    return unzip(buf).then(function (z) {
+      var sheet = z.names.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort(function (a, b) { return parseInt(a.match(/\d+/)[0]) - parseInt(b.match(/\d+/)[0]); })[0];
+      if (!sheet) throw new Error('엑셀 시트를 찾지 못했어요.');
+      return Promise.all([z.read('xl/sharedStrings.xml'), z.read(sheet)]);
+    }).then(function (res) {
+      var shared = [];
+      if (res[0]) (res[0].match(/<si>[\s\S]*?<\/si>/g) || []).forEach(function (si) {
+        var t = ''; (si.replace(/<rPh[\s\S]*?<\/rPh>/g, '').match(/<t[^>]*>[\s\S]*?<\/t>|<t[^>]*\/>/g) || []).forEach(function (x) { t += xmlText(x); }); shared.push(t);
+      });
+      var rows = [];
+      (res[1].match(/<row[^>]*>[\s\S]*?<\/row>/g) || []).forEach(function (rx) {
+        var rnum = +(/<row[^>]*\br="(\d+)"/.exec(rx) || [0, rows.length + 1])[1], row = [], auto = 0;
+        (rx.match(/<c\b[^>]*\/>|<c\b[^>]*>[\s\S]*?<\/c>/g) || []).forEach(function (cx) {
+          var ref = (/\br="([A-Z]+\d+)"/.exec(cx) || [])[1], t = (/\bt="(\w+)"/.exec(cx) || [])[1], ci = ref ? colIndex(ref) : auto;
+          auto = ci + 1;
+          var v = (/<v>([\s\S]*?)<\/v>/.exec(cx) || [])[1], val = '';
+          if (t === 's') val = shared[+v] || '';
+          else if (t === 'inlineStr') { val = ''; (cx.match(/<t[^>]*>[\s\S]*?<\/t>/g) || []).forEach(function (x) { val += xmlText(x); }); }
+          else if (t === 'b') val = v === '1' ? 'TRUE' : 'FALSE';
+          else if (v !== undefined) { val = xmlText(v); if (/^-?\d+\.\d{9,}$/.test(val)) val = String(Math.round(+val * 1e6) / 1e6); }
+          while (row.length < ci) row.push('');
+          row[ci] = String(val).trim();
+        });
+        while (rows.length < rnum - 1) rows.push([]);
+        rows.push(row);
+      });
+      return rows.filter(function (r) { return r.some(function (x) { return x; }); });
+    });
+  }
+  function readFile(name, buf) {
+    if (/\.xlsx$/i.test(name)) return readXlsx(buf);
+    if (/\.xls$/i.test(name)) return Promise.reject(new Error('예전 엑셀(.xls)은 읽을 수 없어요. "다른 이름으로 저장"에서 .xlsx 로 저장해 주세요.'));
+    return Promise.resolve(parseDelimited(decodeText(buf)));
+  }
+
+  /* --- 최소 XLSX 만들기 (템플릿 내려받기용, 무압축 ZIP) --- */
+  var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    function le(n, bytes) { var a = []; for (var i = 0; i < bytes; i++) a.push((n >>> (8 * i)) & 255); return a; }
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+      var common = [].concat(le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x21, 2), le(crc, 4), le(data.length, 4), le(data.length, 4), le(name.length, 2), le(0, 2));
+      var local = new Uint8Array([].concat(le(0x04034b50, 4), common)); parts.push(local, name, data);
+      central.push(new Uint8Array([].concat(le(0x02014b50, 4), le(20, 2), common, le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(off, 4))), name);
+      off += local.length + name.length + data.length;
+    });
+    var csize = central.reduce(function (s, a) { return s + a.length; }, 0);
+    var end = new Uint8Array([].concat(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(csize, 4), le(off, 4), le(0, 2)));
+    var all = parts.concat(central, [end]), total = all.reduce(function (s, a) { return s + a.length; }, 0), out = new Uint8Array(total), p = 0;
+    all.forEach(function (a) { out.set(a, p); p += a.length; });
+    return out;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function colName(i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  function buildXlsx(rows) {
+    var sheetRows = rows.map(function (r, ri) {
+      return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) { return '<c r="' + colName(ci) + (ri + 1) + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : '') + '><is><t xml:space="preserve">' + esc(v) + '</t></is></c>'; }).join('') + '</row>';
+    }).join('');
+    var widths = [34, 14, 14, 14, 14, 30, 36].map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('');
+    return zip([
+      { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+      { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: 'xl/workbook.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="퀴즈" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+      { name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+      { name: 'xl/styles.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFEC27"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>' },
+      { name: 'xl/worksheets/sheet1.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + widths + '</cols><sheetData>' + sheetRows + '</sheetData></worksheet>' }
+    ]);
+  }
+  function templateRows(quizzes) {
+    var rows = [HEADER.slice()];
+    (quizzes && quizzes.length ? quizzes.map(function (q) { return [q.q].concat(q.choices, [String(q.answer + 1), q.explain || '']); }) : EXAMPLES).forEach(function (r) { rows.push(r); });
+    return rows;
+  }
+  function templateCSV(quizzes) {
+    return '\ufeff' + templateRows(quizzes).map(function (r) { return r.map(function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+  }
+  return { parseDelimited: parseDelimited, decodeText: decodeText, quizzesFromRows: quizzesFromRows, readXlsx: readXlsx, readFile: readFile,
+    buildXlsx: buildXlsx, templateRows: templateRows, templateCSV: templateCSV, crc32: crc32 };
+})();
+if (typeof module !== 'undefined') module.exports = DotImport;
+</script>
+<script id="app">
+/* ===== 메이커 앱: 시작 화면 · 교사 편집 · 클래스 관리 · 학생 입장 ===== */
+(function () {
+  var E = DotEngine, R = DotRuntime, C = DotClass, D = DotImport, KEY = 'dotGameMaker.v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var project = load(), classes = loadClasses();
+  var curSprite = 'player', curFrame = 0, curTool = 'pen', curColor = '0', curTile = 'W', curClassId = null;
+  var undoStack = [], player = null, studentApp = null;
+
+  function load() {
+    try { var raw = localStorage.getItem(KEY); if (raw) return E.validateProject(JSON.parse(raw)); } catch (e) { console.warn(e); }
+    return E.defaultProject();
+  }
+  function loadClasses() { try { return C.validateClasses(JSON.parse(localStorage.getItem(KEY + '.classes') || '[]')); } catch (e) { return []; } }
+  function saveClasses() {
+    try { localStorage.setItem(KEY + '.classes', JSON.stringify(classes)); return true; }
+    catch (e) { toast('⚠ 저장 공간이 부족해요. 전체 백업 후 오래된 기록을 지워 주세요.'); return false; }
+  }
+  var saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(project)); $('saveState').textContent = '✔ 자동 저장됨 ' + new Date().toLocaleTimeString(); }
+      catch (e) { $('saveState').textContent = '⚠ 자동 저장 실패: 프로젝트 파일로 저장해 주세요.'; }
+    }, 300);
+  }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = 'none'; }, 2200); }
+  function esc(t) { return String(t === undefined || t === null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function download(name, data, type) { StudentApp.download(name, data, type); }
+  function safe(n) { return String(n || 'dot-game').replace(/[\\/:*?"<>|]/g, '_'); }
+  function pushUndo() { undoStack.push(JSON.stringify({ sprites: project.sprites, map: project.map })); if (undoStack.length > 60) undoStack.shift(); }
+  function undo() {
+    var u = undoStack.pop(); if (!u) { toast('되돌릴 작업이 없어요'); return; }
+    var o = JSON.parse(u); project.sprites = o.sprites; project.map = o.map; refreshAll(); save();
+  }
+
+  /* ================= 시작 화면 / 역할 ================= */
+  var TP = KEY + '.teacherPin';
+  function tHash(pin) { return C.sha256('dgm-teacher|' + pin); }
+  function showGate(which) {
+    if (studentApp) { studentApp.stop(); studentApp = null; }
+    if (player) { player.stop(); player = null; }
+    $('gate').hidden = false; $('teacherMode').hidden = true; $('studentMode').hidden = true;
+    $('gateHome').hidden = which !== 'home'; $('gateTeacher').hidden = which !== 'teacher'; $('gateStudent').hidden = which !== 'student';
+    if (which === 'teacher') {
+      var has = !!localStorage.getItem(TP);
+      $('tpTitle').textContent = has ? '🔒 선생님 PIN 입력' : '🔑 선생님 PIN 만들기';
+      $('tpHelp').textContent = has ? '처음에 만든 PIN을 입력하세요.' : '이 기기에서 교사 화면을 잠글 PIN을 만들어요. 학생에게 알려 주지 마세요.';
+      $('tpPin2').hidden = has; $('tpReset').hidden = !has; $('tpPin').value = ''; $('tpPin2').value = ''; $('tpMsg').textContent = '';
+      setTimeout(function () { $('tpPin').focus(); }, 30);
+    }
+    if (which === 'student') { $('stMsg').textContent = ''; setTimeout(function () { $('stCode').focus(); }, 30); }
+  }
+  $('btnTeacher').onclick = function () { showGate('teacher'); };
+  $('btnStudent').onclick = function () { showGate('student'); };
+  $('tpBack').onclick = $('stBack').onclick = function () { showGate('home'); };
+  function teacherLogin() {
+    var pin = $('tpPin').value.trim(), has = localStorage.getItem(TP);
+    if (!/^\d{4,12}$/.test(pin)) { $('tpMsg').textContent = 'PIN은 숫자 4~12자리로 입력하세요.'; return; }
+    if (!has) {
+      if (pin !== $('tpPin2').value.trim()) { $('tpMsg').textContent = '두 PIN이 서로 달라요.'; return; }
+      localStorage.setItem(TP, tHash(pin));
+    } else if (has !== tHash(pin)) { $('tpMsg').textContent = 'PIN이 맞지 않아요.'; $('tpPin').value = ''; return; }
+    try { sessionStorage.setItem(KEY + '.t', '1'); } catch (e) { }
+    enterTeacher();
+  }
+  $('tpGo').onclick = teacherLogin;
+  ['tpPin', 'tpPin2'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') teacherLogin(); }); });
+  $('tpReset').onclick = function () {
+    if (!confirm('PIN을 다시 만들려면 학생 정보 보호를 위해 이 기기의 [클래스·학생·기록]이 모두 삭제됩니다.\n(만든 게임은 남아요. 전체 백업 파일이 있다면 나중에 복원할 수 있어요.)\n\n계속할까요?')) return;
+    if (prompt('확인을 위해 "초기화"라고 입력하세요.') !== '초기화') return;
+    classes = []; saveClasses(); localStorage.removeItem(TP); showGate('teacher'); toast('PIN과 클래스 정보를 초기화했어요');
+  };
+  function enterTeacher() {
+    classes = loadClasses();
+    $('gate').hidden = true; $('studentMode').hidden = true; $('teacherMode').hidden = false;
+    refreshAll(); showTab('sprite');
+  }
+  $('btnLogout').onclick = function () { try { sessionStorage.removeItem(KEY + '.t'); } catch (e) { } showGate('home'); };
+
+  /* 매직클래스 캐릭터 스튜디오가 저장한 학생 캐릭터 (클래스 코드별) */
+  function classChars(code) { try { return (JSON.parse(localStorage.getItem(KEY + '.chars') || '{}') || {})[code] || null; } catch (e) { return null; } }
+  function enterStudent(cls) {
+    $('gate').hidden = true; $('teacherMode').hidden = true; $('studentMode').hidden = false;
+    studentApp = StudentApp.mount($('studentMode'), {
+      roster: C.roster(cls), project: cls.project ? E.validateProject(cls.project) : null, chars: classChars(cls.code),
+      onRecord: function (rec) {
+        classes = loadClasses();
+        var c = classes.filter(function (x) { return x.id === cls.id; })[0]; if (!c) return false;
+        C.addRecord(c, rec); return saveClasses();
+      },
+      myRecords: function (no) { var c = loadClasses().filter(function (x) { return x.id === cls.id; })[0]; return c ? c.records.filter(function (r) { return r.no === no; }) : []; },
+      onExit: function () { showGate('home'); }
+    });
+  }
+  function studentGo() {
+    var code = $('stCode').value.trim().toUpperCase(), cls = loadClasses().filter(function (c) { return c.code === code; })[0];
+    if (!cls) { $('stMsg').textContent = '이 기기에 그런 클래스가 없어요. 코드를 다시 확인하세요. (다른 기기라면 선생님이 준 학생용 게임 파일을 열어요)'; return; }
+    $('stCode').value = ''; enterStudent(cls);
+  }
+  $('stGo').onclick = studentGo; $('stCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') studentGo(); });
+
+  /* ================= 탭 ================= */
+  function showTab(name) {
+    document.querySelectorAll('#tabs button[data-tab]').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+    if (player) { player.stop(); player = null; }
+    if (name === 'play') startPlay();
+    if (name === 'map') drawMap();
+    if (name === 'quiz') renderQuizList();
+    if (name === 'settings') fillSettings();
+    if (name === 'class') renderClasses();
+  }
+  document.querySelectorAll('#tabs button[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
+
+  /* ================= 스프라이트 ================= */
+  function thumb(data) { var c = document.createElement('canvas'); c.width = c.height = 16; c.getContext('2d').drawImage(R.spriteCanvas(data), 0, 0); return c; }
+  function renderSpriteList() {
+    var box = $('spriteList'); box.innerHTML = '';
+    Object.keys(E.SPRITE_NAMES).forEach(function (n) {
+      var b = document.createElement('button'); b.className = 'item-btn' + (n === curSprite ? ' active' : '');
+      b.appendChild(thumb(project.sprites[n][0])); b.appendChild(document.createTextNode(E.SPRITE_NAMES[n]));
+      b.addEventListener('click', function () { curSprite = n; renderSpriteList(); drawSpriteEditor(); });
+      box.appendChild(b);
+    });
+    $('spriteTitle').textContent = E.SPRITE_NAMES[curSprite] + ' 그리기';
+  }
+  function renderPalette() {
+    var box = $('palette'); box.innerHTML = '';
+    E.PALETTE.forEach(function (col, i) {
+      var hx = i.toString(16), d = document.createElement('div');
+      d.className = 'swatch' + (hx === curColor && curTool !== 'erase' ? ' active' : ''); d.style.background = col; d.title = col;
+      d.addEventListener('click', function () { curColor = hx; if (curTool === 'erase') setTool('pen'); renderPalette(); });
+      box.appendChild(d);
+    });
+    var cl = document.createElement('div'); cl.className = 'swatch clear' + (curTool === 'erase' ? ' active' : ''); cl.title = '투명(지우개)';
+    cl.addEventListener('click', function () { setTool('erase'); }); box.appendChild(cl);
+  }
+  function setTool(t) { curTool = t; document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.toggle('active', b.dataset.tool === t); }); renderPalette(); }
+  document.querySelectorAll('[data-tool]').forEach(function (b) { b.addEventListener('click', function () { setTool(b.dataset.tool); }); });
+  document.querySelectorAll('[data-frame]').forEach(function (b) {
+    b.addEventListener('click', function () { curFrame = +b.dataset.frame; document.querySelectorAll('[data-frame]').forEach(function (x) { x.classList.toggle('active', x === b); }); drawSpriteEditor(); });
+  });
+  function sdata() { return project.sprites[curSprite][curFrame]; }
+  function setSdata(d) { project.sprites[curSprite][curFrame] = d; }
+  function drawSpriteEditor() {
+    var c = $('spriteCanvas'), x = c.getContext('2d'), d = sdata(), P = 20;
+    for (var i = 0; i < 256; i++) {
+      var px = i % 16, py = (i / 16) | 0, ch = d[i];
+      x.fillStyle = ch === '.' ? (((px + py) % 2) ? '#e6e6e6' : '#ffffff') : E.PALETTE[parseInt(ch, 16)];
+      x.fillRect(px * P, py * P, P, P);
+    }
+    var other = project.sprites[curSprite][1 - curFrame];
+    x.globalAlpha = 0.18;
+    for (var j = 0; j < 256; j++) if (d[j] === '.' && other[j] !== '.') { x.fillStyle = E.PALETTE[parseInt(other[j], 16)]; x.fillRect((j % 16) * P, ((j / 16) | 0) * P, P, P); }
+    x.globalAlpha = 1; x.strokeStyle = 'rgba(0,0,0,.15)'; x.lineWidth = 1;
+    for (var g = 0; g <= 16; g++) { x.beginPath(); x.moveTo(g * P + .5, 0); x.lineTo(g * P + .5, 320); x.stroke(); x.beginPath(); x.moveTo(0, g * P + .5); x.lineTo(320, g * P + .5); x.stroke(); }
+    x.strokeStyle = 'rgba(255,0,77,.35)'; x.beginPath(); x.moveTo(160.5, 0); x.lineTo(160.5, 320); x.moveTo(0, 160.5); x.lineTo(320, 160.5); x.stroke();
+  }
+  function cellFromEvent(c, e, nx, ny) { var r = c.getBoundingClientRect(); return { x: Math.floor((e.clientX - r.left) / r.width * nx), y: Math.floor((e.clientY - r.top) / r.height * (ny || nx)) }; }
+  function fill(d, idx, col) {
+    var arr = d.split(''), target = arr[idx]; if (target === col) return d;
+    var st = [idx];
+    while (st.length) {
+      var i = st.pop(); if (arr[i] !== target) continue; arr[i] = col;
+      var x = i % 16, y = (i / 16) | 0;
+      if (x > 0) st.push(i - 1); if (x < 15) st.push(i + 1); if (y > 0) st.push(i - 16); if (y < 15) st.push(i + 16);
+    }
+    return arr.join('');
+  }
+  var painting = false;
+  function paintAt(e) {
+    var p = cellFromEvent($('spriteCanvas'), e, 16); if (p.x < 0 || p.y < 0 || p.x > 15 || p.y > 15) return;
+    var i = p.y * 16 + p.x, d = sdata();
+    if (curTool === 'pick') { if (d[i] !== '.') { curColor = d[i]; setTool('pen'); } return; }
+    if (curTool === 'fill') { setSdata(fill(d, i, curColor)); painting = false; spriteChanged(); }
+    else { var col = curTool === 'erase' ? '.' : curColor; if (d[i] === col) return; setSdata(d.slice(0, i) + col + d.slice(i + 1)); }
+    drawSpriteEditor();
+  }
+  var sc = $('spriteCanvas');
+  sc.addEventListener('pointerdown', function (e) { e.preventDefault(); try { sc.setPointerCapture(e.pointerId); } catch (er) { } pushUndo(); painting = true; paintAt(e); });
+  sc.addEventListener('pointermove', function (e) { if (painting) paintAt(e); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { sc.addEventListener(ev, function () { if (painting) { painting = false; spriteChanged(); } }); });
+  sc.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  function spriteChanged() { renderSpriteList(); renderTileList(); save(); }
+  $('btnCopyFrame').onclick = function () { pushUndo(); project.sprites[curSprite][1 - curFrame] = sdata(); drawSpriteEditor(); spriteChanged(); toast('프레임 ' + (curFrame + 1) + ' → 프레임 ' + (2 - curFrame) + ' 복사 완료'); };
+  $('btnFlip').onclick = function () { pushUndo(); var d = sdata(), o = ''; for (var y = 0; y < 16; y++) o += d.slice(y * 16, y * 16 + 16).split('').reverse().join(''); setSdata(o); drawSpriteEditor(); spriteChanged(); };
+  $('btnShift').onclick = function () { pushUndo(); var d = sdata(), o = ''; for (var y = 0; y < 16; y++) { var r = d.slice(y * 16, y * 16 + 16); o += r[15] + r.slice(0, 15); } setSdata(o); drawSpriteEditor(); spriteChanged(); };
+  $('btnClearSprite').onclick = function () { pushUndo(); setSdata(new Array(257).join('.')); drawSpriteEditor(); spriteChanged(); };
+  $('btnResetSprite').onclick = function () { pushUndo(); project.sprites[curSprite] = E.DEFAULT_SPRITES[curSprite].slice(); drawSpriteEditor(); spriteChanged(); };
+  $('btnUndo1').onclick = undo; $('btnUndo2').onclick = undo;
+  document.addEventListener('keydown', function (e) {
+    if ($('teacherMode').hidden || player) return;
+    var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+  });
+  (function animPreview() {
+    if (!$('teacherMode').hidden) {
+      var pc = $('preview').getContext('2d'), f = Math.floor(performance.now() / 250) % 2;
+      pc.clearRect(0, 0, 16, 16); pc.fillStyle = project.settings.bg; pc.fillRect(0, 0, 16, 16);
+      pc.drawImage(R.spriteCanvas(project.sprites[curSprite][f]), 0, 0);
+    }
+    requestAnimationFrame(animPreview);
+  })();
+
+  /* ================= 맵 ================= */
+  var MS = 2;
+  function renderTileList() {
+    var box = $('tileList'); box.innerHTML = '';
+    E.TILE_TYPES.concat([{ id: '.', name: '지우개', sprite: null }]).forEach(function (t) {
+      var b = document.createElement('button'); b.className = 'item-btn' + (t.id === curTile ? ' active' : '');
+      if (t.sprite) b.appendChild(thumb(project.sprites[t.sprite][0])); else { var sp = document.createElement('span'); sp.textContent = '🧽'; sp.style.fontSize = '24px'; b.appendChild(sp); }
+      b.appendChild(document.createTextNode(t.name));
+      b.addEventListener('click', function () { curTile = t.id; renderTileList(); });
+      box.appendChild(b);
+    });
+  }
+  var SPR_OF = {}; E.TILE_TYPES.forEach(function (t) { SPR_OF[t.id] = t.sprite; });
+  function drawMap() {
+    var m = project.map, c = $('mapCanvas'), T = E.T;
+    c.width = m.w * T * MS; c.height = m.h * T * MS;
+    var x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.setTransform(MS, 0, 0, MS, 0, 0);
+    x.fillStyle = project.settings.bg; x.fillRect(0, 0, m.w * T, m.h * T);
+    for (var y = 0; y < m.h; y++) for (var i = 0; i < m.w; i++) {
+      var ch = m.rows[y][i]; if (ch !== '.' && SPR_OF[ch]) x.drawImage(R.spriteCanvas(project.sprites[SPR_OF[ch]][0]), i * T, y * T);
+    }
+    x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1 / MS;
+    for (var gx = 0; gx <= m.w; gx++) { x.beginPath(); x.moveTo(gx * T, 0); x.lineTo(gx * T, m.h * T); x.stroke(); }
+    for (var gy = 0; gy <= m.h; gy++) { x.beginPath(); x.moveTo(0, gy * T); x.lineTo(m.w * T, gy * T); x.stroke(); }
+    x.strokeStyle = 'rgba(255,236,39,.6)'; x.lineWidth = 1; x.strokeRect(0.5, 0.5, Math.min(m.w, 20) * T - 1, Math.min(m.h, 12) * T - 1);
+    $('mapW').value = m.w; $('mapH').value = m.h;
+    if (!$('autoCount').value) $('autoCount').value = Math.max(1, Math.min(5, project.quizzes.length || 3));
+    updateMapStatus();
+  }
+  function count(ch) { return project.map.rows.join('').split(ch).length - 1; }
+  function updateMapStatus() {
+    var w = [];
+    if (!count('P')) w.push('🧍 시작 위치가 없어요');
+    if (!count('F')) w.push('🚩 골인 깃발이 없어요');
+    if (count('Q') && !project.quizzes.length) w.push('❓ 퀴즈 블록이 있는데 문제가 없어요');
+    $('mapStatus').innerHTML = '코인 ' + count('C') + '개 · 적 ' + count('E') + '마리 · 가시 ' + count('S') + '개 · 퀴즈 블록 ' + count('Q') + '칸 · 문제 ' + project.quizzes.length + '개 · 노란 테두리 = 첫 화면' +
+      (w.length ? '<br><span class="warn-text">' + w.join(' / ') + '</span>' : ' <b style="color:#008751">✔ 플레이 준비 완료</b>');
+  }
+  var mapPainting = false, mapErase = false;
+  function mapPaint(e) { var p = cellFromEvent($('mapCanvas'), e, project.map.w, project.map.h); if (E.setTile(project.map, p.x, p.y, mapErase ? '.' : curTile)) drawMap(); }
+  var mc = $('mapCanvas');
+  mc.addEventListener('pointerdown', function (e) { e.preventDefault(); try { mc.setPointerCapture(e.pointerId); } catch (er) { } pushUndo(); mapPainting = true; mapErase = e.button === 2; mapPaint(e); });
+  mc.addEventListener('pointermove', function (e) { if (mapPainting) mapPaint(e); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { mc.addEventListener(ev, function () { if (mapPainting) { mapPainting = false; save(); } }); });
+  mc.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  $('btnResize').onclick = function () {
+    var w = Math.max(10, Math.min(60, +$('mapW').value || 20)), h = Math.max(8, Math.min(30, +$('mapH').value || 12));
+    pushUndo(); project.map = E.resizeMap(project.map, w, h); drawMap(); save(); toast('맵 크기: ' + w + ' × ' + h);
+  };
+  $('btnBorder').onclick = function () {
+    pushUndo(); var m = project.map;
+    for (var x = 0; x < m.w; x++) { E.setTile(m, x, 0, 'W'); E.setTile(m, x, m.h - 1, 'G'); }
+    for (var y = 0; y < m.h - 1; y++) { E.setTile(m, 0, y, 'W'); E.setTile(m, m.w - 1, y, 'W'); }
+    drawMap(); save();
+  };
+  $('btnClearMap').onclick = function () { if (!confirm('맵을 모두 비울까요?')) return; pushUndo(); project.map.rows = E.blankRows(project.map.w, project.map.h); drawMap(); save(); };
+  $('btnSampleMap').onclick = function () { if (!confirm('지금 맵을 예제 맵으로 바꿀까요?')) return; pushUndo(); project.map = { w: 20, h: 12, rows: E.SAMPLE_MAP.slice() }; drawMap(); save(); };
+  $('btnTestPlay').onclick = function () { showTab('play'); };
+  $('btnAutoPlace').onclick = function () {
+    var n = Math.max(1, Math.min(30, +$('autoCount').value || 1));
+    var r = E.autoPlaceQuizzes(project, { count: n, style: $('autoStyle').value, clear: $('autoClear').checked, seed: (Date.now() ^ (Math.random() * 1e9)) >>> 0 });
+    $('autoMsg').innerHTML = (r.ok ? '✅ ' : '<span class="warn-text">⚠ ') + esc(r.message) + (r.ok ? '' : '</span>') +
+      (r.ok && !project.quizzes.length ? '<br><span class="warn-text">문제가 아직 없어요. [❓ 퀴즈] 탭에서 문제를 넣어 주세요.</span>' : '') +
+      (r.ok && project.quizzes.length && n > project.quizzes.length ? '<br>문제(' + project.quizzes.length + '개)보다 블록이 많아 문제가 반복돼요.' : '');
+    if (!r.ok) return;
+    pushUndo(); project.map = r.project.map; drawMap(); save();
+  };
+
+  /* ================= 퀴즈 ================= */
+  function renderQuizList() {
+    var box = $('quizList'); box.innerHTML = '';
+    $('quizCount').textContent = '(' + project.quizzes.length + '개)';
+    if (!project.quizzes.length) box.innerHTML = '<p>아직 문제가 없어요. 템플릿을 올리거나 [+ 문제 추가]를 눌러 주세요.</p>';
+    project.quizzes.forEach(function (q, qi) {
+      var card = document.createElement('div'); card.className = 'quiz-card';
+      card.innerHTML = '<b>문제 ' + (qi + 1) + '</b> <button class="btn warn" style="float:right;font-size:12px;padding:3px 8px">삭제</button><label class="f">질문</label>';
+      var qin = document.createElement('input'); qin.type = 'text'; qin.value = q.q; qin.maxLength = 200; qin.placeholder = '예) 5 + 7 = ?';
+      qin.oninput = function () { q.q = qin.value; save(); }; card.appendChild(qin);
+      var lab = document.createElement('label'); lab.className = 'f'; lab.textContent = '보기 (정답에 ● 표시)'; card.appendChild(lab);
+      var grid = document.createElement('div'); grid.className = 'ch';
+      q.choices.forEach(function (c, ci) {
+        var r = document.createElement('input'); r.type = 'radio'; r.name = 'ans' + qi; r.checked = q.answer === ci; r.title = '정답으로 지정';
+        r.onchange = function () { q.answer = ci; save(); };
+        var t = document.createElement('input'); t.type = 'text'; t.value = c; t.maxLength = 60; t.placeholder = '보기 ' + (ci + 1) + (ci > 1 ? ' (비워도 됨)' : '');
+        t.oninput = function () { q.choices[ci] = t.value; save(); };
+        grid.appendChild(r); grid.appendChild(t);
+      });
+      card.appendChild(grid);
+      var lab2 = document.createElement('label'); lab2.className = 'f'; lab2.textContent = '해설 (맞힌 뒤 보여 줌, 선택)'; card.appendChild(lab2);
+      var ex = document.createElement('input'); ex.type = 'text'; ex.value = q.explain || ''; ex.maxLength = 200;
+      ex.oninput = function () { if (ex.value) q.explain = ex.value; else delete q.explain; save(); }; card.appendChild(ex);
+      card.querySelector('button').onclick = function () { if (confirm('문제 ' + (qi + 1) + '을(를) 삭제할까요?')) { project.quizzes.splice(qi, 1); renderQuizList(); save(); } };
+      box.appendChild(card);
+    });
+  }
+  $('btnAddQuiz').onclick = function () { project.quizzes.push({ q: '', choices: ['', '', '', ''], answer: 0 }); renderQuizList(); save(); var cards = document.querySelectorAll('#quizList .quiz-card'); var last = cards[cards.length - 1]; if (last) { var inp = last.querySelector('input[type=text]'); if (inp) inp.focus(); } };
+  $('btnClearQuiz').onclick = function () { if (!project.quizzes.length || !confirm('문제 ' + project.quizzes.length + '개를 모두 지울까요?')) return; project.quizzes = []; renderQuizList(); save(); };
+  $('btnTplXlsx').onclick = function () { download('퀴즈_템플릿.xlsx', D.buildXlsx(D.templateRows()), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
+  $('btnTplCsv').onclick = function () { download('퀴즈_템플릿.csv', D.templateCSV(), 'text/csv;charset=utf-8'); };
+  $('btnQuizXlsx').onclick = function () {
+    if (!project.quizzes.length) { toast('내보낼 문제가 없어요'); return; }
+    download(safe(project.settings.name) + '_문제.xlsx', D.buildXlsx(D.templateRows(project.quizzes)), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  };
+  function applyImported(rows, source) {
+    var res = D.quizzesFromRows(rows), mode = (document.querySelector('input[name=impMode]:checked') || {}).value;
+    var html = '';
+    if (!res.quizzes.length) html = '<span class="warn-text">⚠ 넣을 수 있는 문제가 없어요.</span>';
+    else {
+      if (mode === 'replace') {
+        if (project.quizzes.length && !confirm('기존 문제 ' + project.quizzes.length + '개를 지우고 새 문제 ' + res.quizzes.length + '개로 바꿀까요?')) return;
+        project.quizzes = res.quizzes;
+      } else project.quizzes = project.quizzes.concat(res.quizzes);
+      if (project.quizzes.length > 200) project.quizzes = project.quizzes.slice(0, 200);
+      html = '✅ ' + esc(source) + '에서 문제 <b>' + res.quizzes.length + '개</b>를 ' + (mode === 'replace' ? '바꿔 넣었어요' : '추가했어요') + '. (전체 ' + project.quizzes.length + '개)';
+      save(); renderQuizList();
+      $('autoCount').value = Math.max(1, Math.min(30, project.quizzes.length));
+    }
+    if (res.errors.length) html += '<br>⚠ 건너뛴 줄 ' + res.errors.length + '개:<ul class="err-list">' + res.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+    if (res.quizzes.length) html += '<br>👉 [🗺️ 맵] 탭의 <b>🤖 문제 자동 배치</b>로 퀴즈 블록을 바로 놓을 수 있어요.';
+    $('importMsg').innerHTML = html;
+  }
+  $('quizFile').onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      D.readFile(f.name, rd.result).then(function (rows) { applyImported(rows, f.name); })
+        .catch(function (err) { $('importMsg').innerHTML = '<span class="warn-text">⚠ ' + esc(err.message) + '</span>'; })
+        .then(function () { e.target.value = ''; });
+    };
+    rd.readAsArrayBuffer(f);
+  };
+  $('btnQuizPaste').onclick = function () {
+    var txt = $('quizPaste').value; if (!txt.trim()) { toast('붙여넣은 내용이 없어요'); return; }
+    applyImported(D.parseDelimited(txt), '붙여넣은 내용'); $('quizPaste').value = '';
+  };
+
+  /* ================= 설정 ================= */
+  function fillSettings() {
+    var S = project.settings;
+    $('setName').value = S.name; $('setMode').value = S.mode; $('setSpeed').value = S.speed; $('setJump').value = S.jump; $('setGravity').value = S.gravity;
+    $('setLives').value = S.lives; $('setEnemy').value = S.enemySpeed; $('setAllCoins').checked = S.requireAllCoins; $('setShuffle').checked = S.shuffleQuiz; $('setBg').value = S.bg;
+    showVals();
+  }
+  function showVals() { var S = project.settings; $('vSpeed').textContent = S.speed; $('vJump').textContent = S.jump; $('vGravity').textContent = S.gravity; $('vEnemy').textContent = S.enemySpeed; }
+  function bind(id, key, conv) { ['input', 'change'].forEach(function (ev) { $(id).addEventListener(ev, function () { project.settings[key] = conv($(id)); showVals(); save(); }); }); }
+  bind('setName', 'name', function (el) { return el.value.slice(0, 40); });
+  bind('setMode', 'mode', function (el) { return el.value === 'top' ? 'top' : 'platform'; });
+  bind('setSpeed', 'speed', function (el) { return +el.value; });
+  bind('setJump', 'jump', function (el) { return +el.value; });
+  bind('setGravity', 'gravity', function (el) { return +el.value; });
+  bind('setLives', 'lives', function (el) { return Math.max(1, Math.min(9, +el.value || 3)); });
+  bind('setEnemy', 'enemySpeed', function (el) { return +el.value; });
+  bind('setAllCoins', 'requireAllCoins', function (el) { return el.checked; });
+  bind('setShuffle', 'shuffleQuiz', function (el) { return el.checked; });
+  bind('setBg', 'bg', function (el) { return el.value; });
+
+  /* ================= 테스트 플레이 ================= */
+  function startPlay() { player = R.mount($('playArea'), E.validateProject(JSON.parse(JSON.stringify(project)))); }
+  $('btnRestart').onclick = function () { if (player) player.restart(); };
+
+  /* ================= 클래스 ================= */
+  function getClass() { return classes.filter(function (c) { return c.id === curClassId; })[0] || null; }
+  function renderClasses() {
+    var box = $('classList'); box.innerHTML = '';
+    if (!classes.length) box.innerHTML = '<p style="font-size:14px">아직 클래스가 없어요.<br>아래에 이름을 쓰고 개설하세요.</p>';
+    if (!getClass() && classes.length) curClassId = classes[0].id;
+    classes.forEach(function (c) {
+      var b = document.createElement('button'); b.className = 'item-btn' + (c.id === curClassId ? ' active' : '');
+      b.textContent = '🏫 ' + c.name + ' (' + c.students.length + '명)';
+      b.onclick = function () { curClassId = c.id; renderClasses(); };
+      box.appendChild(b);
+    });
+    renderClassDetail();
+  }
+  $('btnNewClass').onclick = function () {
+    var name = $('newClassName').value.trim(); if (!name) { toast('클래스 이름을 입력하세요'); $('newClassName').focus(); return; }
+    var c = C.newClass(name, classes); classes.push(c); curClassId = c.id; $('newClassName').value = '';
+    saveClasses(); renderClasses(); toast('클래스 개설! 코드: ' + c.code);
+  };
+  function assign(c) {
+    if (!count('P')) { toast('먼저 맵에 시작 위치(🧍)를 놓아 주세요'); return; }
+    if (c.project && !confirm('이 클래스에 배정된 게임 "' + c.project.settings.name + '"을(를) 지금 만든 게임으로 바꿀까요?\n(지금까지의 기록은 남지만, 문제별 정답률은 새 게임 기준으로 다시 집계돼요)')) return;
+    c.project = E.validateProject(JSON.parse(JSON.stringify(project))); c.gameId = C.rid(8); c.assignedAt = new Date().toISOString();
+    saveClasses(); renderClassDetail(); toast('게임을 배정했어요');
+  }
+  function buildStudentFile(c) {
+    var data = { roster: C.roster(c), project: c.project, chars: classChars(c.code) };
+    var json = JSON.stringify(data).replace(/</g, '\\u003c');
+    var code = ['engine', 'runtime', 'classlib', 'studentapp'].map(function (id) { return '<script>' + $(id).textContent + '<\/script>'; }).join('\n');
+    return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(c.name) + ' - ' + esc(c.project.settings.name) + '</title>' +
+      '<style>body{margin:0;padding:10px;background:#1D2B53;color:#FFF1E8;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;text-align:center}h1{font-size:22px;margin:6px}.foot{font-size:13px;opacity:.7}' + $('runtimeStyle').textContent + '</style></head><body>' +
+      '<h1>🕹️ ' + esc(c.project.settings.name) + '</h1><div id="app"></div><p class="foot">방향키/WASD 이동 · 스페이스 점프 · R 다시 시작 · 숫자 1~4로 퀴즈 답하기<br>기록은 이 기기에 저장돼요. 게임이 끝나면 [결과 파일 저장]으로 선생님께 제출하세요.</p>' +
+      code + '<script>(function(){var DATA=' + json + ';var store=StudentApp.localStore(DATA.roster.code);StudentApp.mount(document.getElementById("app"),{roster:DATA.roster,project:DotEngine.validateProject(DATA.project),chars:DATA.chars||null,standalone:true,store:store,onRecord:function(r){return store.add(r);},myRecords:function(no){return store.mine(no);}});})();<\/script></body></html>';
+  }
+  function printCards(c) {
+    var cards = c.students.map(function (s) {
+      return '<div class="card"><div class="t">🕹️ ' + esc(c.name) + '</div><div>클래스 코드 <b>' + esc(c.code) + '</b></div><div class="n">' + s.no + '번 ' + esc(s.name) + '</div><div>비밀번호(PIN) <b class="p">' + esc(s.pin) + '</b></div></div>';
+    }).join('');
+    var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(c.name) + ' 로그인 카드</title><style>body{font-family:"Malgun Gothic",sans-serif;margin:10px}.wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.card{border:2px dashed #333;border-radius:8px;padding:10px;page-break-inside:avoid;line-height:1.7}.t{font-weight:bold}.n{font-size:20px;font-weight:bold}.p{font-family:monospace;font-size:20px;letter-spacing:3px}@media print{button{display:none}}</style></head><body><button onclick="print()">🖨 인쇄하기</button><p>가위로 잘라 학생에게 나눠 주세요. 비밀번호는 다른 친구에게 알려 주지 않아요.</p><div class="wrap">' + cards + '</div></body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.write(html); w.document.close(); }
+    else download(safe(c.name) + '_로그인카드.html', html, 'text/html');
+  }
+  function renderClassDetail() {
+    var box = $('classDetail'), c = getClass();
+    if (!c) { box.innerHTML = '<h2>클래스를 개설해 주세요</h2><p>① 클래스 개설 → ② 학생 추가 → ③ 게임 배정 → ④ 학생 입장(이 기기 또는 학생용 파일) → ⑤ 기록 확인</p>'; return; }
+    var sum = C.summary(c), qs = C.questionStats(c);
+    var h = '';
+    h += '<div class="cls-head"><input type="text" class="in" id="clsName" value="' + esc(c.name) + '" maxlength="40" style="font-size:18px;font-weight:bold;width:200px">' +
+      '<span>클래스 코드 <span class="class-code">' + esc(c.code) + '</span></span></div>';
+    h += '<div>🎮 배정된 게임: ' + (c.project ? '<span class="badge ok">' + esc(c.project.settings.name) + '</span> <small>(' + C.fmt(c.assignedAt) + ', 문제 ' + c.project.quizzes.length + '개)</small>' : '<span class="badge no">없음</span>') + '</div>';
+    h += '<div class="tools"><button class="btn primary" data-act="assign">🎮 지금 만든 게임을 배정</button>' +
+      '<button class="btn blue" data-act="export">📦 학생용 게임 파일 내보내기</button>' +
+      '<button class="btn" data-act="enter">🧒 이 기기에서 학생 입장</button>' +
+      '<button class="btn" data-act="cards">🖨 로그인 카드</button>' +
+      '<button class="btn warn" data-act="delclass">🗑 클래스 삭제</button></div>';
+    h += '<div class="cls-sec"><h3>👥 학생 추가</h3><textarea id="stuText" rows="4" placeholder="한 줄에 한 명씩 (엑셀에서 번호·이름 두 칸을 복사해 붙여넣어도 돼요)\n1 김하나\n2 이두리\n박세찬   ← 번호가 없으면 자동으로 붙어요"></textarea>' +
+      '<button class="btn primary" data-act="addstu">+ 학생 추가</button> <small>개인정보 보호: 실명 대신 별명·이니셜도 괜찮아요. 비밀번호(PIN)는 자동으로 만들어져요.</small><div class="status" id="stuMsg"></div></div>';
+    h += '<div class="cls-sec"><h3>📊 학생별 현황 (' + c.students.length + '명 · 전체 기록 ' + c.records.length + '건)</h3>';
+    if (c.students.length) {
+      h += '<div style="overflow:auto"><table class="tbl"><tr><th>번호</th><th>이름</th><th>PIN</th><th>플레이</th><th>클리어</th><th>최고 점수</th><th>퀴즈 정답률</th><th>마지막 플레이</th><th></th></tr>' +
+        sum.map(function (s) {
+          return '<tr><td>' + s.no + '</td><td>' + esc(s.name) + '</td><td class="pin">' + esc(s.pin) + '</td><td>' + s.plays + '</td><td>' + s.clears + '</td><td>' + s.best + '</td><td>' +
+            (s.rate === null ? '-' : '<span class="bar" style="width:' + Math.round(s.rate / 2) + 'px"></span> ' + s.rate + '% (' + s.correct + '/' + (s.correct + s.wrong) + ')') +
+            '</td><td>' + (C.fmt(s.last) || '-') + '</td><td><button class="btn mini" data-act="repin" data-no="' + s.no + '">PIN 재발급</button><button class="btn warn mini" data-act="delstu" data-no="' + s.no + '">삭제</button></td></tr>';
+        }).join('') + '</table></div>';
+    } else h += '<p>아직 학생이 없어요.</p>';
+    h += '</div>';
+    h += '<div class="cls-sec"><h3>📥 기록 관리</h3><div class="tools">' +
+      '<label class="btn blue">📥 학생 결과 파일 가져오기<input type="file" id="resFiles" accept=".json,application/json" multiple hidden></label>' +
+      '<button class="btn" data-act="csvsum">⬇ 학생별 요약(CSV)</button><button class="btn" data-act="csvall">⬇ 전체 기록(CSV)</button>' +
+      '<button class="btn warn" data-act="clearrec">기록 모두 지우기</button></div><div class="status" id="resMsg"></div>';
+    var recent = c.records.slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; }).slice(0, 15), names = {};
+    c.students.forEach(function (s) { names[s.no] = s.name; });
+    if (recent.length) h += '<h3 style="margin-top:10px">최근 기록</h3><div style="overflow:auto"><table class="tbl"><tr><th>시각</th><th>학생</th><th>결과</th><th>점수</th><th>코인</th><th>정답</th><th>오답</th><th>시간(초)</th></tr>' +
+      recent.map(function (r) { return '<tr><td>' + C.fmt(r.at) + '</td><td>' + r.no + '번 ' + esc(names[r.no] || '') + '</td><td>' + (r.win ? '⭐ 클리어' : '실패') + '</td><td>' + r.score + '</td><td>' + r.coins + '/' + r.totalCoins + '</td><td>' + r.correct + '</td><td>' + r.wrong + '</td><td>' + r.time + '</td></tr>'; }).join('') + '</table></div>';
+    h += '</div>';
+    if (c.project && qs.length) {
+      h += '<div class="cls-sec"><h3>❓ 문제별 정답률 (현재 배정된 게임 기준)</h3><div style="overflow:auto"><table class="tbl"><tr><th>#</th><th>문제</th><th>푼 횟수</th><th>첫 시도 정답률</th><th>전체 정답률</th></tr>' +
+        qs.map(function (q, i) {
+          var f = q.firstTry ? Math.round(q.firstOk / q.firstTry * 100) : null, a = q.tries ? Math.round(q.correct / q.tries * 100) : null;
+          return '<tr><td>' + (i + 1) + '</td><td style="text-align:left">' + esc(q.q) + '</td><td>' + q.tries + '</td><td>' + (f === null ? '-' : '<span class="bar" style="width:' + Math.round(f / 2) + 'px;' + (f < 50 ? 'background:#FF004D' : '') + '"></span> ' + f + '%') + '</td><td>' + (a === null ? '-' : a + '%') + '</td></tr>';
+        }).join('') + '</table></div><small>첫 시도 정답률이 낮은(빨간) 문제는 수업에서 다시 짚어 보세요.</small></div>';
+    }
+    box.innerHTML = h;
+    $('clsName').onchange = function () { c.name = $('clsName').value.trim().slice(0, 40) || c.name; saveClasses(); renderClasses(); };
+    $('resFiles').onchange = function (e) { importResultFiles(c, Array.prototype.slice.call(e.target.files)); e.target.value = ''; };
+    box.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { classAction(c, b.dataset.act, +b.dataset.no); }; });
+  }
+  function importResultFiles(c, files) {
+    var total = { added: 0, duplicate: 0, rejected: 0 }, msgs = [];
+    Promise.all(files.map(function (f) {
+      return new Promise(function (ok) {
+        var rd = new FileReader();
+        rd.onload = function () {
+          try { var r = C.importResults(c, JSON.parse(rd.result)); total.added += r.added; total.duplicate += r.duplicate; total.rejected += r.rejected; if (r.warning) msgs.push(f.name + ': ' + r.warning); }
+          catch (err) { msgs.push(f.name + ': ' + err.message); }
+          ok();
+        };
+        rd.onerror = function () { msgs.push(f.name + ': 읽기 실패'); ok(); };
+        rd.readAsText(f, 'utf-8');
+      });
+    })).then(function () {
+      saveClasses(); renderClassDetail();
+      $('resMsg').innerHTML = '✅ 파일 ' + files.length + '개 처리: 새 기록 <b>' + total.added + '건</b> 추가, 이미 있던 기록 ' + total.duplicate + '건' + (total.rejected ? ', 명단에 없는 학생 기록 ' + total.rejected + '건 제외' : '') +
+        (msgs.length ? '<ul class="err-list">' + msgs.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '');
+    });
+  }
+  function classAction(c, act, no) {
+    if (act === 'assign') assign(c);
+    else if (act === 'export') {
+      if (!c.project) { toast('먼저 [🎮 지금 만든 게임을 배정]을 눌러 주세요'); return; }
+      if (!c.students.length) { toast('먼저 학생을 추가해 주세요'); return; }
+      download(safe(c.name) + '_' + safe(c.project.settings.name) + '_학생용.html', buildStudentFile(c), 'text/html');
+      toast('학생용 파일을 내보냈어요. 학생들에게 나눠 주세요!');
+    }
+    else if (act === 'enter') {
+      if (!c.project) { toast('먼저 게임을 배정해 주세요'); return; }
+      if (!confirm('교사 화면을 닫고 이 기기에서 학생 로그인 화면을 열까요?\n(다시 교사 화면으로 오려면 [처음 화면] → [선생님] → PIN)')) return;
+      try { sessionStorage.removeItem(KEY + '.t'); } catch (e) { }
+      enterStudent(c);
+    }
+    else if (act === 'cards') { if (!c.students.length) { toast('학생이 없어요'); return; } printCards(c); }
+    else if (act === 'delclass') {
+      if (!confirm('"' + c.name + '" 클래스와 학생 ' + c.students.length + '명, 기록 ' + c.records.length + '건을 모두 삭제할까요?\n되돌릴 수 없어요. (먼저 CSV나 전체 백업을 권장해요)')) return;
+      classes = classes.filter(function (x) { return x.id !== c.id; }); curClassId = null; saveClasses(); renderClasses();
+    }
+    else if (act === 'addstu') {
+      var r = C.addStudents(c, $('stuText').value);
+      saveClasses(); renderClasses();
+      $('stuMsg').innerHTML = (r.added.length ? '✅ ' + r.added.length + '명 추가' : '추가된 학생이 없어요') + (r.skipped.length ? '<br><span class="warn-text">건너뜀: ' + esc(r.skipped.join(', ')) + '</span>' : '');
+    }
+    else if (act === 'repin') {
+      var s = c.students.filter(function (x) { return x.no === no; })[0]; if (!s) return;
+      if (!confirm(s.no + '번 ' + s.name + '의 PIN을 새로 만들까요? (이미 나눠 준 학생용 파일도 다시 내보내야 해요)')) return;
+      s.pin = C.newPin(); saveClasses(); renderClassDetail(); toast(s.no + '번 새 PIN: ' + s.pin);
+    }
+    else if (act === 'delstu') {
+      var st = c.students.filter(function (x) { return x.no === no; })[0]; if (!st) return;
+      var n = c.records.filter(function (r) { return r.no === no; }).length;
+      if (!confirm(st.no + '번 ' + st.name + ' 학생과 기록 ' + n + '건을 삭제할까요?')) return;
+      c.students = c.students.filter(function (x) { return x.no !== no; }); c.records = c.records.filter(function (r) { return r.no !== no; });
+      saveClasses(); renderClasses();
+    }
+    else if (act === 'csvsum') download(safe(c.name) + '_학생별요약.csv', C.summaryCSV(c), 'text/csv;charset=utf-8');
+    else if (act === 'csvall') download(safe(c.name) + '_전체기록.csv', C.recordsCSV(c), 'text/csv;charset=utf-8');
+    else if (act === 'clearrec') {
+      if (!c.records.length || !confirm('기록 ' + c.records.length + '건을 모두 지울까요? 되돌릴 수 없어요.')) return;
+      c.records = []; saveClasses(); renderClassDetail();
+    }
+  }
+
+  /* ================= 저장·공유 ================= */
+  function buildStandalone() {
+    var data = JSON.stringify(project).replace(/</g, '\\u003c'), name = esc(project.settings.name);
+    return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + name + '</title>' +
+      '<style>body{margin:0;padding:10px;background:#1D2B53;color:#FFF1E8;font-family:"Malgun Gothic",system-ui,sans-serif;text-align:center}h1{font-size:22px;margin:6px}p{font-size:14px}' + $('runtimeStyle').textContent + '</style></head><body>' +
+      '<h1>🕹️ ' + name + '</h1><div id="stage"></div><p>방향키/WASD 이동 · 스페이스 점프 · R 다시 시작 · 숫자 1~4로 퀴즈 답하기</p><p style="opacity:.6">도트 게임 메이커로 만든 게임</p>' +
+      '<script>' + $('engine').textContent + '<\/script><script>' + $('runtime').textContent + '<\/script><script>DotRuntime.mount(document.getElementById("stage"), DotEngine.validateProject(' + data + '));<\/script></body></html>';
+  }
+  window.__dgm = { buildStandalone: buildStandalone, buildStudentFile: buildStudentFile, getProject: function () { return project; }, getClasses: function () { return classes; } }; // 테스트용
+  $('btnExportHtml').onclick = function () {
+    if (!count('P')) { toast('먼저 맵에 시작 위치를 놓아 주세요'); return; }
+    download(safe(project.settings.name) + '.html', buildStandalone(), 'text/html'); toast('게임 파일을 내보냈어요!');
+  };
+  $('btnExportJson').onclick = function () { download(safe(project.settings.name) + '.dotgame.json', JSON.stringify(project, null, 1), 'application/json'); toast('프로젝트를 저장했어요'); };
+  function readJSONFile(input, cb) {
+    var f = input.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () { try { cb(JSON.parse(rd.result)); } catch (err) { alert('불러오기 실패: ' + err.message); } input.value = ''; };
+    rd.readAsText(f, 'utf-8');
+  }
+  $('fileImport').onchange = function (e) {
+    readJSONFile(e.target, function (o) {
+      if (o && o.type === 'dotgame-backup') { alert('전체 백업 파일이에요. 아래 [♻ 전체 백업 복원]을 이용해 주세요.'); return; }
+      project = E.validateProject(o); undoStack = []; refreshAll(); save(); toast('불러오기 완료: ' + project.settings.name);
+    });
+  };
+  $('btnNew').onclick = function () { if (!confirm('지금 게임을 지우고 새 게임(기본 예제)으로 시작할까요?\n(클래스와 기록은 그대로 남아요)')) return; project = E.defaultProject(); undoStack = []; refreshAll(); save(); };
+  $('btnBackup').onclick = function () {
+    var d = new Date(), stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    download('도트게임메이커_전체백업_' + stamp + '.json', JSON.stringify({ type: 'dotgame-backup', v: 2, savedAt: d.toISOString(), project: project, classes: classes }), 'application/json');
+    toast('전체 백업 파일을 저장했어요 (학생 PIN 포함 — 안전하게 보관하세요)');
+  };
+  $('fileRestore').onchange = function (e) {
+    readJSONFile(e.target, function (o) {
+      if (!o || o.type !== 'dotgame-backup') { alert('전체 백업 파일이 아니에요.'); return; }
+      var nc = C.validateClasses(o.classes);
+      if (!confirm('백업(' + C.fmt(o.savedAt) + ')으로 되돌릴까요?\n게임 1개, 클래스 ' + nc.length + '개가 지금 내용을 대신해요.')) return;
+      project = E.validateProject(o.project); classes = nc; curClassId = null; undoStack = []; save(); saveClasses(); refreshAll(); toast('복원 완료');
+    });
+  };
+
+  function refreshAll() { renderSpriteList(); renderPalette(); drawSpriteEditor(); renderTileList(); drawMap(); fillSettings(); renderQuizList(); renderClasses(); }
+  var teacherSession = false; try { teacherSession = sessionStorage.getItem(KEY + '.t') === '1' && !!localStorage.getItem(TP); } catch (e) { }
+  if (teacherSession) enterTeacher(); else showGate('home');
+  save();
+})();
+</script>
+</body>
+</html>

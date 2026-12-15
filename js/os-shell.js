@@ -24,6 +24,7 @@
     // 수업 플러스 (매직클래스에 없는 학급 기능)
     { id: 'mc', g: '수업 플러스', name: '오늘', fa: 'fa-sun', c: '#22c55e', d: '오늘 시간표·마음 돌봄·할 일 한눈에', url: a => MCU(a.route || 'today') },
     { id: 'board', g: '수업 플러스', name: '성장 대시보드', fa: 'fa-chart-line', c: '#0ea5e9', d: '모든 프로그램의 결과·점수를 학생별로 한눈에', url: a => MCU(a.route || 'board') },
+    { id: 'studio', g: '수업 플러스', name: '캐릭터 스튜디오', fa: 'fa-palette', c: '#ec4899', d: '학생마다 캐릭터 하나 → 모든 프로그램에 같은 모습', url: a => MCU(a.route || 'studio') },
     { id: 'diary', g: '수업 플러스', name: '마음일기', fa: 'fa-heart', c: '#f43f5e', d: '학생 마음 기록·답장·돌봄 알림', url: () => MCU('diary') },
     { id: 'shop', g: '수업 플러스', name: '리워드 상점', fa: 'fa-gift', c: '#f59e0b', d: '매직 점수로 쿠폰 교환', url: () => MCU('shop') },
     { id: 'kiosk', g: '수업 플러스', name: '학생 키오스크', fa: 'fa-tablet-screen-button', c: '#14b8a6', d: '학생 태블릿: 마음일기·과제·퀴즈·글쓰기', tab: 'classroom.html#kiosk' },
@@ -40,12 +41,16 @@
     { id: 'edugame', g: '수업 프로그램', app: 'edugame', name: '에듀 게임 스테이션', fa: 'fa-gamepad', c: '#8b5cf6', d: '게임 15종 + 퀴즈 · 기록 → 매직 점수' },
     { id: 'photo3d', g: '수업 프로그램', app: 'photo3d', name: '사진·자막 3D 스튜디오', fa: 'fa-cube', c: '#06b6d4', d: '사진·글자 → 3D 모델 · 이름표 · 3D 프린터' },
     { id: 'radio', g: '수업 프로그램', app: 'radio', name: '고전 라디오', fa: 'fa-headphones', c: '#ff8a3d', d: '세계 고전 150 듣기 → 대본·글감·퀴즈' },
+    { id: 'cloudquest', g: '수업 프로그램', app: 'cloudquest', name: '구름섬 지식 탐험대', fa: 'fa-cloud-sun', c: '#0ea5e9', d: '3D 섬 탐험 퀴즈 · 번호+PIN 로그인 · 결과 → 대시보드' },
+    { id: 'dotgame', g: '수업 프로그램', app: 'dotgame', name: '도트 게임 메이커', fa: 'fa-ghost', c: '#ef4444', d: '픽셀 게임 만들기 · 클래스 입장 · 기록 → 매직 점수' },
+    { id: 'dreamjob', g: '수업 프로그램', app: 'dreamjob', name: '꿈잡 키우기', fa: 'fa-user-astronaut', c: '#14b8a6', d: '36가지 직업 체험 진로 게임 · 흥미 유형·꿈 직업' },
+    { id: 'persona', g: '수업 프로그램', name: '페르소나 스쿨', fa: 'fa-school', c: '#6366f1', d: '내 PC 서버 · 학생 기기로 AI 페르소나 학급', url: a => MCU(a.route || 'persona') },
     { id: 'geulsup', g: '수업 프로그램', name: '글숲 서버', fa: 'fa-tree', c: '#15803d', d: '학생 기기로 글쓰기 (허브)', url: () => MCU('gs') },
     { id: 'apps', g: '수업 프로그램', name: '모든 프로그램', fa: 'fa-grip', c: '#94a3b8', d: '소리랩·웹 프로그램·내 PC 프로그램', url: () => MCU('apps') }
   ];
   P.forEach(p => { if (p.app) p.url = a => APU(p.app, a); });
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
-  const APP2P = { chroma: 'chroma', compass: 'compass', voicecanvas: 'voicecanvas', moverun: 'moverun', magicclass: 'magic', geulsup: 'geulsup', classos: null, edugame: 'edugame', photo3d: 'photo3d', radio: 'radio' };
+  const APP2P = { chroma: 'chroma', compass: 'compass', voicecanvas: 'voicecanvas', moverun: 'moverun', magicclass: 'magic', geulsup: 'geulsup', classos: null, edugame: 'edugame', photo3d: 'photo3d', radio: 'radio', cloudquest: 'cloudquest', dotgame: 'dotgame', dreamjob: 'dreamjob', persona: 'persona' };
 
   /* 각 프로그램을 CLASS·OS 창으로 */
   P.filter(p => p.url).forEach(p => {
@@ -134,7 +139,7 @@
     tickSoon(4000);
   }
   eng.addEventListener('load', () => tickSoon(100));
-  window.addEventListener('storage', e => { if (e.key && /^(magicclass-plus:v1|magic_|ma\.|cc2022_compass|eduquiz:)/.test(e.key)) tickSoon(500); });
+  window.addEventListener('storage', e => { if (e.key && /^(magicclass-plus:v1|magic_|ma\.|cc2022_compass|eduquiz:|cloudquest\.v1|dotGameMaker\.v1\.classes|dreamjob\.v1)/.test(e.key)) tickSoon(500); });
 
   /** 시간표: 매직클래스+ 시간표(교시 시각 포함)를 CLASS·OS 시간표로 */
   function syncTT(M) {
@@ -169,6 +174,7 @@
     const care = M.Class.careList().length; if (care) b.diary = [care, '살필 학생'];
     const pend = M.Bridge.moverunPending().length; if (pend) b.moverun = [pend, '새 기록'];
     const egp = M.Bridge.edugamePending ? M.Bridge.edugamePending().length : 0; if (egp) b.edugame = [egp, '새 기록'];
+    const mp = M.Bridge.morePending ? M.Bridge.morePending() : {}; Object.entries(mp).forEach(([k, v]) => { if (v) b[k] = [v, '새 기록']; });
     const songs = (st.lib || []).reduce((n, x) => n + (((x.body || {}).songs) || []).filter(s => s.status === 'queued' || s.status === 'running').length, 0); if (songs) b.apps = [songs, '노래 만드는 중'];
     const ms = (st.lib || []).filter(x => x.src === 'magicclass').reduce((n, x) => n + x.body.items.length, 0); if (ms) b.mastery = [ms, '개념'];
     b.lib = [(st.lib || []).length, '자료'];

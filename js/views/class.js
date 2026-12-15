@@ -43,7 +43,7 @@
         const t = today(), d = Class.diaryOf(s.id, t), lv = Class.level(s.id), at = Class.attOf(t, s.id);
         return `<div class="scard ${sel.has(s.id) ? 'sel' : ''} ${at === 'absent' ? 'absent' : ''}" data-id="${s.id}" role="button" tabindex="0" aria-label="${esc(s.name)}">
           <span class="no">${s.no}</span>${d ? `<span class="mood" title="${moodOf(d.mood).t}">${moodOf(d.mood).e}${d.help ? '❗' : ''}</span>` : ''}
-          <div class="av lg">${lv.icon}</div><div class="nm">${esc(s.name)}</div>
+          <div class="av lg cs-av">${MC.Char ? MC.Char.svgOf(s.id, 46) : lv.icon}${MC.Char ? `<i>${lv.icon}</i>` : ''}</div><div class="nm">${esc(s.name)}</div>
           <div class="pt">${Class.earned(s.id)}</div><div class="lv">${lv.name}${at === 'absent' ? ' · 결석' : at === 'late' ? ' · 지각' : ''}</div>
           ${s.role ? `<span class="role">${esc(s.role)}</span>` : ''}</div>`;
       }
@@ -119,7 +119,7 @@
 
       const avg = ds.length ? sum(ds.slice(0, 10).map(d => d.mood)) / Math.min(10, ds.length) : 0;
       root.innerHTML = `<div class="grid g-dash">
-        <section class="card s12"><div class="prof-head"><div class="av lg" style="width:80px;height:80px;font-size:44px">${lv.icon}</div>
+        <section class="card s12"><div class="prof-head"><button class="av lg cs-av" style="width:80px;height:80px;font-size:44px" data-go="studio" title="캐릭터 스튜디오에서 꾸미기">${MC.Char ? MC.Char.svgOf(sid, 62) : lv.icon}${MC.Char ? `<i>${lv.icon}</i>` : ''}</button>
           <div class="grow"><h2>${esc(s.name)}</h2><div class="row" style="margin-top:4px"><span class="pill gold">${lv.name} 단계</span>${s.role ? `<span class="pill gray">${esc(s.role)}</span>` : ''}${ds[0] ? `<span class="pill grape">최근 마음 ${moodOf(ds[0].mood).e} ${moodOf(ds[0].mood).t}</span>` : ''}</div>
           ${lv.next ? `<div class="goal-bar" style="margin-top:10px;max-width:360px;height:10px"><i style="width:${lv.prog * 100}%"></i></div><div class="small muted">다음 단계까지 ${lv.next - lv.pos}점</div>` : ''}</div>
           <div><textarea class="textarea" id="memo" placeholder="학생 메모 (특이사항, 알레르기, 연락처 등)" style="min-height:76px;width:min(320px,80vw)">${esc(s.memo || '')}</textarea></div></div>
@@ -136,6 +136,7 @@
       </div>`;
 
       if (MC.Results) { const g = root.querySelector('.grid'), sec = UI.el(MC.Results.profileSection(sid) || '<i></i>'); if (g && sec && sec.tagName === 'SECTION') { g.children[0].after(sec); const b = sec.querySelector('[data-go]'); if (b) b.onclick = () => MC.go('board'); } }
+      const cav = root.querySelector('.prof-head [data-go="studio"]'); if (cav) cav.onclick = () => MC.Char ? MC.Char.open(sid) : MC.go('studio');
       let mt = 0;
       root.querySelector('#memo').oninput = e => { clearTimeout(mt); mt = setTimeout(() => { s.memo = e.target.value; State.save(true); }, 400); };
       root.querySelector('#c-add').onclick = () => MC.counselDialog({ sid });

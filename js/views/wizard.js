@@ -93,7 +93,7 @@
 
     const finish = () => {
       const st = S();
-      const keep = { timetable: st.timetable, apps: st.apps, shop: st.shop, reasons: st.reasons, settings: st.settings, subjects: st.subjects };
+      const keep = { timetable: st.timetable, apps: st.apps, shop: st.shop, reasons: st.reasons, settings: st.settings, subjects: st.subjects, persona: st.persona && st.persona.url ? { url: st.persona.url } : undefined };
       const lib = d.keepLib ? JSON.parse(JSON.stringify(sampleLib())) : [];
       lib.forEach(x => { delete x.mr; delete x.eg; delete x.uses; delete x.lastUse; if (x.body && x.body.songs) delete x.body.songs; });
       State.reset();
@@ -107,6 +107,7 @@
       n.cls.goal = Object.assign({}, n.cls.goal, { start: Date.now() });
       n.cls.since = Date.now(); // 성장 대시보드·프로그램 기록은 이때부터 셈
       n.moverun = { last: n.cls.since }; n.edugame = { last: n.cls.since };
+      n.dotgame = { last: n.cls.since }; // 구름섬·꿈잡·페르소나 스쿨은 우리 반 학급을 새로 만들어 이어 씀
       n.students = d.roster.map(r => ({ id: uid(), no: r.no, name: r.name, role: '', memo: '', birth: '' }));
       n.lib = lib.map(x => Object.assign(x, { grade: x.grade && d.grade ? d.grade : x.grade }));
       State.save();

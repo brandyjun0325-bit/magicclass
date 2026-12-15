@@ -93,3 +93,38 @@ html.unified[data-prog=magic] .active\:bg-indigo-50:active{--tw-bg-opacity:1;bac
 html.unified[data-prog=magic] .active\:bg-indigo-600:active{--tw-bg-opacity:1;background-color:rgb(var(--b-600)/var(--tw-bg-opacity,1))}
 html.unified[data-prog=magic] .group:hover .group-hover\:bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(var(--b-600)/var(--tw-bg-opacity,1))}
 html.unified[data-prog=magic] .group:hover .group-hover\:text-indigo-600{--tw-text-opacity:1;color:rgb(var(--b-600)/var(--tw-text-opacity,1))}
+
+/* =====================================================================
+   모든 프로그램 공통 (2026-12 통일) — 같은 프로그램처럼 보이게
+   ===================================================================== */
+html.unified{accent-color:var(--brand)}
+html.unified ::selection{background:rgb(var(--brand-rgb)/.24)}
+html.unified :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+html.unified ::-webkit-scrollbar{width:10px;height:10px}
+html.unified ::-webkit-scrollbar-track{background:transparent}
+html.unified ::-webkit-scrollbar-thumb{background:rgb(var(--brand-rgb)/.28);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+html.unified ::-webkit-scrollbar-thumb:hover{background-color:rgb(var(--brand-rgb)/.5)}
+html.unified input,html.unified select,html.unified textarea,html.unified button{font-family:inherit}
+/* 맨 위 브랜드 색 줄 — 모든 프로그램의 같은 표시 */
+.mcu-stripe{position:fixed;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand),rgb(var(--b-300,255 160 140)));z-index:2147483600;pointer-events:none}
+html.unified[data-prog=mc] .mcu-stripe{display:none}
+/* 따로 연 창: 가족 배지 */
+.mcu-fam{position:fixed;left:12px;bottom:12px;z-index:2147483600;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:99px;background:rgb(28 25 23/.86);color:#fff;font:600 12.5px/1 'Pretendard Variable',Pretendard,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgb(0 0 0/.2);backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}
+.mcu-fam:hover{opacity:1}
+.mcu-fam .mcu-logo{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);font-size:12px}
+.mcu-fam b{font-weight:800;color:rgb(var(--b-200,255 200 190))}
+.mcu-fam .mcu-t::after{content:' ·';opacity:.6}
+@media print{.mcu-stripe,.mcu-fam{display:none}}
+
+/* ---------- 새로 함께 들어온 프로그램: 주 색을 브랜드 색으로 ---------- */
+html.unified[data-prog=edugame]{--acc:var(--brand)}
+html.unified[data-prog=photo3d]{--acc:var(--brand);--acc2:rgb(var(--b-300))}
+html.unified[data-prog=radio]{--acc:var(--brand);--acc2:rgb(var(--b-300))}
+html.unified[data-prog=cloudquest]{--p:var(--brand);--p2:rgb(var(--b-400));--r:16px}
+html.unified[data-prog=cloudquest] .btn:not(.primary){background:rgb(var(--b-50))}
+html.unified[data-prog=dreamjob]{--pri:var(--brand);--pri-d:var(--brand-d)}
+/* 도트 게임: 레트로 모양은 그대로, 강조색만 브랜드 색 */
+html.unified[data-prog=dotgame] header{border-bottom-color:var(--brand)}
+html.unified[data-prog=dotgame] .sa-btn{background:var(--brand);color:#fff}
+html.unified[data-prog=dotgame] nav button.active,html.unified[data-prog=dotgame] .tools .btn.active,html.unified[data-prog=dotgame] .item-btn.active{background:var(--brand);color:#fff}
+html.unified[data-prog=dotgame] .item-btn.active,html.unified[data-prog=dotgame] .swatch.active{border-color:var(--brand);outline-color:var(--brand)}

@@ -216,6 +216,9 @@
       add('수업에서 바로', '📱', '학생 키오스크로 풀기', () => assignKiosk(x));
       add('수업에서 바로', '🕹️', '무브런: 몸으로 푸는 퀴즈 (웹캠)', () => MC.openApp('moverun', { lib: x }), 'hot');
       add('수업에서 바로', '🎮', '에듀 게임 스테이션: 게임하며 푸는 퀴즈', () => MC.openApp('edugame', { lib: x }), 'hot');
+      add('수업에서 바로', '☁️', '구름섬 지식 탐험대: 3D 섬 수호자 문제로', () => MC.openApp('cloudquest', { lib: x }));
+      add('수업에서 바로', '👾', '도트 게임 메이커: 우리 반 게임 속 퀴즈로', () => MC.openApp('dotgame', { lib: x }));
+      add('다른 프로그램으로', '🏫', '페르소나 스쿨: 활동 장소 상황 퀴즈로 (내 PC 서버)', () => MC.More ? MC.More.PS.sendQuiz(x) : MC.go('persona'));
       add('수업에서 바로', '🎧', '듣기평가로 읽어 주기', () => voice(x, Lib.Export.voiceScript(x, { answers: false })));
     }
     if (t === 'words') {

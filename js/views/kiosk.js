@@ -15,10 +15,15 @@
         resetIdle();
         if (!sid) {
           const kids = Class.present();
-          k.innerHTML = head('반가워요! 나는 누구인가요?') + `<div class="who">${kids.map(s => `<button data-s="${s.id}" class="${Class.diaryOf(s.id, today()) ? 'done' : ''}">${s.no}. ${esc(s.name)}${Class.diaryOf(s.id, today()) ? ' ✓' : ''}</button>`).join('')}</div><p class="muted small" style="margin-top:16px">✓ 표시는 오늘 마음일기를 쓴 친구예요. 1분 30초 동안 아무것도 안 하면 처음 화면으로 돌아가요.</p>`;
+          k.innerHTML = head('반가워요! 나는 누구인가요?') + `<div class="who">${kids.map(s => `<button data-s="${s.id}" class="${Class.diaryOf(s.id, today()) ? 'done' : ''}">${MC.Char ? MC.Char.svgOf(s.id, 30) : ''}${s.no}. ${esc(s.name)}${Class.diaryOf(s.id, today()) ? ' ✓' : ''}</button>`).join('')}</div><p class="muted small" style="margin-top:16px">✓ 표시는 오늘 마음일기를 쓴 친구예요. 1분 30초 동안 아무것도 안 하면 처음 화면으로 돌아가요.</p>`;
           return;
         }
         const s = Class.byId(sid), lv = Class.level(sid), st = S();
+        if (screen === 'char' && MC.Char) {
+          k.innerHTML = head(`🎨 ${esc(s.name)}, 나만의 캐릭터를 만들어요`, true) + '<div class="card" id="cs"></div>';
+          MC.Char.editor(k.querySelector('#cs'), sid, { kid: true, onSave: () => done('내 캐릭터 완성! 모든 프로그램에서 이 모습으로 만나요') });
+          return;
+        }
         if (screen === 'diary') {
           k.innerHTML = head(`${esc(s.name)}, 오늘 마음은 어때요?`, true) + '<div class="card" id="df"></div>';
           MC.diaryForm(k.querySelector('#df'), sid, isNew => { Confetti.burst(80); done(isNew && +st.settings.diaryPoint ? `마음일기 저장 완료! +${st.settings.diaryPoint}점` : '마음일기 저장 완료!'); });
@@ -51,6 +56,7 @@
             <button class="gbox" data-k="tasks" style="border:0;cursor:pointer;padding:24px;text-align:left;background:var(--blue-soft)"><div style="font-size:40px">📚</div><b style="font-size:20px">과제 체크</b><div class="small muted">스스로 평가해요</div></button>
             ${(st.kq || []).some(q => q.on && MC.Lib.get(q.lib)) ? `<button class="gbox" data-k="quiz" style="border:0;cursor:pointer;padding:24px;text-align:left;background:var(--blue-soft)"><div style="font-size:40px">❓</div><b style="font-size:20px">퀴즈 풀기</b><div class="small muted">${(st.kq || []).filter(q => q.on && MC.Lib.get(q.lib) && !(st.quizRes || []).some(r => r.lib === q.lib && r.sid === sid)).length || '모두 풀었어요 ·'} 새 퀴즈</div></button>` : ''}
             ${(st.wassign || []).some(a => a.on) ? `<button class="gbox" data-k="write" style="border:0;cursor:pointer;padding:24px;text-align:left;background:var(--mint-soft)"><div style="font-size:40px">🌲</div><b style="font-size:20px">글쓰기</b><div class="small muted">${(st.writings || []).some(w => w.sid === sid && w.status === 'returned') ? '고쳐 쓸 글이 있어요' : '오늘의 글감으로 써요'}</div></button>` : ''}
+            ${MC.Char ? `<button class="gbox" data-k="char" style="border:0;cursor:pointer;padding:24px;text-align:left;background:var(--coral-soft)"><div>${MC.Char.svgOf(sid, 48)}</div><b style="font-size:20px">내 캐릭터</b><div class="small muted">꾸미면 모든 프로그램에 나와요</div></button>` : ''}
             <button class="gbox" data-k="shop" style="border:0;cursor:pointer;padding:24px;text-align:left;background:var(--gold-soft)"><div style="font-size:40px">🎁</div><b style="font-size:20px">쿠폰 교환</b><div class="small muted">${myBuys.length ? `내 쿠폰 ${myBuys.map(b => b.icon).join('')}` : '모은 점수로 신청해요'}</div></button>
           </div>
           <button class="btn lg ghost" data-k="next" style="width:100%;margin-top:16px">다 했어요! 다음 친구에게 넘기기 →</button>`;

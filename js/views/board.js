@@ -1,6 +1,7 @@
 /* 성장 대시보드 — 우리 반 학생이 모든 프로그램에서 거둔 결과·점수를 한 화면에
    모으는 곳: 매직 점수(수업 플러스·원본 매직클래스·수업 도구·모둠·웹 프로그램·각 프로그램) · 출결 · 마음일기 · 과제·제출 ·
              글쓰기 숲 · 퀴즈쇼·키오스크 · 무브런 · 에듀 게임 스테이션 · CLASS·OS 평가
+             + 구름섬 지식 탐험대 · 도트 게임 메이커 · 꿈잡 키우기 · 페르소나 스쿨 (fusion2.js의 MC.More)
    - 같은 브라우저에 저장된 기록을 그때그때 바로 읽어 학생별로 묶어요 (따로 '가져오기' 하지 않아도 보임)
    - '우리 반으로 시작'한 뒤(cls.since)의 기록만 셉니다 — 예시 반으로 둘러보며 남은 기록은 빠져요
    - MC.Results: 다른 화면(학생 프로필, CLASS·OS 배지)에서도 같은 계산을 씀 */
@@ -21,9 +22,15 @@
     quiz: { n: '퀴즈쇼·키오스크', ic: '❓', c: '#3b82f6', go: 'lib', d: '자료창고 퀴즈를 키오스크·퀴즈쇼로 푼 점수' },
     moverun: { n: '무브런', ic: '🕹️', c: '#f97316', app: 'moverun', d: '웹캠 게임·나만의 퀴즈 판수와 정답률' },
     edugame: { n: '에듀 게임', ic: '🎮', c: '#8b5cf6', app: 'edugame', d: '게임 점수와 게임 속 퀴즈 정답률' },
+    cloud: { n: '구름섬', ic: '☁️', c: '#0ea5e9', app: 'cloudquest', more: 1, d: '3D 섬 탐험 문제 — 레벨·통과한 섬·정답률 (학생별 누적)' },
+    dot: { n: '도트 게임', ic: '👾', c: '#ef4444', app: 'dotgame', more: 1, d: '우리 반 픽셀 게임 — 판수·클리어·게임 속 퀴즈 정답률' },
+    dream: { n: '꿈잡 키우기', ic: '🧑‍🚀', c: '#14b8a6', app: 'dreamjob', more: 1, d: '36가지 직업 체험 — 체험한 직업·레벨·흥미 유형 (학생별 누적)' },
+    persona: { n: '페르소나 스쿨', ic: '🏫', c: '#6366f1', go: 'persona', more: 1, d: '내 PC 서버 — 덕목 점수·활동·미션·상황 퀴즈 (마지막으로 불러온 결과)' },
     eval: { n: '평가', ic: '📝', c: '#ff6a4a', d: 'CLASS·OS 성적표에 넣은 평가 점수' }
   };
-  const SRC = { manual: '칭찬', tool: '수업 도구', group: '모둠 점수판', class: '학급', diary: '마음일기', task: '과제', app: '웹 프로그램', kiosk: '키오스크', quiz: '퀴즈', writing: '글쓰기', magicclass: '매직클래스', moverun: '무브런', edugame: '에듀 게임', shop: '상점' };
+  /** 함께 쓰기 시작한 프로그램 (기록이 없어도 카드를 보여 줌) */
+  const LINKED = { cloud: () => (S().cloudquest || {}).code, dot: () => (S().dotgame || {}).cls, dream: () => MC.More && MC.More.DJ.rows().length, persona: () => (S().persona || {}).code };
+  const SRC = { manual: '칭찬', tool: '수업 도구', group: '모둠 점수판', class: '학급', diary: '마음일기', task: '과제', app: '웹 프로그램', kiosk: '키오스크', quiz: '퀴즈', writing: '글쓰기', magicclass: '매직클래스', moverun: '무브런', edugame: '에듀 게임', cloudquest: '구름섬', dotgame: '도트 게임', dreamjob: '꿈잡', persona: '페르소나 스쿨', shop: '상점' };
   const ATT = { absent: '결석', late: '지각', early: '조퇴' };
   const TASK = { A: '◎ 매우 잘함', B: '○ 잘함', C: '△ 노력 중', '-': '미완료' };
   const WST = { submitted: '제출', returned: '고쳐 쓰기', done: '완료' };
@@ -52,6 +59,7 @@
     return { s, pts: { plus: 0, minus: 0, n: 0, src: {} }, att: { absent: 0, late: 0, early: 0 }, diary: { n: 0, sum: 0, help: 0 },
       task: { n: 0, done: 0, a: 0, miss: 0 }, sub: { n: 0, done: 0 }, write: { n: 0, done: 0, fb: [] },
       quiz: { n: 0, ok: 0, tot: 0 }, moverun: { n: 0, ok: 0, tot: 0, best: 0 }, edugame: { n: 0, ok: 0, tot: 0, best: 0, stars: 0 },
+      dot: { n: 0, ok: 0, tot: 0, best: 0, win: 0 }, cloud: null, dream: null, persona: null,
       eval: null, last: 0, acts: 0, flags: [] };
   }
   /** 무브런 기록 → 학생 (닉네임) */
@@ -126,6 +134,31 @@
       o.edugame.n++; o.edugame.ok += ok; o.edugame.tot += an.length; o.edugame.best = Math.max(o.edugame.best, +se.total || 0); o.edugame.stars += +se.stars || 0;
       push(o, ts, 'edugame', `'${se.gameTitle || '게임'}' ${(+se.total || 0).toLocaleString()}점${an.length ? ` · 퀴즈 ${ok}/${an.length}` : ''}${se.status === '중단' ? ' (중단)' : ''}`, { ok, tot: an.length }, true);
     });
+    const More = MC.More;
+    // 도트 게임 (판마다 시각이 있어 기간대로 셈)
+    const unDot = []; if (More) More.DG.recs().forEach(x => {
+      if (!x.ts) return; seen(x.ts); if (!inR(x.ts, r)) return;
+      const o = x.s && by.get(x.s.id); if (!o) { unDot.push(x); return; }
+      const ok = +x.r.correct || 0, tot = ok + (+x.r.wrong || 0);
+      o.dot.n++; o.dot.ok += ok; o.dot.tot += tot; o.dot.best = Math.max(o.dot.best, +x.r.score || 0); if (x.r.win) o.dot.win++;
+      push(o, x.ts, 'dot', `'${x.title}' ${x.r.win ? '클리어' : '도전'} · ${(+x.r.score || 0).toLocaleString()}점${tot ? ` · 퀴즈 ${ok}/${tot}` : ''}`, { ok, tot }, true);
+    });
+    // 구름섬 (학생별 누적 기록 — 마지막 활동이 기간 안이면)
+    if (More) More.CQ.rows().forEach(x => {
+      const o = x.s && by.get(x.s.id); if (!o || !x.last) return; seen(x.last); if (!inR(x.last, r)) return;
+      o.cloud = x; push(o, x.last, 'cloud', `Lv.${x.lv} · 섬 ${x.cleared}/${x.total} 통과${x.tot ? ` · 정답 ${x.ok}/${x.tot}` : ''}${x.done ? ' · 완주!' : ''}`, { ok: x.ok, tot: x.tot }, true);
+    });
+    // 꿈잡 키우기 (직업마다 마지막 체험 시각)
+    if (More) More.DJ.rows().forEach(x => {
+      const o = by.get(x.s.id); if (!o) return; let k = 0;
+      Object.entries(x.jobs).forEach(([j, v]) => { if (!v.last) return; seen(v.last); if (!inR(v.last, r)) return; k++; push(o, v.last, 'dream', `직업 체험 '${More.DJ.jobName(j)}' ${'★'.repeat(Math.min(3, v.best || 0))}${'☆'.repeat(Math.max(0, 3 - (v.best || 0)))}`, null, true); });
+      if (k || (x.n && x.last && inR(x.last, r))) o.dream = Object.assign({ k }, x);
+    });
+    // 페르소나 스쿨 (연결 화면에서 마지막으로 불러온 결과)
+    if (More) More.PS.rows().forEach(x => {
+      const o = x.s && by.get(x.s.id); if (!o || !x.active || !x.last) return; seen(x.last); if (!inR(x.last, r)) return;
+      o.persona = x; push(o, x.last, 'persona', `덕목 ${x.vt}점 · 활동 ${x.tasks}개 · 미션 ${x.missions}번${x.tot ? ` · 퀴즈 ${x.ok}/${x.tot}` : ''}`, { ok: x.ok, tot: x.tot }, true);
+    });
     // CLASS·OS 평가 (기간과 상관없이 지금 성적표)
     const O = rd('classos.teacher.v1', null), assess = O && O.mcLinked && Array.isArray(O.assess) ? O.assess : [];
     if (assess.length) by.forEach(o => {
@@ -141,6 +174,7 @@
       if (o.att.absent >= 2) o.flags.push({ lv: 2, t: `결석 ${o.att.absent}일` });
       if (t.tot >= 5 && t.ok / t.tot < 0.6) o.flags.push({ lv: 2, t: `퀴즈·게임 정답률 ${pct(t.ok, t.tot)}%` });
       if (o.diary.help) o.flags.push({ lv: 3, t: '마음일기: 선생님께 이야기하고 싶어요' });
+      if (o.persona && o.persona.concerns) o.flags.push({ lv: 2, t: `페르소나 스쿨 🚩 ${o.persona.concerns}건` });
       if (o.diary.n && o.diary.sum / o.diary.n <= 2) o.flags.push({ lv: 2, t: '마음이 자주 무거워요' });
       if (o.task.miss >= 2) o.flags.push({ lv: 1, t: `과제 미완료 ${o.task.miss}개` });
       if (o.eval && o.eval.n - o.eval.got > 0 && r.p === 'all') o.flags.push({ lv: 1, t: `평가 미입력 ${o.eval.n - o.eval.got}개` });
@@ -148,10 +182,10 @@
       o.flags.sort((a, b) => b.lv - a.lv);
     });
     ev.sort((a, b) => b.ts - a.ts);
-    return { r, days, rows: [...by.values()], ev, unmatched: { moverun: unMr.length, edugame: unEg.length } };
+    return { r, days, rows: [...by.values()], ev, unmatched: { moverun: unMr.length, edugame: unEg.length, dot: unDot.length } };
   }
-  /** 퀴즈·키오스크 + 무브런(퀴즈) + 에듀 게임 퀴즈 정답 합 */
-  function acc(o) { return { ok: o.quiz.ok + o.moverun.ok + o.edugame.ok, tot: o.quiz.tot + o.moverun.tot + o.edugame.tot }; }
+  /** 퀴즈·키오스크 + 무브런(퀴즈) + 에듀 게임·도트 게임·구름섬·페르소나 스쿨 퀴즈 정답 합 */
+  function acc(o) { const p = [o.quiz, o.moverun, o.edugame, o.dot, o.cloud, o.persona].filter(Boolean); return { ok: sum(p.map(x => x.ok || 0)), tot: sum(p.map(x => x.tot || 0)) }; }
 
   /** 프로그램별 요약 */
   function programs(R) {
@@ -164,7 +198,10 @@
       if (o.diary.n) out.diary.who++;
       if (o.task.done || o.sub.done) out.task.who++;
       if (o.write.n) out.write.who++;
-      ['quiz', 'moverun', 'edugame'].forEach(k => { if (o[k].n) { out[k].who++; out[k].ok += o[k].ok; out[k].tot += o[k].tot; } });
+      ['quiz', 'moverun', 'edugame', 'dot'].forEach(k => { if (o[k].n) { out[k].who++; out[k].ok += o[k].ok; out[k].tot += o[k].tot; } });
+      if (o.cloud) { out.cloud.who++; out.cloud.ok += o.cloud.ok; out.cloud.tot += o.cloud.tot; out.cloud.cl = (out.cloud.cl || 0) + o.cloud.cleared; }
+      if (o.dream) { out.dream.who++; out.dream.jobs = (out.dream.jobs || 0) + o.dream.n; }
+      if (o.persona) { out.persona.who++; out.persona.ok += o.persona.ok; out.persona.tot += o.persona.tot; out.persona.vt = (out.persona.vt || 0) + o.persona.vt; }
       if (o.eval && o.eval.got) { out.eval.who++; out.eval.n += o.eval.got; }
     });
     const tn = sum(R.rows.map(o => o.task.n)), td = sum(R.rows.map(o => o.task.done));
@@ -179,7 +216,9 @@
     return out;
   }
   function pending() {
-    return { moverun: MC.Bridge && MC.Bridge.moverunPending ? MC.Bridge.moverunPending().length : 0, edugame: MC.Bridge && MC.Bridge.edugamePending ? MC.Bridge.edugamePending().length : 0 };
+    const M = MC.More, n = f => { try { return M ? f().length : 0; } catch (e) { return 0; } };
+    return { moverun: MC.Bridge && MC.Bridge.moverunPending ? MC.Bridge.moverunPending().length : 0, edugame: MC.Bridge && MC.Bridge.edugamePending ? MC.Bridge.edugamePending().length : 0,
+      cloud: n(() => M.CQ.pending()), dot: n(() => M.DG.pending()), dream: n(() => M.DJ.pending()), persona: n(() => M.PS.pending()) };
   }
 
   /* ======================= 화면 조각 ======================= */
@@ -196,6 +235,11 @@
     ['quiz', '❓ 퀴즈', o => o.quiz.tot ? o.quiz.ok / o.quiz.tot : -1],
     ['moverun', '🕹️ 무브런', o => o.moverun.tot ? o.moverun.ok / o.moverun.tot : o.moverun.n ? 0 : -1],
     ['edugame', '🎮 에듀 게임', o => o.edugame.tot ? o.edugame.ok / o.edugame.tot : o.edugame.n ? 0 : -1],
+    // 함께 쓰는 프로그램: 기록이 있는 학생이 있을 때만 칸을 보여 줌 (4번째 값 true)
+    ['cloud', '☁️ 구름섬', o => o.cloud ? o.cloud.cleared * 1000 + (o.cloud.tot ? o.cloud.ok / o.cloud.tot : 0) : -1, true],
+    ['dot', '👾 도트 게임', o => o.dot.tot ? o.dot.ok / o.dot.tot : o.dot.n ? 0 : -1, true],
+    ['dream', '🧑‍🚀 꿈잡', o => o.dream ? o.dream.n : -1, true],
+    ['persona', '🏫 페르소나', o => o.persona ? o.persona.vt : -1, true],
     ['eval', '📝 평가', o => o.eval && o.eval.avg != null ? o.eval.avg : -1],
     ['last', '최근 활동', o => o.last],
     ['flag', '살펴볼 점', o => o.flags.length ? o.flags[0].lv * 10 + o.flags.length : 0]
@@ -203,13 +247,17 @@
   function cell(k, o) {
     switch (k) {
       case 'no': return `<td class="r">${esc(o.s.no)}</td>`;
-      case 'name': { const lv = Class.level(o.s.id); return `<td><span class="bd-name"><span>${lv.icon}</span><b>${esc(o.s.name)}</b></span></td>`; }
+      case 'name': { const lv = Class.level(o.s.id); return `<td><span class="bd-name">${MC.Char ? MC.Char.svgOf(o.s.id, 26) : ''}<span>${lv.icon}</span><b>${esc(o.s.name)}</b></span></td>`; }
       case 'pts': { const net = o.pts.plus - o.pts.minus; return `<td class="r"><b class="${net < 0 ? 'coral-t' : ''}">${net > 0 ? '+' : ''}${net}</b><small>누적 ${Class.earned(o.s.id)}</small></td>`; }
       case 'att': { const t = []; ['absent', 'late', 'early'].forEach(x => { if (o.att[x]) t.push(`${ATT[x]} ${o.att[x]}`); }); return `<td>${t.length ? `<span class="${o.att.absent ? 'coral-t' : ''}">${t.join(' · ')}</span>` : '<span class="muted">이상 없음</span>'}</td>`; }
       case 'diary': { if (!o.diary.n) return '<td><span class="muted">-</span></td>'; const m = moodOf(Math.round(o.diary.sum / o.diary.n)); return `<td>${m ? m.e : ''} <small>${o.diary.n}번${o.diary.help ? ' ❗' : ''}</small></td>`; }
       case 'task': { const ev = o.task.done + o.task.miss, sub = o.sub.n ? `제출 ${o.sub.done}/${o.sub.n}` : ''; return `<td>${o.task.n ? `${ev ? bar(pct(o.task.done, o.task.n), 'var(--blue)') : '<span class="muted">미평가</span>'}<small>${o.task.done}/${o.task.n}${o.task.a ? ` · ◎${o.task.a}` : ''}${o.task.miss ? ` · 미완료 ${o.task.miss}` : ''}${sub ? ' · ' + sub : ''}</small>` : sub ? `<small>${sub}</small>` : '<span class="muted">-</span>'}</td>`; }
       case 'write': { const f = o.write.fb; return `<td>${o.write.n ? `${f.length ? bar(Math.round(sum(f) / f.length), 'var(--mint)') : ''}<small>${o.write.n}편${o.write.done ? ` · 완료 ${o.write.done}` : ''}</small>` : '<span class="muted">-</span>'}</td>`; }
       case 'quiz': case 'moverun': case 'edugame': return `<td>${accCell(o[k])}</td>`;
+      case 'cloud': { const c = o.cloud; return `<td>${c ? `${c.tot ? bar(pct(c.ok, c.tot)) : ''}<small>Lv.${c.lv} · 섬 ${c.cleared}/${c.total}${c.done ? ' · 완주' : ''}</small>` : '<span class="muted">-</span>'}</td>`; }
+      case 'dot': return `<td>${o.dot.n ? `${o.dot.tot ? bar(pct(o.dot.ok, o.dot.tot)) : ''}<small>${o.dot.n}판 · 클리어 ${o.dot.win}${o.dot.best ? ` · 최고 ${o.dot.best.toLocaleString()}` : ''}</small>` : '<span class="muted">-</span>'}</td>`;
+      case 'dream': { const d = o.dream; return `<td>${d ? `<b>${d.n}</b><small>/36 직업 · Lv.${d.lv}${d.top ? ` · ${d.topE} ${esc(d.top)}` : ''}</small>` : '<span class="muted">-</span>'}</td>`; }
+      case 'persona': { const p = o.persona; return `<td>${p ? `<b>${p.vt}</b><small>덕목 · 활동 ${p.tasks}${p.tot ? ` · 퀴즈 ${pct(p.ok, p.tot)}%` : ''}${p.concerns ? ' · 🚩' + p.concerns : ''}</small>` : '<span class="muted">-</span>'}</td>`; }
       case 'eval': return `<td>${o.eval ? (o.eval.avg != null ? `<b>${o.eval.avg}</b><small>${o.eval.got}/${o.eval.n}개</small>` : `<small class="muted">0/${o.eval.n}개</small>`) : '<span class="muted">-</span>'}</td>`;
       case 'last': return `<td><small>${o.last ? ago(o.last) : '-'}</small></td>`;
       case 'flag': return `<td>${o.flags.slice(0, 2).map(f => `<span class="pill ${f.lv >= 3 ? 'coral' : f.lv === 2 ? 'gold' : 'gray'}">${esc(f.t)}</span>`).join(' ')}${o.flags.length > 2 ? ` <small class="muted">+${o.flags.length - 2}</small>` : ''}</td>`;
@@ -238,7 +286,8 @@
           return;
         }
         const active = R.rows.filter(o => o.acts || o.pts.n).length, A = R.rows.reduce((a, o) => { const t = acc(o); a.ok += t.ok; a.tot += t.tot; return a; }, { ok: 0, tot: 0 });
-        const plays = sum(R.rows.map(o => o.quiz.n + o.moverun.n + o.edugame.n));
+        const plays = sum(R.rows.map(o => o.quiz.n + o.moverun.n + o.edugame.n + o.dot.n));
+        const cols = COLS.filter(c => !c[3] || R.rows.some(o => c[2](o) !== -1));
         const care = R.rows.filter(o => o.flags.some(f => f.lv >= 2));
         const rows = R.rows.slice();
         const col = COLS.find(c => c[0] === sortK) || COLS[0];
@@ -251,34 +300,34 @@
           ${kpi('👥', '참여한 학생', `${active}<small>/${n}명</small>`, '점수·활동 기록이 있는 학생', 'class')}
           ${kpi('⭐', '매직 점수', `${P.points.sum > 0 ? '+' : ''}${P.points.sum}`, `${sum(R.rows.map(o => o.pts.n))}번 · 모든 프로그램 합`, 'class')}
           ${kpi('✅', '출석률', P.att.rate == null ? '-' : `${P.att.rate}<small>%</small>`, `수업일 ${R.days}일 기준`, 'attend')}
-          ${kpi('🎯', '퀴즈·게임 정답률', A.tot ? `${pct(A.ok, A.tot)}<small>%</small>` : '-', `${plays}번 풀이 · 퀴즈쇼·무브런·에듀 게임`, '')}
+          ${kpi('🎯', '퀴즈·게임 정답률', A.tot ? `${pct(A.ok, A.tot)}<small>%</small>` : '-', `${plays}번 풀이 · 모든 퀴즈·게임`, '')}
           ${kpi('🌲', '글쓰기', `${sum(R.rows.map(o => o.write.n))}<small>편</small>`, P.write.avg != null ? `피드백 평균 ${P.write.avg}점` : '제출한 글', 'write')}
           ${kpi('💗', '마음일기', `${sum(R.rows.map(o => o.diary.n))}<small>번</small>`, P.diary.avg != null ? `평균 ${moodOf(Math.round(P.diary.avg)).e} ${moodOf(Math.round(P.diary.avg)).t}` : '학생 키오스크', 'diary')}
         </div>
 
         <section class="card bd-sec"><h2>${icon('apps')}프로그램별 현황 <span class="small muted">누르면 그 프로그램으로 가요</span></h2>
-          <div class="bd-progs">${Object.entries(PROGS).filter(([k]) => k !== 'eval' || P.eval.has).map(([k, g]) => progCard(k, g, P[k], n, pend[k])).join('')}</div>
-          ${R.unmatched.moverun || R.unmatched.edugame ? `<p class="small muted" style="margin:10px 0 0">명단과 이름이 맞지 않는 기록: ${R.unmatched.moverun ? `무브런 ${R.unmatched.moverun}판 ` : ''}${R.unmatched.edugame ? `에듀 게임 ${R.unmatched.edugame}판` : ''} — 게임할 때 학생 이름(또는 로그인)으로 하면 여기에 모여요.</p>` : ''}
+          <div class="bd-progs">${Object.entries(PROGS).filter(([k, g]) => (k !== 'eval' || P.eval.has) && (!g.more || P[k].who || pend[k] || (LINKED[k] && LINKED[k]()))).map(([k, g]) => progCard(k, g, P[k], n, pend[k])).join('')}</div>
+          ${R.unmatched.moverun || R.unmatched.edugame || R.unmatched.dot ? `<p class="small muted" style="margin:10px 0 0">명단과 이름이 맞지 않는 기록: ${R.unmatched.moverun ? `무브런 ${R.unmatched.moverun}판 ` : ''}${R.unmatched.edugame ? `에듀 게임 ${R.unmatched.edugame}판 ` : ''}${R.unmatched.dot ? `도트 게임 ${R.unmatched.dot}판` : ''} — 게임할 때 학생 이름(또는 로그인)으로 하면 여기에 모여요.</p>` : ''}
         </section>
 
         ${care.length ? `<section class="card bd-sec"><h2>${icon('heart')}살펴볼 학생 <span class="pill coral">${care.length}명</span></h2><div class="bd-care">${care.map(o => `<button class="bd-cc" data-sid="${esc(o.s.id)}"><b>${esc(o.s.name)}</b>${o.flags.filter(f => f.lv >= 2).map(f => `<span class="pill ${f.lv >= 3 ? 'coral' : 'gold'}">${esc(f.t)}</span>`).join('')}</button>`).join('')}</div></section>` : ''}
 
         <section class="card bd-sec"><h2>${icon('users')}학생별 성취 <span class="small muted">제목을 누르면 정렬 · 학생을 누르면 프로필</span></h2>
-          <div class="tbl-wrap bd-tbl"><table><thead><tr>${COLS.map(c => `<th data-k="${c[0]}" class="${['no', 'pts'].includes(c[0]) ? 'r' : ''} ${sortK === c[0] ? 'on' : ''}">${c[1]}${sortK === c[0] ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
-          <tbody>${rows.map(o => `<tr data-sid="${esc(o.s.id)}">${COLS.map(c => cell(c[0], o)).join('')}</tr>`).join('')}</tbody></table></div>
+          <div class="tbl-wrap bd-tbl"><table><thead><tr>${cols.map(c => `<th data-k="${c[0]}" class="${['no', 'pts'].includes(c[0]) ? 'r' : ''} ${sortK === c[0] ? 'on' : ''}">${c[1]}${sortK === c[0] ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(o => `<tr data-sid="${esc(o.s.id)}">${cols.map(c => cell(c[0], o)).join('')}</tr>`).join('')}</tbody></table></div>
         </section>
 
         <section class="card bd-sec"><h2>${icon('clock')}최근 기록 <span class="small muted">모든 프로그램</span></h2>
           <div class="chips" id="bd-f"><button class="chip ${fprog ? '' : 'on'}" data-f="">전체 ${R.ev.length}</button>${Object.entries(PROGS).map(([k, g]) => { const c = R.ev.filter(e => e.prog === k).length; return c ? `<button class="chip ${fprog === k ? 'on' : ''}" data-f="${k}">${g.ic} ${g.n} ${c}</button>` : ''; }).join('')}</div>
           <div class="bd-ev">${evs.length ? evs.map(e => `<div class="list-row small" data-sid="${esc(e.sid)}"><span>${PROGS[e.prog].ic}</span><b>${esc(Class.name(e.sid))}</b><span class="grow">${esc(e.text)}</span><span class="muted">${ago(e.ts)}</span></div>`).join('') : '<p class="muted small">이 기간의 기록이 없어요.</p>'}</div>
         </section>
-        <p class="small muted bd-foot">· 같은 브라우저(이 컴퓨터)에 저장된 기록을 모아요. 다른 컴퓨터의 기록은 설정의 백업·복원으로 합쳐 주세요.<br>· 크로마키·3D 스튜디오·고전 라디오·VoiceCanvas처럼 선생님이 화면에 띄우는 프로그램은 학생별 기록이 없어요. 고전 라디오 퀴즈는 에듀 게임·무브런·퀴즈쇼로 풀면 여기에 모여요.<br>· 웹 프로그램(퀴즈 탐험대 등)은 돌아와서 준 활동 점수가 ⭐ 매직 점수에 모여요.</p>`;
+        <p class="small muted bd-foot">· 같은 브라우저(이 컴퓨터)에 저장된 기록을 모아요. 다른 컴퓨터의 기록은 설정의 백업·복원으로 합쳐 주세요.<br>· 크로마키·3D 스튜디오·고전 라디오·VoiceCanvas처럼 선생님이 화면에 띄우는 프로그램은 학생별 기록이 없어요. 고전 라디오 퀴즈는 에듀 게임·무브런·퀴즈쇼로 풀면 여기에 모여요.<br>· 구름섬·꿈잡 키우기는 학생별 누적 기록이라 마지막 활동이 이 기간에 있으면 보여요. 페르소나 스쿨은 [페르소나 스쿨 연결] 화면에서 마지막으로 불러온 결과예요.<br>· 웹 프로그램(퀴즈 탐험대 등)은 돌아와서 준 활동 점수가 ⭐ 매직 점수에 모여요.</p>`;
 
         const wz = root.querySelector('#bd-wiz'); if (wz) wz.onclick = () => MC.startWizard && MC.startWizard();
         root.onclick = async e => {
           const th = e.target.closest('th[data-k]'); if (th) { if (sortK === th.dataset.k) sortD = -sortD; else { sortK = th.dataset.k; sortD = ['no', 'name'].includes(sortK) ? 1 : -1; } return draw(); }
           const f = e.target.closest('[data-f]'); if (f) { fprog = f.dataset.f; return draw(); }
-          const pu = e.target.closest('[data-pull]'); if (pu) { e.stopPropagation(); if (pu.dataset.pull === 'moverun' && MC.MoveRun) MC.MoveRun.pull(window); if (pu.dataset.pull === 'edugame' && MC.Fusion) MC.Fusion.EG.pull(null); return; }
+          const pu = e.target.closest('[data-pull]'); if (pu) { e.stopPropagation(); if (pu.dataset.pull === 'moverun' && MC.MoveRun) MC.MoveRun.pull(window); if (pu.dataset.pull === 'edugame' && MC.Fusion) MC.Fusion.EG.pull(null); const M = MC.More, k = pu.dataset.pull; if (M) { if (k === 'cloud') M.CQ.pull(); if (k === 'dot') M.DG.pull(); if (k === 'dream') M.DJ.pull(); if (k === 'persona') M.PS.pull(); } return; }
           const pg = e.target.closest('[data-prog]'); if (pg) { const g = PROGS[pg.dataset.prog]; if (g.app) return MC.openApp(g.app, {}); if (pg.dataset.prog === 'eval') return openClassOS(); if (g.go) return MC.go(g.go); return; }
           const kg = e.target.closest('[data-kgo]'); if (kg && kg.dataset.kgo) return MC.go(kg.dataset.kgo);
           const r = e.target.closest('[data-sid]'); if (r) return MC.go('student-' + r.dataset.sid);
@@ -287,7 +336,7 @@
       draw();
       // 다른 창·프로그램에서 기록이 바뀌면 바로 다시 그리기
       let tm = 0; const re = () => { clearTimeout(tm); tm = setTimeout(() => { if (!document.querySelector('.modal-back')) draw(); }, 400); };
-      const onSt = e => { if (e.key && /^(magicclass-plus:v1|eduquiz:|ma\.records|classos\.teacher)/.test(e.key)) re(); };
+      const onSt = e => { if (e.key && /^(magicclass-plus:v1|eduquiz:|ma\.records|classos\.teacher|cloudquest\.v1|dotGameMaker\.v1\.classes|dreamjob\.v1)/.test(e.key)) re(); };
       window.addEventListener('storage', onSt);
       const offs = [bus.on('points', re), bus.on('lib', re)];
       return () => { clearTimeout(tm); window.removeEventListener('storage', onSt); offs.forEach(f => typeof f === 'function' && f()); };
@@ -302,8 +351,11 @@
     else if (k === 'task') { main = x.rate == null ? '-' : `완료 ${x.rate}%`; sub = `평가 ${x.n}건`; }
     else if (k === 'write') { main = `${x.n}편`; sub = `${x.who}/${n}명${x.avg != null ? ` · 평균 ${x.avg}점` : ''}`; }
     else if (k === 'eval') { main = x.avg != null ? `평균 ${x.avg}점` : '-'; sub = `${x.who}/${n}명 입력`; }
+    else if (k === 'cloud') { main = x.tot ? `정답률 ${pct(x.ok, x.tot)}%` : `${x.who}명`; sub = `${x.who}/${n}명${x.who ? ` · 평균 섬 ${(x.cl / x.who).toFixed(1)}개 통과` : ' · 아직 기록 없음'}`; }
+    else if (k === 'dream') { main = `직업 ${x.jobs || 0}번 체험`; sub = `${x.who}/${n}명${x.who ? '' : ' · 아직 기록 없음'}`; }
+    else if (k === 'persona') { main = x.who ? `덕목 평균 ${Math.round(x.vt / x.who)}점` : '-'; sub = `${x.who}/${n}명${x.tot ? ` · 정답률 ${pct(x.ok, x.tot)}%` : ''}`; }
     else { main = x.tot ? `정답률 ${pct(x.ok, x.tot)}%` : `${x.n}번`; sub = `${x.who}/${n}명 · ${x.n}번`; }
-    return `<button class="bd-prog" data-prog="${k}" style="--c:${g.c}" title="${esc(g.d)}"><span class="ic">${g.ic}</span><span class="grow"><b>${esc(g.n)}</b><span class="m">${esc(main)}</span><small>${esc(sub)}${x.last ? ` · ${ago(x.last)}` : ''}</small></span>${pend ? `<span class="bd-pend" data-pull="${k}" role="button">새 기록 ${pend}판 → 점수로</span>` : ''}</button>`;
+    return `<button class="bd-prog" data-prog="${k}" style="--c:${g.c}" title="${esc(g.d)}"><span class="ic">${g.ic}</span><span class="grow"><b>${esc(g.n)}</b><span class="m">${esc(main)}</span><small>${esc(sub)}${x.last ? ` · ${ago(x.last)}` : ''}</small></span>${pend ? `<span class="bd-pend" data-pull="${k}" role="button">새 기록 ${pend}${['cloud', 'dream', 'persona'].includes(k) ? '명' : '판'} → 점수로</span>` : ''}</button>`;
   }
   function openClassOS() {
     try { if (window.parent !== window && window.parent.openApp) return window.parent.openApp('grades', {}); } catch (e) { }
@@ -312,10 +364,15 @@
 
   /* ======================= 엑셀 ======================= */
   function exportXlsx(R) {
-    const head = ['번호', '이름', '매직 점수(기간)', '누적 점수', '결석', '지각', '조퇴', '마음일기', '과제 완료', '과제 수', '제출물', '글쓰기(편)', '글쓰기 평균', '퀴즈쇼·키오스크 정답률', '퀴즈 횟수', '무브런 판수', '무브런 정답률', '무브런 최고', '에듀 게임 판수', '에듀 게임 퀴즈 정답률', '에듀 게임 최고', '평가 평균', '최근 활동', '살펴볼 점'];
+    const head = ['번호', '이름', '매직 점수(기간)', '누적 점수', '결석', '지각', '조퇴', '마음일기', '과제 완료', '과제 수', '제출물', '글쓰기(편)', '글쓰기 평균', '퀴즈쇼·키오스크 정답률', '퀴즈 횟수', '무브런 판수', '무브런 정답률', '무브런 최고', '에듀 게임 판수', '에듀 게임 퀴즈 정답률', '에듀 게임 최고', '구름섬 레벨', '구름섬 통과한 섬', '구름섬 정답률', '도트 게임 판수', '도트 게임 클리어', '도트 게임 퀴즈 정답률', '꿈잡 체험한 직업', '꿈잡 레벨', '꿈잡 흥미 1순위', '꿈잡 꿈 직업', '페르소나 덕목 점수', '페르소나 활동', '페르소나 미션', '페르소나 퀴즈 정답률', '페르소나 🚩', '평가 평균', '최근 활동', '살펴볼 점'];
     const rows = R.rows.map(o => [o.s.no, o.s.name, o.pts.plus - o.pts.minus, Class.earned(o.s.id), o.att.absent, o.att.late, o.att.early, o.diary.n, o.task.done, o.task.n, o.sub.n ? `${o.sub.done}/${o.sub.n}` : '',
       o.write.n, o.write.fb.length ? Math.round(sum(o.write.fb) / o.write.fb.length) : '', pct(o.quiz.ok, o.quiz.tot) ?? '', o.quiz.n, o.moverun.n, pct(o.moverun.ok, o.moverun.tot) ?? '', o.moverun.best || '',
-      o.edugame.n, pct(o.edugame.ok, o.edugame.tot) ?? '', o.edugame.best || '', o.eval && o.eval.avg != null ? o.eval.avg : '', o.last ? new Date(o.last).toLocaleString('ko-KR') : '', o.flags.map(f => f.t).join(', ')]);
+      o.edugame.n, pct(o.edugame.ok, o.edugame.tot) ?? '', o.edugame.best || '',
+      o.cloud ? o.cloud.lv : '', o.cloud ? `${o.cloud.cleared}/${o.cloud.total}` : '', o.cloud ? pct(o.cloud.ok, o.cloud.tot) ?? '' : '',
+      o.dot.n, o.dot.n ? o.dot.win : '', pct(o.dot.ok, o.dot.tot) ?? '',
+      o.dream ? o.dream.n : '', o.dream ? o.dream.lv : '', o.dream ? o.dream.top : '', o.dream ? o.dream.dreamNames.join(', ') : '',
+      o.persona ? o.persona.vt : '', o.persona ? o.persona.tasks : '', o.persona ? o.persona.missions : '', o.persona ? pct(o.persona.ok, o.persona.tot) ?? '' : '', o.persona ? o.persona.concerns : '',
+      o.eval && o.eval.avg != null ? o.eval.avg : '', o.last ? new Date(o.last).toLocaleString('ko-KR') : '', o.flags.map(f => f.t).join(', ')]);
     const evRows = [['시각', '학생', '프로그램', '내용']].concat(R.ev.map(e => [new Date(e.ts).toLocaleString('ko-KR'), Class.name(e.sid), PROGS[e.prog].n, e.text]));
     const pname = (PERIODS.find(p => p[0] === R.r.p) || ['', '전체'])[1];
     const fname = `${S().cls.name}_성장대시보드_${pname}_${today()}`.replace(/[\\/:*?"<>|\s]+/g, '_');
@@ -335,10 +392,14 @@
     const srcs = Object.entries(o.pts.src).sort((a, b) => b[1] - a[1]).slice(0, 6);
     return `<section class="card s12 bd-prof"><h2>${icon('chart')}프로그램별 성취 <button class="more" data-go="board">성장 대시보드 →</button></h2>
       <div class="kv bd-kv">
-        <div><b>${t.tot ? pct(t.ok, t.tot) + '%' : '-'}</b><span>퀴즈·게임 정답률 · ${o.quiz.n + o.moverun.n + o.edugame.n}번</span></div>
+        <div><b>${t.tot ? pct(t.ok, t.tot) + '%' : '-'}</b><span>퀴즈·게임 정답률 · ${o.quiz.n + o.moverun.n + o.edugame.n + o.dot.n}번</span></div>
         <div><b>${o.quiz.n ? `${pct(o.quiz.ok, o.quiz.tot)}%` : '-'}</b><span>❓ 퀴즈쇼·키오스크 ${o.quiz.n}번</span></div>
         <div><b>${o.moverun.n ? (o.moverun.tot ? pct(o.moverun.ok, o.moverun.tot) + '%' : o.moverun.n + '판') : '-'}</b><span>🕹️ 무브런 ${o.moverun.n}판${o.moverun.best ? ` · 최고 ${o.moverun.best.toLocaleString()}` : ''}</span></div>
         <div><b>${o.edugame.n ? (o.edugame.tot ? pct(o.edugame.ok, o.edugame.tot) + '%' : o.edugame.n + '판') : '-'}</b><span>🎮 에듀 게임 ${o.edugame.n}판${o.edugame.best ? ` · 최고 ${o.edugame.best.toLocaleString()}` : ''}</span></div>
+        ${o.cloud ? `<div><b>Lv.${o.cloud.lv}</b><span>☁️ 구름섬 섬 ${o.cloud.cleared}/${o.cloud.total}${o.cloud.tot ? ` · 정답률 ${pct(o.cloud.ok, o.cloud.tot)}%` : ''}</span></div>` : ''}
+        ${o.dot.n ? `<div><b>${o.dot.tot ? pct(o.dot.ok, o.dot.tot) + '%' : o.dot.n + '판'}</b><span>👾 도트 게임 ${o.dot.n}판 · 클리어 ${o.dot.win}</span></div>` : ''}
+        ${o.dream ? `<div><b>${o.dream.n}/36</b><span>🧑‍🚀 꿈잡 직업 체험 · Lv.${o.dream.lv}${o.dream.top ? ` · ${esc(o.dream.top)}` : ''}${o.dream.dreamNames.length ? ` · 꿈 ${esc(o.dream.dreamNames.slice(0, 2).join(', '))}` : ''}</span></div>` : ''}
+        ${o.persona ? `<div><b>${o.persona.vt}점</b><span>🏫 페르소나 덕목 · 활동 ${o.persona.tasks}${o.persona.missions ? ` · 미션 ${o.persona.missions}` : ''}</span></div>` : ''}
         <div><b>${o.write.n}편</b><span>🌲 글쓰기${o.write.fb.length ? ` · 평균 ${Math.round(sum(o.write.fb) / o.write.fb.length)}점` : ''}</span></div>
         <div><b>${o.task.n ? `${o.task.done}/${o.task.n}` : '-'}</b><span>📚 과제 완료${o.task.a ? ` · ◎ ${o.task.a}` : ''}</span></div>
         <div><b>${o.eval && o.eval.avg != null ? o.eval.avg : '-'}</b><span>📝 평가 평균${o.eval ? ` · ${o.eval.got}/${o.eval.n}개` : ''}</span></div>

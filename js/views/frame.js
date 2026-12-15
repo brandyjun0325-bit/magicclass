@@ -1,7 +1,8 @@
 /* 모든 프로그램 — 함께 들어 있는 프로그램은 매직클래스 안에서 열고(자료 주고받기), 웹·내 PC 프로그램은 상태 확인 후 실행
    함께 들어 있음: 크로마키 교실무대 PRO · 초등 교육과정 나침반 · CLASS·OS · VoiceCanvas AI
                    (+ fusion.js: 에듀 게임 스테이션 · 사진·자막 3D 스튜디오 · 고전 라디오)
-   내 PC에서 실행: 소리랩(AI 작곡) · 글숲 서버(학생 계정 글쓰기) · VoiceCanvas 내 목소리(GPT-SoVITS) */
+   내 PC에서 실행: 소리랩(AI 작곡) · 글숲 서버(학생 계정 글쓰기) · VoiceCanvas 내 목소리(GPT-SoVITS) · 페르소나 스쿨(fusion2.js)
+   구름섬 지식 탐험대 · 도트 게임 메이커 · 꿈잡 키우기는 fusion2.js에서 INTEG에 더해요 */
 (function () {
   'use strict';
   const { icon, esc, UI, S, State, Class, today, views, Sound } = MC;
