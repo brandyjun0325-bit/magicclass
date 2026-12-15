@@ -114,13 +114,13 @@
       const mr = {}; Object.entries(qs[sid]).forEach(([qid, v]) => { const m = /^mcq(\d+)$/.exec(qid); if (m) mr[m[1]] = { t: v.tries, c: v.correct }; });
       if (J(mr) !== J(x.mr || {})) { x.mr = mr; changed = true; }
     });
-    // 에듀 게임 스테이션: 게임 속 퀴즈 응답 → 자료창고 퀴즈 문항별 정답률
-    if (MC.Fusion && MC.Fusion.EG.stats()) changed = true;
+    // 에듀 게임 스테이션: 게임 속 퀴즈 응답 → 자료창고 퀴즈 문항별 정답률, 우리 반 명단 → 학생 로그인 명단
+    if (MC.Fusion) { if (MC.Fusion.EG.stats()) changed = true; MC.Fusion.EG.syncRoster(); }
     if (changed) State.save(true);
     return changed;
   }
   /** 아직 점수로 옮기지 않은 무브런 기록 */
-  function moverunPending() { const since = ((S().moverun || {}).last) || 0; return rd('ma.records', []).filter(r => r && r.at > since); }
+  function moverunPending() { const since = Math.max(((S().moverun || {}).last) || 0, S().cls.since || 0); return rd('ma.records', []).filter(r => r && r.at > since); }
   /** 아직 점수로 옮기지 않은 에듀 게임 기록 */
   function edugamePending() { return MC.Fusion ? MC.Fusion.EG.pending() : []; }
 

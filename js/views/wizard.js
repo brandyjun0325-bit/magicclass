@@ -105,9 +105,12 @@
       n.cls.name = d.grade && ban ? `${d.grade}학년 ${ban}반` : d.grade ? `${d.grade}학년` : '우리 반';
       if (/^\d{4,8}$/.test(d.pin)) n.cls.pin = d.pin;
       n.cls.goal = Object.assign({}, n.cls.goal, { start: Date.now() });
+      n.cls.since = Date.now(); // 성장 대시보드·프로그램 기록은 이때부터 셈
+      n.moverun = { last: n.cls.since }; n.edugame = { last: n.cls.since };
       n.students = d.roster.map(r => ({ id: uid(), no: r.no, name: r.name, role: '', memo: '', birth: '' }));
       n.lib = lib.map(x => Object.assign(x, { grade: x.grade && d.grade ? d.grade : x.grade }));
       State.save();
+      if (MC.Fusion) MC.Fusion.EG.syncRoster(); // 에듀 게임 학생 로그인 명단도 바로 우리 반으로
       localStorage.setItem(WK, '1');
       Sound.play('tada');
       MC.Class && MC.Class.log && MC.Class.log('app', '우리 반으로 시작');

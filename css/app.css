@@ -740,3 +740,40 @@ body.framed .tb-search{min-width:0}
 .mc-hand-ic{font-size:54px}
 .mc-hand h2{justify-content:center;margin:10px 0 8px}
 .mc-hand p{line-height:1.7;margin:0 0 18px}
+
+/* ---------- 성장 대시보드 (board.js) ---------- */
+.bd-note{background:color-mix(in srgb,var(--gold) 14%,var(--desk));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:14px;line-height:1.6}
+.bd-note .btn{margin:0 4px}
+.bd-kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.bd-k .k span{font-size:16px}
+.bd-k .v{font-size:26px}
+.bd-sec{margin-bottom:16px}
+.bd-progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bd-prog{display:flex;align-items:flex-start;gap:10px;text-align:left;background:var(--desk2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:11px 12px;cursor:pointer;color:inherit;font:inherit;position:relative}
+.bd-prog:hover{border-color:var(--c)}
+.bd-prog .ic{font-size:22px;line-height:1.2}
+.bd-prog b{display:block;font-size:14.5px}
+.bd-prog .m{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.bd-prog small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.bd-pend{position:absolute;right:8px;top:8px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;cursor:pointer}
+.bd-care{display:flex;flex-wrap:wrap;gap:8px}
+.bd-cc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--desk2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;color:inherit;font:inherit}
+.bd-tbl{overflow:auto;max-height:70vh}
+.bd-tbl table{font-size:13.5px}
+.bd-tbl th{position:sticky;top:0;background:var(--desk);z-index:1;cursor:pointer;user-select:none}
+.bd-tbl th.on{color:var(--ink)}
+.bd-tbl td{vertical-align:middle;white-space:nowrap}
+.bd-tbl td small{display:block;font-size:11.5px;color:var(--ink3)}
+.bd-tbl tbody tr{cursor:pointer}
+.bd-tbl tbody tr:hover td{background:var(--desk2)}
+.bd-tbl td .pill{font-size:11.5px;padding:2px 7px}
+.bd-name{display:inline-flex;align-items:center;gap:6px}
+.bd-name>span{font-size:18px}
+.bd-acc{display:inline-block;min-width:64px;border-radius:7px;padding:1px 6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 32%,transparent) var(--p),var(--desk2) var(--p));font-size:12.5px}
+.bd-ev{display:flex;flex-direction:column;gap:2px;max-height:420px;overflow:auto;margin-top:10px}
+.bd-ev .list-row{cursor:pointer}
+.bd-foot{line-height:1.7;margin:4px 2px 24px}
+.bd-kv{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bd-kv b{font-size:20px}
+@media (max-width:1100px){.bd-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.bd-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-kv{grid-template-columns:repeat(2,minmax(0,1fr))}}

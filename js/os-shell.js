@@ -23,6 +23,7 @@
     { id: 'points', g: '매직클래스', mag: 'points', name: '매직 점수', fa: 'fa-star', c: '#eab308', d: '칭찬/노력 · 종합 리포트 · 안내장' },
     // 수업 플러스 (매직클래스에 없는 학급 기능)
     { id: 'mc', g: '수업 플러스', name: '오늘', fa: 'fa-sun', c: '#22c55e', d: '오늘 시간표·마음 돌봄·할 일 한눈에', url: a => MCU(a.route || 'today') },
+    { id: 'board', g: '수업 플러스', name: '성장 대시보드', fa: 'fa-chart-line', c: '#0ea5e9', d: '모든 프로그램의 결과·점수를 학생별로 한눈에', url: a => MCU(a.route || 'board') },
     { id: 'diary', g: '수업 플러스', name: '마음일기', fa: 'fa-heart', c: '#f43f5e', d: '학생 마음 기록·답장·돌봄 알림', url: () => MCU('diary') },
     { id: 'shop', g: '수업 플러스', name: '리워드 상점', fa: 'fa-gift', c: '#f59e0b', d: '매직 점수로 쿠폰 교환', url: () => MCU('shop') },
     { id: 'kiosk', g: '수업 플러스', name: '학생 키오스크', fa: 'fa-tablet-screen-button', c: '#14b8a6', d: '학생 태블릿: 마음일기·과제·퀴즈·글쓰기', tab: 'classroom.html#kiosk' },
@@ -133,7 +134,7 @@
     tickSoon(4000);
   }
   eng.addEventListener('load', () => tickSoon(100));
-  window.addEventListener('storage', e => { if (e.key && /^(magicclass-plus:v1|magic_|ma\.|cc2022_compass)/.test(e.key)) tickSoon(500); });
+  window.addEventListener('storage', e => { if (e.key && /^(magicclass-plus:v1|magic_|ma\.|cc2022_compass|eduquiz:)/.test(e.key)) tickSoon(500); });
 
   /** 시간표: 매직클래스+ 시간표(교시 시각 포함)를 CLASS·OS 시간표로 */
   function syncTT(M) {
@@ -171,6 +172,7 @@
     const songs = (st.lib || []).reduce((n, x) => n + (((x.body || {}).songs) || []).filter(s => s.status === 'queued' || s.status === 'running').length, 0); if (songs) b.apps = [songs, '노래 만드는 중'];
     const ms = (st.lib || []).filter(x => x.src === 'magicclass').reduce((n, x) => n + x.body.items.length, 0); if (ms) b.mastery = [ms, '개념'];
     b.lib = [(st.lib || []).length, '자료'];
+    const cc = M.Results && M.Results.careCount ? M.Results.careCount() : 0; if (cc) b.board = [cc, '살펴볼 학생'];
     return b;
   }
   function paintBar(M) {

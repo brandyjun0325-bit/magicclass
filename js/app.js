@@ -7,6 +7,7 @@
     ['h', '학급 운영'],
     ['today', '오늘', 'today'],
     ['class', '우리 반', 'users'],
+    ['board', '성장 대시보드', 'chart'],
     ['attend', '출석', 'check'],
     ['diary', '마음일기', 'heart'],
     ['tasks', '과제·제출', 'book'],

@@ -49,7 +49,7 @@
     /** 무브런 기록 → 매직 점수, 문제집 문항별 정답률 → 자료창고 퀴즈 */
     pull(w) {
       const st = S(); st.moverun = st.moverun || {}; st.moverun.sets = st.moverun.sets || {};
-      const since = st.moverun.last || 0;
+      const since = Math.max(st.moverun.last || 0, st.cls.since || 0);
       const read = (k, d) => { try { return JSON.parse(w.localStorage.getItem(k) || '') || d; } catch (e) { return d; } };
       const qs = read('ma.qstats', {});
       let nq = 0;

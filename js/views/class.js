@@ -135,6 +135,7 @@
           ${counsel.length ? counsel.map(c => `<div class="diary-entry"><div class="hd"><b>${esc(c.title || '상담')}</b><span class="pill ${c.done ? 'mint' : 'coral'}">${c.done ? '해결' : '진행 중'}</span><span class="muted small">${fmtDate(c.date)}</span></div><p>${esc(c.content)}</p>${c.action ? `<div class="reply">조치: ${esc(c.action)}</div>` : ''}</div>`).join('') : '<p class="muted small">기록이 없어요.</p>'}</section>
       </div>`;
 
+      if (MC.Results) { const g = root.querySelector('.grid'), sec = UI.el(MC.Results.profileSection(sid) || '<i></i>'); if (g && sec && sec.tagName === 'SECTION') { g.children[0].after(sec); const b = sec.querySelector('[data-go]'); if (b) b.onclick = () => MC.go('board'); } }
       let mt = 0;
       root.querySelector('#memo').oninput = e => { clearTimeout(mt); mt = setTimeout(() => { s.memo = e.target.value; State.save(true); }, 400); };
       root.querySelector('#c-add').onclick = () => MC.counselDialog({ sid });

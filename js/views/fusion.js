@@ -93,12 +93,21 @@
       return s.studentId ? MC.MoveRun.match(s.studentName) : null;
     },
     /** 아직 매직 점수로 옮기지 않은 판 */
-    pending() { const since = ((S().edugame || {}).last) || 0; return (rd(EGK, {}).sessions || []).filter(s => s && (s.end || s.ts || 0) > since); },
+    /** 우리 반 명단을 에듀 게임 학생 로그인 명단으로 (바뀐 때만 저장) */
+    syncRoster() {
+      if (!Class.students().length) return false;
+      const d = rd(EGK, null) || { version: 1, teacher: {}, settings: {}, classes: [], quizSets: [], uploads: [], sessions: [], globalActiveSet: null };
+      if (!Array.isArray(d.classes)) d.classes = [];
+      if (!EG.roster(d)) return false;
+      try { localStorage.setItem(EGK, JSON.stringify(d)); } catch (e) { return false; }
+      return true;
+    },
+    pending() { const since = Math.max(((S().edugame || {}).last) || 0, S().cls.since || 0); return (rd(EGK, {}).sessions || []).filter(s => s && (s.end || s.ts || 0) > since); },
     pull(w) {
       const st = S(); st.edugame = st.edugame || {}; st.edugame.sets = st.edugame.sets || {};
       const d = EG.data(w), nq = EG.stats(d);
       if (nq) State.save(true);
-      const since = st.edugame.last || 0;
+      const since = Math.max(st.edugame.last || 0, st.cls.since || 0);
       const recs = (d.sessions || []).filter(s => s && (s.end || s.ts || 0) > since).map(r => ({ r, s: EG.match(r) }));
       if (!recs.length) { UI.toast(nq ? `퀴즈 ${nq}개의 문항별 정답률을 자료창고에 반영했어요` : '새로 가져올 기록이 없어요'); return; }
       const qn = r => (r.answers || []).length, qok = r => (r.answers || []).filter(a => a.ok).length;
