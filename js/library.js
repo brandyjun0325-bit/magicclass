@@ -167,7 +167,8 @@
     q: /^(문제|질문|문항|question|q|퀴즈|발문)/i,
     a: /^(정답|답|answer|a|correct|정답번호|답안)/i,
     ch: /^(보기|선지|선택|choice|option|답지|오답|①|②|③|④|[1-6]번|[가-라]\)?)\s*\d*$/i,
-    ex: /^(해설|풀이|explanation|설명|힌트)/i,
+    ex: /^(해설|풀이|explanation|설명)/i,
+    hint: /^(힌트|hint|도움말)/i, kind: /^(유형|문제유형|종류|type|형식)$/i,
     t: /^(낱말|단어|용어|어휘|개념|word|term|영어|한자|표현)/i,
     d: /^(뜻|의미|설명|정의|meaning|definition|한국어|해석)/i,
     g: /^(학년|grade)/i, sem: /^(학기|semester)/i, subj: /^(교과|과목|subject)/i, unit: /^(단원|주제|unit)/i, les: /^(차시|lesson|시간)/i, scene: /^(장면|배경|scene|활동)/i,
@@ -179,7 +180,7 @@
       const k = String(h).replace(/\s/g, '');
       if (!k) return;
       if (H.ch.test(k) && !H.a.test(k)) m.ch.push(i);
-      else for (const key of ['q', 'a', 'ex', 't', 'd', 'g', 'sem', 'subj', 'unit', 'les', 'scene', 'no', 'name']) if (m[key] == null && H[key].test(k)) { m[key] = i; break; }
+      else for (const key of ['q', 'a', 'ex', 'hint', 'kind', 't', 'd', 'g', 'sem', 'subj', 'unit', 'les', 'scene', 'no', 'name']) if (m[key] == null && H[key].test(k)) { m[key] = i; break; }
     });
     return m;
   }
@@ -232,8 +233,14 @@
       return {
         items: body.map(r => {
           const ch = (map.ch || []).map(i => r[i]).filter(Boolean);
-          const n = normAns(get(r, map.a), ch);
-          return { q: get(r, map.q), kind: n.kind, ch: n.kind === 'mc' ? ch : [], a: n.a, ex: get(r, map.ex) };
+          // 통합 문제 템플릿의 '유형' 열: 객관식 · OX · 단답 (없으면 정답 모양으로 알아냄)
+          const kd = String(get(r, map.kind)).replace(/\s/g, '').toUpperCase();
+          let n = normAns(get(r, map.a), /^(OX|○X|단답|주관|단답형|주관식|SHORT)/.test(kd) ? [] : ch);
+          if (/^(OX|○X)/.test(kd) && n.kind !== 'ox') { const a = String(get(r, map.a)).trim(); n = { kind: 'ox', a: /^(x|×|틀|거짓|false|2)/i.test(a) ? 'X' : 'O' }; }
+          if (/^(단답|주관|SHORT)/.test(kd)) n = { kind: 'short', a: String(get(r, map.a)).trim() };
+          const it = { q: get(r, map.q), kind: n.kind, ch: n.kind === 'mc' ? ch : [], a: n.a, ex: get(r, map.ex) };
+          if (map.hint != null && get(r, map.hint)) it.hint = get(r, map.hint);
+          return it;
         }).filter(x => x.q)
       };
     }

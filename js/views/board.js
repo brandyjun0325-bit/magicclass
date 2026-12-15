@@ -266,13 +266,14 @@
   }
 
   /* ======================= 성장 대시보드 화면 ======================= */
-  let period = 'all', sortK = 'no', sortD = 1, fprog = '';
+  let period = 'all', sortK = 'no', sortD = 1, fprog = '', qsel = '';
   views.board = {
     title: '성장 대시보드',
     sub: () => `${S().cls.name} · 모든 프로그램의 결과와 점수를 학생별로${S().cls.since ? ` · ${fmtDate(MC.ymd(S().cls.since))} 우리 반 시작 이후` : ''}`,
     nav: 'board',
     render(root, param, actions) {
       if (PERIODS.some(x => x[0] === param)) period = param;
+      const qparam = /^q~/.test(param || '') ? param.slice(2) : ''; if (qparam) qsel = qparam;
       actions.innerHTML = '';
       actions.appendChild(UI.seg(PERIODS.map(([value, label]) => ({ value, label })), period, v => { period = v; draw(); }));
       const ex = UI.el(`<button class="btn sm ghost">${icon('download')}엑셀로</button>`); ex.onclick = () => exportXlsx(collect(period)); actions.appendChild(ex);
@@ -317,6 +318,8 @@
           <tbody>${rows.map(o => `<tr data-sid="${esc(o.s.id)}">${cols.map(c => cell(c[0], o)).join('')}</tr>`).join('')}</tbody></table></div>
         </section>
 
+        ${qSection()}
+
         <section class="card bd-sec"><h2>${icon('clock')}최근 기록 <span class="small muted">모든 프로그램</span></h2>
           <div class="chips" id="bd-f"><button class="chip ${fprog ? '' : 'on'}" data-f="">전체 ${R.ev.length}</button>${Object.entries(PROGS).map(([k, g]) => { const c = R.ev.filter(e => e.prog === k).length; return c ? `<button class="chip ${fprog === k ? 'on' : ''}" data-f="${k}">${g.ic} ${g.n} ${c}</button>` : ''; }).join('')}</div>
           <div class="bd-ev">${evs.length ? evs.map(e => `<div class="list-row small" data-sid="${esc(e.sid)}"><span>${PROGS[e.prog].ic}</span><b>${esc(Class.name(e.sid))}</b><span class="grow">${esc(e.text)}</span><span class="muted">${ago(e.ts)}</span></div>`).join('') : '<p class="muted small">이 기간의 기록이 없어요.</p>'}</div>
@@ -324,9 +327,14 @@
         <p class="small muted bd-foot">· 같은 브라우저(이 컴퓨터)에 저장된 기록을 모아요. 다른 컴퓨터의 기록은 설정의 백업·복원으로 합쳐 주세요.<br>· 크로마키·3D 스튜디오·고전 라디오·VoiceCanvas처럼 선생님이 화면에 띄우는 프로그램은 학생별 기록이 없어요. 고전 라디오 퀴즈는 에듀 게임·무브런·퀴즈쇼로 풀면 여기에 모여요.<br>· 구름섬·꿈잡 키우기는 학생별 누적 기록이라 마지막 활동이 이 기간에 있으면 보여요. 페르소나 스쿨은 [페르소나 스쿨 연결] 화면에서 마지막으로 불러온 결과예요.<br>· 웹 프로그램(퀴즈 탐험대 등)은 돌아와서 준 활동 점수가 ⭐ 매직 점수에 모여요.</p>`;
 
         const wz = root.querySelector('#bd-wiz'); if (wz) wz.onclick = () => MC.startWizard && MC.startWizard();
+        if (qparam) { const q = root.querySelector('#bd-q'); if (q) setTimeout(() => q.scrollIntoView({ block: 'start' }), 50); }
         root.onclick = async e => {
           const th = e.target.closest('th[data-k]'); if (th) { if (sortK === th.dataset.k) sortD = -sortD; else { sortK = th.dataset.k; sortD = ['no', 'name'].includes(sortK) ? 1 : -1; } return draw(); }
           const f = e.target.closest('[data-f]'); if (f) { fprog = f.dataset.f; return draw(); }
+          const qq = e.target.closest('[data-q]'); if (qq) { qsel = qq.dataset.q; return draw(); }
+          if (e.target.closest('[data-qtpl]')) return MC.QBank && MC.QBank.template();
+          const qd = e.target.closest('[data-qdeploy]'); if (qd) return MC.QBank && MC.QBank.deploy(MC.Lib.get(qd.dataset.qdeploy));
+          const qo = e.target.closest('[data-qopen]'); if (qo) return MC.go('lib-' + qo.dataset.qopen);
           const pu = e.target.closest('[data-pull]'); if (pu) { e.stopPropagation(); if (pu.dataset.pull === 'moverun' && MC.MoveRun) MC.MoveRun.pull(window); if (pu.dataset.pull === 'edugame' && MC.Fusion) MC.Fusion.EG.pull(null); const M = MC.More, k = pu.dataset.pull; if (M) { if (k === 'cloud') M.CQ.pull(); if (k === 'dot') M.DG.pull(); if (k === 'dream') M.DJ.pull(); if (k === 'persona') M.PS.pull(); } return; }
           const pg = e.target.closest('[data-prog]'); if (pg) { const g = PROGS[pg.dataset.prog]; if (g.app) return MC.openApp(g.app, {}); if (pg.dataset.prog === 'eval') return openClassOS(); if (g.go) return MC.go(g.go); return; }
           const kg = e.target.closest('[data-kgo]'); if (kg && kg.dataset.kgo) return MC.go(kg.dataset.kgo);
@@ -342,6 +350,19 @@
       return () => { clearTimeout(tm); window.removeEventListener('storage', onSt); offs.forEach(f => typeof f === 'function' && f()); };
     }
   };
+  /** 문제별 결과 (통합 문제: 같은 문제를 어느 프로그램에서 풀든 한곳에) */
+  function qSection() {
+    const QB = MC.QBank; if (!QB) return '';
+    const ql = QB.quizzes(), sel = qsel && MC.Lib.get(qsel);
+    const cur = sel ? (ql.find(o => o.x.id === sel.id) || { x: sel, R: QB.results(sel) }) : ql[0];
+    const head = `<h2>${icon('flag')}문제별 결과 <span class="small muted">같은 문제를 어느 프로그램에서 풀든 한곳에</span><button class="more" data-qtpl>통합 문제 템플릿 ↓</button></h2>`;
+    if (!cur) return `<section class="card bd-sec" id="bd-q">${head}<div class="local-how"><b>문제 하나로 모든 프로그램에서</b><ol><li>[통합 문제 템플릿]을 내려받아 문제를 채워요 (객관식·OX·단답).</li><li>[자료 만들기]에 올리면 자료창고 퀴즈가 돼요.</li><li>퀴즈 화면의 <b>🚀 모든 프로그램에 출제</b> → 키오스크·무브런·에듀 게임·구름섬·도트 게임·페르소나 스쿨에 같은 문제가 들어가요.</li><li>학생이 어디서 풀든 문항별·학생별 결과가 여기에 모여요.</li></ol></div></section>`;
+    const others = ql.filter(o => o.x.id !== cur.x.id).slice(0, 7);
+    return `<section class="card bd-sec" id="bd-q">${head}
+      <div class="chips" style="margin-bottom:8px"><button class="chip on" data-q="${esc(cur.x.id)}">📝 ${esc(cur.x.title)}</button>${others.map(o => `<button class="chip" data-q="${esc(o.x.id)}">${esc(o.x.title)} <small class="muted">${o.R.tot.t ? Math.round(o.R.tot.c / o.R.tot.t * 100) + '%' : o.R.students.length + '명'}</small></button>`).join('')}</div>
+      ${QB.panel(cur.R)}
+      <div class="row" style="gap:8px;margin-top:10px;justify-content:flex-end"><button class="btn sm ghost" data-qopen="${esc(cur.x.id)}">${icon('note')}자료 열기</button><button class="btn sm mint" data-qdeploy="${esc(cur.x.id)}">🚀 모든 프로그램에 출제</button></div></section>`;
+  }
   function kpi(ic, k, v, d, go) { return `<button class="stat bd-k" data-kgo="${go || ''}"><div class="k"><span>${ic}</span>${esc(k)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></button>`; }
   function progCard(k, g, x, n, pend) {
     let main = '', sub = '';
@@ -381,6 +402,11 @@
     const a = XLSX.utils.aoa_to_sheet([head].concat(rows)); a['!cols'] = head.map((h, i) => ({ wch: i === 1 ? 10 : i === head.length - 1 ? 40 : 12 }));
     const b = XLSX.utils.aoa_to_sheet(evRows); b['!cols'] = [{ wch: 20 }, { wch: 10 }, { wch: 14 }, { wch: 60 }];
     XLSX.utils.book_append_sheet(wb, a, '학생별 요약'); XLSX.utils.book_append_sheet(wb, b, '활동 기록');
+    if (MC.QBank) {
+      const P = MC.QBank.PROGS, keys = Object.keys(P), rowsQ = [['퀴즈', '번호', '문제', '유형', '전체 정답률(%)', '풀이 수'].concat(keys.map(k => P[k][1] + ' 정답률(%)'))];
+      MC.QBank.quizzes().forEach(({ x, R }) => R.qs.forEach(q => rowsQ.push([x.title, q.i + 1, q.q, q.kind === 'mc' ? '객관식' : q.kind === 'ox' ? 'OX' : '단답', pct(q.c, q.t) ?? '', q.t].concat(keys.map(k => q.by[k] && q.by[k].t ? pct(q.by[k].c, q.by[k].t) : '')))));
+      if (rowsQ.length > 1) { const c = XLSX.utils.aoa_to_sheet(rowsQ); c['!cols'] = [{ wch: 20 }, { wch: 6 }, { wch: 48 }].concat(rowsQ[0].slice(3).map(() => ({ wch: 12 }))); XLSX.utils.book_append_sheet(wb, c, '문제별 결과'); }
+    }
     UI.download(fname + '.xlsx', new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     UI.toast('엑셀 파일로 내려받았어요');
   }

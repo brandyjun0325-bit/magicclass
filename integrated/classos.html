@@ -146,6 +146,7 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script src="../js/unify.js" data-prog="classos"></script>
+<script src="../js/mc-char.js"></script>
 </head>
 <body class="min-h-screen">
 
@@ -295,6 +296,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+/* 매직클래스 캐릭터 스튜디오의 캐릭터 (같은 브라우저) */
+const chv = (s, n) => (window.MCChar && s ? MCChar.svgFor({ id: s.id, no: s.no, name: s.name }, n) : '');
 const pad = n => String(n).padStart(2, '0');
 const uid = () => Math.random().toString(36).slice(2, 9);
 const fmtN = n => Number(n || 0).toLocaleString('ko-KR');
@@ -1121,7 +1124,7 @@ APPS.students = {
       const recs = Object.entries(S.att).map(([k, v]) => [k, v[s.id]]).filter(([, v]) => v && v.st !== '출석').sort((x, y) => y[0].localeCompare(x[0]));
       const cs = S.counsel.filter(c => c.sid === s.id), sc = S.scores[s.id] || {};
       detail = `<div class="p-5 space-y-4">
-        <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full ac-bg grid place-items-center text-lg font-bold">${esc(s.name[0])}</span><div class="flex-1"><p class="text-lg font-semibold">${s.no}번 ${esc(s.name)}</p><p class="text-[12px] muted">보호자 연락처 <span class="mono">${esc(s.parent)}</span></p></div>
+        <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full ${chv(s, 40) ? 'bg-white' : 'ac-bg'} grid place-items-center text-lg font-bold overflow-hidden">${chv(s, 40) || esc(s.name[0])}</span><div class="flex-1"><p class="text-lg font-semibold">${s.no}번 ${esc(s.name)}</p><p class="text-[12px] muted">보호자 연락처 <span class="mono">${esc(s.parent)}</span></p></div>
           <div class="flex flex-wrap gap-2 justify-end"><button class="btn" data-act="counsel"><i class="fa-regular fa-comments"></i>상담 기록</button><button class="btn" data-act="setuk"><i class="fa-solid fa-wand-magic-sparkles ac"></i>세특 초안</button><button class="btn" data-act="behav"><i class="fa-solid fa-wand-magic-sparkles ac"></i>종합의견 초안</button></div></div>
         <div class="grid grid-cols-3 gap-3">${statCard('결석·지각·조퇴', recs.length + '회')}${statCard('국어 환산점수', totalOf(s.id))}${statCard('상담', cs.length + '건')}</div>
         <label class="block"><span class="text-[12px] muted">태그 (쉼표로 구분)</span><input class="inp mt-1" data-f="tags" value="${esc(s.tags.join(', '))}" placeholder="예: 학급 회장, 건강, 진로상담"/></label>
@@ -1171,7 +1174,7 @@ APPS.grades = {
       </div>
       <div class="card overflow-auto max-h-[calc(100%-120px)]"><table class="w-full text-[12.5px] min-w-[640px]">
         <thead class="text-[11px] muted sticky top-0 bg-[#141313] z-10"><tr><th class="px-3 py-2 text-left font-normal">번호</th><th class="text-left font-normal">이름</th>${S.assess.map(x => `<th class="font-normal px-1"><input class="bg-transparent text-center w-24 outline-none focus:text-white" data-an="${x.id}" value="${esc(x.name)}"/><br><span class="dim">반영 <input class="bg-transparent w-8 text-center outline-none mono focus:text-white" data-aw="${x.id}" value="${x.w}"/>%</span></th>`).join('')}<th class="font-normal px-2">환산</th></tr></thead>
-        <tbody>${list.map(s => `<tr class="border-t border-white/5 hover:bg-white/[.02]"><td class="px-3 py-1 mono muted">${s.no}</td><td class="whitespace-nowrap pr-2">${esc(s.name)}</td>${S.assess.map(x => { const v = S.scores[s.id][x.id]; return `<td class="px-1 text-center"><input data-sid="${s.id}" data-aid="${x.id}" value="${v ?? ''}" placeholder="${x.id === 'a4' ? '-' : '미제출'}" inputmode="numeric" class="w-16 text-center mono rounded-md py-1 bg-transparent border border-transparent hover:border-white/10 focus:border-[rgb(var(--ac))] outline-none ${v == null && x.id !== 'a4' ? 'placeholder:text-rose-400/70' : 'placeholder:text-stone-700'}"/></td>`; }).join('')}<td class="text-center mono font-semibold ac">${totalOf(s.id)}</td></tr>`).join('')}</tbody>
+        <tbody>${list.map(s => `<tr class="border-t border-white/5 hover:bg-white/[.02]"><td class="px-3 py-1 mono muted">${s.no}</td><td class="whitespace-nowrap pr-2">${chv(s, 18) ? `<span class="inline-block align-middle mr-1">${chv(s, 18)}</span>` : ''}${esc(s.name)}</td>${S.assess.map(x => { const v = S.scores[s.id][x.id]; return `<td class="px-1 text-center"><input data-sid="${s.id}" data-aid="${x.id}" value="${v ?? ''}" placeholder="${x.id === 'a4' ? '-' : '미제출'}" inputmode="numeric" class="w-16 text-center mono rounded-md py-1 bg-transparent border border-transparent hover:border-white/10 focus:border-[rgb(var(--ac))] outline-none ${v == null && x.id !== 'a4' ? 'placeholder:text-rose-400/70' : 'placeholder:text-stone-700'}"/></td>`; }).join('')}<td class="text-center mono font-semibold ac">${totalOf(s.id)}</td></tr>`).join('')}</tbody>
         <tfoot class="text-[12px]"><tr class="border-t border-white/10"><td colspan="2" class="px-3 py-2 muted">평균</td>${S.assess.map(x => `<td class="text-center mono">${avg(x.id)}</td>`).join('')}<td class="text-center mono">${(S.students.reduce((p, s) => p + totalOf(s.id), 0) / S.students.length).toFixed(1)}</td></tr></tfoot>
       </table></div>
       <p class="text-[11px] dim">점수 칸을 수정하면 자동 저장되고 환산점수(반영 비율 적용)가 다시 계산됩니다. 비워두면 미제출로 표시됩니다.</p></div>`;
@@ -1240,7 +1243,7 @@ APPS.seats = {
     b.innerHTML = `<div class="p-5 space-y-4">
       <div class="flex flex-wrap gap-2 items-center"><button class="btn btn-ac" data-act="shuffle"><i class="fa-solid fa-shuffle"></i>랜덤 배치</button><button class="btn" data-act="order"><i class="fa-solid fa-arrow-down-1-9"></i>번호순</button><button class="btn" data-act="copy"><i class="fa-regular fa-copy"></i>텍스트 복사</button><span class="text-[12px] muted ml-auto">${w.pick != null ? '<span class="ac">바꿀 자리를 하나 더 선택하세요</span>' : '두 자리를 차례로 클릭하면 서로 바뀝니다'}</span></div>
       <div class="mx-auto w-48 text-center text-[12px] py-1.5 rounded-lg bg-white/5 border border-white/10 muted">교 탁</div>
-      <div class="grid grid-cols-6 gap-2 max-w-[680px] mx-auto">${S.seats.map((id, i) => { const s = id ? stu(id) : null; return `<button data-i="${i}" class="h-16 rounded-xl border text-[13px] transition ${i % 2 === 1 ? 'mr-2' : ''} ${w.pick === i ? 'border-[rgb(var(--ac))] ac-soft scale-105' : s ? 'border-white/10 bg-white/[.04] hover:border-white/30' : 'border-dashed border-white/10 dim hover:border-white/30'}">${s ? `<span class="block mono text-[10px] dim">${s.no}</span>${esc(s.name)}${s.tags.includes('건강') ? ' <i class="fa-solid fa-notes-medical text-rose-300 text-[9px]"></i>' : ''}` : '빈자리'}</button>`; }).join('')}</div>
+      <div class="grid grid-cols-6 gap-2 max-w-[680px] mx-auto">${S.seats.map((id, i) => { const s = id ? stu(id) : null; return `<button data-i="${i}" class="h-16 rounded-xl border text-[13px] transition ${i % 2 === 1 ? 'mr-2' : ''} ${w.pick === i ? 'border-[rgb(var(--ac))] ac-soft scale-105' : s ? 'border-white/10 bg-white/[.04] hover:border-white/30' : 'border-dashed border-white/10 dim hover:border-white/30'}">${s ? `<span class="block mono text-[10px] dim">${s.no}</span>${chv(s, 20) ? `<span class="inline-block align-middle mr-1">${chv(s, 20)}</span>` : ''}${esc(s.name)}${s.tags.includes('건강') ? ' <i class="fa-solid fa-notes-medical text-rose-300 text-[9px]"></i>' : ''}` : '빈자리'}</button>`; }).join('')}</div>
       <p class="text-[11px] dim text-center">2인 1짝 배치 · 건강 특이사항 학생은 아이콘으로 표시됩니다.</p></div>`;
     b.onclick = e => {
       const t = e.target.closest('[data-i],[data-act]'); if (!t) return;

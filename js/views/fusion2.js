@@ -33,12 +33,17 @@
   function items(x) {
     return ((x.body || {}).items || []).map(q => {
       const t = String(q.q || '').trim(); if (!t) return null;
-      if (q.kind === 'ox') { const a = String(q.a).trim().toUpperCase(); return a === 'O' || a === 'X' ? { kind: 'ox', q: t, a, ex: q.ex || '' } : null; }
-      if (q.kind === 'mc') { const ch = (q.ch || []).map(c => String(c).trim()); return ch.length >= 2 && ch.every(Boolean) && +q.a >= 0 && +q.a < ch.length ? { kind: 'mc', q: t, ch, a: +q.a, ex: q.ex || '' } : null; }
+      const ex = q.ex || '', hint = q.hint || '';
+      if (q.kind === 'ox') { const a = String(q.a).trim().toUpperCase(); return a === 'O' || a === 'X' ? { kind: 'ox', q: t, a, ex, hint } : null; }
+      if (q.kind === 'mc') { const ch = (q.ch || []).map(c => String(c).trim()); return ch.length >= 2 && ch.every(Boolean) && new Set(ch).size === ch.length && +q.a >= 0 && +q.a < ch.length ? { kind: 'mc', q: t, ch, a: +q.a, ex, hint } : null; }
       const acc = String(q.a == null ? '' : q.a).split(/\s*[|;]\s*/).map(s => s.trim()).filter(Boolean);
-      return acc.length ? { kind: 'short', q: t, a: acc, ex: q.ex || '' } : null;
+      return acc.length ? { kind: 'short', q: t, a: acc, ex, hint } : null;
     });
   }
+
+  /** 프로그램마다 같은 문항 번호 (결과를 자료창고 문항으로 되돌려 모을 때 씀) */
+  const cqId = (x, i) => 'mc_' + String(x.id).replace(/[^\w]/g, '').slice(-10) + '_' + i;
+  const psId = (x, i) => ('m' + String(x.id).replace(/[^\w]/g, '').slice(-12) + '_' + i).slice(0, 30);
 
   /* ======================= 공통 화면 조각 ======================= */
   /** 새 기록 → 매직 점수 (학생마다 한 줄, 점수는 규칙대로 미리 계산) */
@@ -141,20 +146,39 @@
         done: n => { const st = CQ.st(); st.snap = {}; CQ.rows().forEach(r => { st.snap[r.no] = { q: r.q, cl: r.cleared }; }); st.last = Date.now(); finish('구름섬 지식 탐험대', rows.length, n); } });
       return null;
     },
+    /** 자료창고 퀴즈 → 구름섬 문제 (구름섬 검사 규칙과 같게) */
+    toQs(x) {
+      const all = items(x), list = [];
+      all.forEach((q, i) => {
+        if (!q) return;
+        const b = { id: cqId(x, i), q: q.q.slice(0, 300), hint: String(q.hint || '').slice(0, 200), explain: String(q.ex || '').slice(0, 300) };
+        if (q.kind === 'mc') list.push(Object.assign(b, { type: 'mc', choices: q.ch.slice(), answer: q.ch[q.a] }));
+        else if (q.kind === 'ox') list.push(Object.assign(b, { type: 'ox', choices: ['O', 'X'], answer: q.a }));
+        else list.push(Object.assign(b, { type: 'short', choices: [], answer: q.a.join('|') }));
+      });
+      return { list, skip: all.length - list.length };
+    },
+    /** 섬 idx에 넣기 (열린 화면 또는 저장소). 넣은 문항 수, 학급이 아직 없으면 null */
+    put(w, x, idx, rep) {
+      const A = CQ.api(w), code = CQ.st().code, d = A ? A.load() : rd(CQK, null), c = code && d && d.classes ? d.classes[code] : null;
+      if (!c) return null;
+      const { list } = CQ.toQs(x); if (!list.length) return 0;
+      const isl = c.islands[idx] || c.islands[0], ids = new Set(list.map(q => q.id));
+      isl.questions = rep ? list.slice() : isl.questions.filter(q => !ids.has(q.id)).concat(list);
+      if (A) A.save(); else wr(CQK, d);
+      const st = CQ.st(); st.sets = st.sets || {}; st.sets[x.id] = c.islands.indexOf(isl); State.save(true);
+      Lib.use(x, 'cloudquest'); Class.log('app', `구름섬 '${isl.name}'에 '${x.title}' ${list.length}문항`);
+      return list.length;
+    },
     /** 자료창고 퀴즈 → 고른 섬의 수호자 문제 */
     send(w, x) {
       const A = CQ.api(w); if (!A) return false;
       if (x.type !== 'quiz') return `'${x.title}'은 퀴즈가 아니라서 구름섬 문제로 넣을 수 없어요`;
       if (!CQ.cls(w)) CQ.sync(w);
       const c = CQ.cls(w); if (!c) return '먼저 우리 반 학생 명단을 등록해 주세요';
-      const all = items(x), list = [];
-      all.forEach((q, i) => {
-        if (!q) return;
-        const v = A.validateQuestion({ id: 'mc_' + String(x.id).replace(/[^\w]/g, '').slice(-10) + '_' + i, type: q.kind, q: q.q, choices: q.kind === 'mc' ? q.ch : [], answer: q.kind === 'mc' ? q.ch[q.a] : q.kind === 'ox' ? q.a : q.a.join('|'), hint: '', explain: q.ex });
-        if (v.ok) list.push(v.q);
-      });
+      const { list, skip } = CQ.toQs(x);
       if (!list.length) return `'${x.title}'에는 구름섬에 넣을 수 있는 문항이 없어요`;
-      const skip = all.length - list.length, prev = (CQ.st().sets || {})[x.id];
+      const prev = (CQ.st().sets || {})[x.id];
       let pick = prev != null && c.islands[prev] ? +prev : 0;
       const body = UI.el(`<div class="col"><p class="small muted" style="margin:0">'${esc(x.title)}' ${list.length}문항을 어느 섬의 수호자 문제로 넣을까요?${skip ? ` (${skip}문항은 형식이 맞지 않아 빼요)` : ''} 섬마다 ${esc(c.settings && c.settings.passCount || 3)}문제를 맞히면 통과해요.</p>
         <div class="who-grid">${c.islands.map((isl, i) => `<button class="chip ${i === pick ? 'on' : ''}" data-i="${i}">${i + 1}. ${esc(isl.name)} <small class="muted">${isl.questions.length}문항</small></button>`).join('')}</div>
@@ -162,11 +186,7 @@
       body.querySelector('.who-grid').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; pick = +b.dataset.i; body.querySelectorAll('[data-i]').forEach(y => y.classList.toggle('on', y === b)); };
       UI.modal({ title: '☁️ 구름섬 문제로 넣기', body, wide: true, buttons: [{ label: '취소', cls: 'ghost' }, { label: '넣기', onClick: bd => {
         const isl = c.islands[pick]; if (!isl) return false;
-        const ids = new Set(list.map(q => q.id));
-        isl.questions = bd.querySelector('#cq-rep').checked ? list.slice() : isl.questions.filter(q => !ids.has(q.id)).concat(list);
-        A.save();
-        const st = CQ.st(); st.sets = st.sets || {}; st.sets[x.id] = pick; State.save(true);
-        Lib.use(x, 'cloudquest'); Class.log('app', `구름섬 '${isl.name}'에 '${x.title}' ${list.length}문항`);
+        CQ.put(w, x, pick, bd.querySelector('#cq-rep').checked);
         UI.toast(`'${isl.name}'에 ${list.length}문항을 넣었어요 — 학생은 그 섬의 수호자에게 가서 풀어요`, 3500);
       } }] });
       return null;
@@ -243,24 +263,42 @@
         done: n => { const st = DG.st(); st.last = Math.max(st.last || 0, ...recs.map(o => o.ts)); finish('도트 게임', recs.length, n); } });
       return null;
     },
-    /** 자료창고 퀴즈 → 지금 만들고 있는 게임의 퀴즈 (객관식 4지선다까지·OX) */
-    send(w, x) {
-      const A = DG.api(w); if (!A) return false;
-      if (x.type !== 'quiz') return `'${x.title}'은 퀴즈가 아니라서 게임 퀴즈로 넣을 수 없어요`;
+    /** 자료창고 퀴즈 → 도트 게임 퀴즈 (객관식 4지선다까지·OX) */
+    toQs(x) {
       const all = items(x), list = [];
       all.forEach(q => {
         if (!q) return;
         if (q.kind === 'ox') list.push({ q: q.q.slice(0, 200), choices: ['O', 'X', '', ''], answer: q.a === 'O' ? 0 : 1, explain: String(q.ex || '').slice(0, 200) });
         else if (q.kind === 'mc' && q.ch.length <= 4) { const ch = q.ch.map(c => c.slice(0, 60)); while (ch.length < 4) ch.push(''); list.push({ q: q.q.slice(0, 200), choices: ch, answer: q.a, explain: String(q.ex || '').slice(0, 200) }); }
       });
+      return { list, skip: all.length - list.length };
+    },
+    /** 게임 퀴즈로 넣기 (열린 화면 또는 저장소). assign이면 우리 반 클래스에 바로 배정 (맵에 시작 위치가 있을 때) */
+    put(w, x, rep, assign) {
+      const A = DG.api(w), p = A ? A.__dgm.getProject() : rd(DGK, null);
+      if (!p || !p.settings) return null;
+      const { list } = DG.toQs(x); if (!list.length) return { n: 0 };
+      p.quizzes = (rep ? [] : (p.quizzes || [])).concat(list).slice(0, 200);
+      try { localStorage.setItem(DGK, JSON.stringify(p)); } catch (e) { UI.toast('브라우저 저장 공간이 부족해요'); }
+      let assigned = false;
+      if (assign) {
+        const arr = DG.list(w), c = arr.find(y => y && y.id === DG.st().cls);
+        if (c && p.map && (p.map.rows || []).some(r => String(r).indexOf('P') >= 0)) { c.project = JSON.parse(JSON.stringify(p)); c.gameId = rid(8); c.assignedAt = new Date().toISOString(); wr(DGK + '.classes', arr); assigned = true; }
+      }
+      try { const tab = A && A.document.querySelector('#tabs button[data-tab="quiz"]'); if (tab && !A.document.getElementById('teacherMode').hidden) tab.click(); } catch (e) { }
+      Lib.use(x, 'dotgame'); Class.log('app', `도트 게임 퀴즈로 '${x.title}' ${list.length}문항${assigned ? ' · 우리 반에 배정' : ''}`);
+      return { n: list.length, assigned };
+    },
+    /** 자료창고 퀴즈 → 지금 만들고 있는 게임의 퀴즈 */
+    send(w, x) {
+      const A = DG.api(w); if (!A) return false;
+      if (x.type !== 'quiz') return `'${x.title}'은 퀴즈가 아니라서 게임 퀴즈로 넣을 수 없어요`;
+      const { list, skip } = DG.toQs(x);
       if (!list.length) return `'${x.title}'에는 게임에 넣을 수 있는 문항(객관식 4지선다 이하·OX)이 없어요`;
       const p = A.__dgm.getProject(); if (!p) return false;
-      const skip = all.length - list.length, had = (p.quizzes || []).length;
+      const had = (p.quizzes || []).length;
       const run = rep => {
-        p.quizzes = (rep ? [] : (p.quizzes || [])).concat(list).slice(0, 200);
-        try { localStorage.setItem(DGK, JSON.stringify(p)); } catch (e) { UI.toast('브라우저 저장 공간이 부족해요'); }
-        try { const tab = A.document.querySelector('#tabs button[data-tab="quiz"]'); if (tab && !A.document.getElementById('teacherMode').hidden) tab.click(); } catch (e) { }
-        Lib.use(x, 'dotgame'); Class.log('app', `도트 게임 퀴즈로 '${x.title}' ${list.length}문항`);
+        DG.put(w, x, rep, false);
         UI.toast(`'${x.title}' ${list.length}문항을 게임 퀴즈로 넣었어요${skip ? ` (${skip}문항 제외)` : ''} — 클래스 탭에서 [게임 배정]을 누르면 학생 게임에 들어가요`, 4500);
       };
       if (!had) { run(true); return null; }
@@ -450,7 +488,7 @@
       const st = PS.st(); if (!st.code) return null;
       const d = await PS.api(`/api/t/class/${encodeURIComponent(st.code)}/report`);
       st.report = { at: Date.now(), students: (d.students || []).map(x => ({ id: x.id, mcId: x.mcId || '', nick: x.nickname, persona: x.persona ? x.persona.name || '' : '', vt: +x.virtueTotal || 0, virtues: x.virtues || {}, totals: x.totals || {}, acc: x.accuracy, last: +x.lastActiveAt || 0 })),
-        questions: (d.questions || []).map(q => ({ q: q.q, task: q.taskName, acc: q.accuracy, n: (q.correct || 0) + (q.wrong || 0) })) };
+        questions: (d.questions || []).map(q => ({ id: q.id, q: q.q, task: q.taskName, acc: q.accuracy, c: q.correct || 0, w: q.wrong || 0, n: (q.correct || 0) + (q.wrong || 0) })) };
       State.save(true);
       return st.report;
     },
@@ -473,12 +511,26 @@
         src: 'persona', reason: o => `페르소나 스쿨 활동 ${o.r.dt}개${o.r.dm ? ` · 미션 ${o.r.dm}번` : ''}`,
         done: n => { const st = PS.st(); st.snap = {}; PS.rows().forEach(r => { st.snap[r.id] = { t: r.tasks, m: r.missions }; }); st.last = Date.now(); finish('페르소나 스쿨', rows.length, n); if (after) after(); } });
     },
+    toQs(x) {
+      const all = items(x), list = [];
+      all.forEach((q, i) => { if (!q) return; const id = psId(x, i); if (q.kind === 'ox') list.push({ id, type: 'ox', q: q.q.slice(0, 200), answer: q.a, explain: String(q.ex || '').slice(0, 200) }); else if (q.kind === 'mc' && q.ch.length <= 4) list.push({ id, type: 'choice', q: q.q.slice(0, 200), choices: q.ch.map(c => c.slice(0, 60)), answer: q.a, explain: String(q.ex || '').slice(0, 200) }); });
+      return { list, all };
+    },
+    /** 페르소나 스쿨 활동 퀴즈로 넣기 (서버). task 없으면 모든 활동에 골고루. 넣은 문항 수 */
+    async putQuiz(x, task, rep) {
+      const st = PS.st(), { list } = PS.toQs(x); if (!list.length) return 0;
+      const c = await PS.api(`/api/t/class/${encodeURIComponent(st.code)}`);
+      const mine = list.map((q, i) => Object.assign({ task: task || PSTASK[i % PSTASK.length][0] }, q)), ids = new Set(mine.map(q => q.id));
+      const quiz = (rep ? [] : (c.class.quiz || []).filter(q => !ids.has(q.id))).concat(mine).slice(0, 80);
+      await PS.api(`/api/t/class/${encodeURIComponent(st.code)}/quiz`, { method: 'POST', body: { quiz } });
+      Lib.use(x, 'persona'); Class.log('app', `페르소나 스쿨 퀴즈로 '${x.title}' ${mine.length}문항`); State.save(true);
+      return mine.length;
+    },
     /** 자료창고 퀴즈 → 페르소나 스쿨 활동 장소의 상황 퀴즈 (OX·객관식 2~4개) */
     async sendQuiz(x, after) {
       const st = PS.st();
       if (!PS.token() || !st.code) { UI.toast('먼저 페르소나 스쿨에 로그인하고 우리 반을 연결해 주세요'); return MC.go('persona'); }
-      const all = items(x), list = [];
-      all.forEach(q => { if (!q) return; if (q.kind === 'ox') list.push({ type: 'ox', q: q.q.slice(0, 200), answer: q.a, explain: String(q.ex || '').slice(0, 200) }); else if (q.kind === 'mc' && q.ch.length <= 4) list.push({ type: 'choice', q: q.q.slice(0, 200), choices: q.ch.map(c => c.slice(0, 60)), answer: q.a, explain: String(q.ex || '').slice(0, 200) }); });
+      const { list, all } = PS.toQs(x);
       if (!list.length) return UI.toast(`'${x.title}'에는 페르소나 스쿨에 넣을 수 있는 문항(OX·객관식 4지선다 이하)이 없어요`);
       const body = UI.el(`<div class="col"><p class="small muted" style="margin:0">'${esc(x.title)}' ${list.length}문항을 학생이 활동 장소에 도착했을 때 뜨는 퀴즈로 넣어요.${all.length - list.length ? ` (${all.length - list.length}문항은 형식이 맞지 않아 빼요)` : ''}</p>
         <label class="field">어느 활동에서 풀까요?<select class="input" id="ps-task"><option value="">모든 활동에 골고루</option>${PSTASK.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
@@ -486,12 +538,8 @@
       UI.modal({ title: '🏫 페르소나 스쿨 퀴즈로 넣기', body, buttons: [{ label: '취소', cls: 'ghost' }, { label: '넣기', onClick: async bd => {
         const task = bd.querySelector('#ps-task').value, rep = bd.querySelector('#ps-rep').checked;
         try {
-          const c = await PS.api(`/api/t/class/${encodeURIComponent(st.code)}`);
-          const mine = list.map((q, i) => Object.assign({ task: task || PSTASK[i % PSTASK.length][0] }, q));
-          const quiz = (rep ? [] : (c.class.quiz || [])).concat(mine).slice(0, 80);
-          await PS.api(`/api/t/class/${encodeURIComponent(st.code)}/quiz`, { method: 'POST', body: { quiz } });
-          Lib.use(x, 'persona'); Class.log('app', `페르소나 스쿨 퀴즈로 '${x.title}' ${mine.length}문항`); State.save(true);
-          UI.toast(`페르소나 스쿨에 ${mine.length}문항을 넣었어요`, 3000); if (after) after();
+          const n = await PS.putQuiz(x, task, rep);
+          UI.toast(`페르소나 스쿨에 ${n}문항을 넣었어요`, 3000); if (after) after();
         } catch (e) { UI.toast(e.message, 4000); return false; }
       } }] });
     }
@@ -617,5 +665,5 @@
     }
   };
 
-  MC.More = { CQ, DG, DJ, PS, numbered };
+  MC.More = { CQ, DG, DJ, PS, numbered, items, cqId, psId };
 })();

@@ -29,7 +29,7 @@
   function hub(root, actions) {
     const recent = Lib.all().slice().sort((a, b) => (b.upd || b.ts) - (a.upd || a.ts)).slice(0, 6);
     root.innerHTML = `<div class="make-grid big">${MC.MAKE_WAYS.map(w => `<button class="make-way" data-go="${w[0]}"><span>${w[1]}</span><b>${w[2]}</b><small>${w[3]}</small></button>`).join('')}</div>
-      <div class="drop-hint card" id="drop">${icon('upload')}<b>여기에 엑셀·CSV·텍스트 파일을 끌어다 놓아도 돼요</b><span class="small muted">문제지·낱말표·차시표·명단을 알아서 알아봐요</span></div>
+      <div class="drop-hint card" id="drop">${icon('upload')}<b>여기에 엑셀·CSV·텍스트 파일을 끌어다 놓아도 돼요</b><span class="small muted">문제지·낱말표·차시표·명단을 알아서 알아봐요</span><button class="btn sm mint" id="tpl-q0" style="margin-top:8px">${icon('download')}통합 문제 템플릿 — 한 번 올리면 모든 프로그램에 같은 문제</button></div>
       <section class="card" style="margin-top:16px"><h2>${icon('spark')}AI 레시피 <span class="pill ${MC.AI.ready() ? 'grape' : 'gray'}">${MC.AI.ready() ? MC.AI.label() + ' 연결됨' : '키 없이 복사·붙여넣기로 사용'}</span><span class="grow"></span>${MC.AI.ready() ? '' : `<button class="btn sm ghost" onclick="MC.go('settings-ai')">${icon('bolt')}버튼 한 번으로 만들기 설정</button>`}</h2>
         <div class="recipe-grid">${Lib.RECIPES.filter(r => r.id !== 'remedial').map(r => `<button class="recipe" data-go="make-ai-${r.id}"><span>${r.icon}</span><b>${esc(r.name)}</b><small>${esc(r.desc)}</small></button>`).join('')}</div>
         <div class="fh" style="margin-top:14px">학생 기록으로 (이름은 가려서 보내요)</div>
@@ -41,6 +41,7 @@
       const sr = e.target.closest('[data-sr]'); if (sr) return studentRecipe(Lib.STUDENT_RECIPES.find(r => r.id === sr.dataset.sr));
     };
     dropZone(root.querySelector('#drop'), f => { MC._pendingFile = f; MC.go('make-file'); });
+    const t0 = root.querySelector('#tpl-q0'); if (t0) t0.addEventListener('click', e => { e.stopPropagation(); if (MC.QBank) MC.QBank.template(); }, true);
   }
   function dropZone(el, onFile) {
     if (!el) return;
@@ -54,9 +55,9 @@
   function fileFlow(root, preset) {
     root.innerHTML = `<div class="steps-bar"><span class="on">1 파일 고르기</span><span>2 무엇인지 확인</span><span>3 저장하고 바로 쓰기</span></div>
       <div class="drop-hint card big" id="drop">${icon('upload')}<b>엑셀·CSV 파일을 끌어다 놓거나 눌러서 고르세요</b><span class="small muted">xlsx · xls · csv · tsv · txt — 첫 줄에 '문제/정답/보기1…', '낱말/뜻', '학년/단원/차시' 같은 머리글이 있으면 더 정확해요</span>
-        <div class="row" style="margin-top:10px;justify-content:center"><button class="btn sm ghost" id="tpl-q">${icon('download')}퀴즈 엑셀 양식</button><button class="btn sm ghost" id="tpl-w">${icon('download')}낱말 엑셀 양식</button><button class="btn sm ghost" id="tpl-t">${icon('download')}차시표 양식</button></div></div><div id="flow"></div>`;
+        <div class="row" style="margin-top:10px;justify-content:center"><button class="btn sm mint" id="tpl-q">${icon('download')}통합 문제 템플릿 (모든 프로그램 공용)</button><button class="btn sm ghost" id="tpl-w">${icon('download')}낱말 엑셀 양식</button><button class="btn sm ghost" id="tpl-t">${icon('download')}차시표 양식</button></div></div><div id="flow"></div>`;
     const flow = root.querySelector('#flow');
-    root.querySelector('#tpl-q').onclick = e => { e.stopPropagation(); template('퀴즈 양식', [['문제', '정답', '보기1', '보기2', '보기3', '보기4', '해설'], ['식물이 양분을 만드는 곳은?', '2', '뿌리', '잎', '줄기', '꽃', '잎에서 광합성이 일어나요'], ['물은 0℃에서 언다.', 'O', '', '', '', '', ''], ['우리나라의 수도는?', '서울', '', '', '', '', '단답형은 보기를 비워요']]); };
+    root.querySelector('#tpl-q').onclick = e => { e.stopPropagation(); if (MC.QBank) MC.QBank.template(); };
     root.querySelector('#tpl-w').onclick = e => { e.stopPropagation(); template('낱말 양식', [['낱말', '뜻'], ['광합성', '식물이 빛으로 양분을 만드는 일'], ['증발', '액체가 기체로 바뀌는 현상']]); };
     root.querySelector('#tpl-t').onclick = e => { e.stopPropagation(); template('차시표 양식', [['학년', '학기', '교과', '단원', '차시', '장면'], [4, 1, '과학', '식물의 한살이', '1차시', '씨앗 관찰 교실'], [4, 1, '과학', '식물의 한살이', '2차시', '강낭콩 텃밭']]); };
     const go = async f => {

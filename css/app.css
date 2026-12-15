@@ -811,3 +811,23 @@ button.cs-av{cursor:pointer}
 .cs-hb{display:inline-flex;align-items:center;gap:4px}
 .who button .mc-char{display:inline-block;vertical-align:middle;margin-right:6px}
 @media (max-width:820px){.cs-ed{grid-template-columns:1fr}.cs-stage{position:static}}
+
+/* ---------- 통합 문제 (qbank.js) ---------- */
+.qb-sum{display:flex;flex-direction:column;gap:2px;background:var(--desk2);border-radius:12px;padding:10px 12px}
+.qb-sum span{font-size:13px;color:var(--ink2)}
+.qb-tg{display:flex;flex-direction:column;gap:6px}
+.qb-t{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.qb-t:has(input:checked){border-color:var(--brand,var(--mint));background:rgb(var(--brand-rgb,18 184 134)/.06)}
+.qb-t .qb-ic{font-size:22px}
+.qb-t .grow{display:flex;flex-direction:column;gap:2px}
+.qb-t small{color:var(--ink3);font-size:12.5px}
+.qb-isl{height:32px;margin-top:4px;max-width:260px}
+.qb-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qb-kpi div{background:var(--desk2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.qb-kpi b{font-size:22px}.qb-kpi span{font-size:12.5px;color:var(--ink3)}
+.qb-tbl td,.qb-tbl th{white-space:nowrap}
+.qb-tbl .qb-q{white-space:normal;min-width:220px}
+.qb-tbl tr.qb-hard td{background:var(--coral-soft)}
+.qb-stu .list-row{gap:8px}
+.qb-stu .list-row[data-sid]{cursor:pointer}
+@media (max-width:700px){.qb-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}

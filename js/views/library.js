@@ -185,6 +185,12 @@
 
   /* ---------- 퀴즈 결과 분석 (키오스크·퀴즈쇼 결과가 쌓이면) ---------- */
   function quizResults(host, x) {
+    if (MC.QBank) {
+      const R = MC.QBank.results(x);
+      host.innerHTML = `<h2>${icon('chart')}학생 결과 <span class="small muted">모든 프로그램</span><button class="more" data-go="board-q~${esc(x.id)}">성장 대시보드 →</button></h2>${R.any ? MC.QBank.panel(R) : `<p class="muted small" style="margin:0">아직 푼 기록이 없어요. <b>🚀 모든 프로그램에 출제</b>를 누르면 키오스크·무브런·에듀 게임·구름섬·도트 게임·페르소나 스쿨에서 같은 문제를 풀고, 결과가 여기와 성장 대시보드에 모여요.</p>`}`;
+      host.onclick = e => { const g = e.target.closest('[data-go]'); if (g) return MC.go(g.dataset.go); const r = e.target.closest('[data-sid]'); if (r) MC.go('student-' + r.dataset.sid); };
+      return;
+    }
     const res = (S().quizRes || []).filter(r => r.lib === x.id);
     const mr = x.mr || {}, mrN = Object.values(mr).reduce((a, v) => Math.max(a, v.t || 0), 0);
     const eg = x.eg || {}, egN = Object.values(eg).reduce((a, v) => Math.max(a, v.t || 0), 0);
@@ -212,6 +218,7 @@
     const t = x.type, b = x.body;
     const hasQuiz = t === 'quiz' && b.items.length;
     if (hasQuiz) {
+      if (MC.QBank) add('수업에서 바로', '🚀', '모든 프로그램에 출제 (키오스크·무브런·에듀 게임·구름섬·도트 게임·페르소나)', () => MC.QBank.deploy(x), 'hot');
       add('수업에서 바로', '📺', '퀴즈쇼 (큰 화면)', () => MC.go('quizshow-' + x.id), 'hot');
       add('수업에서 바로', '📱', '학생 키오스크로 풀기', () => assignKiosk(x));
       add('수업에서 바로', '🕹️', '무브런: 몸으로 푸는 퀴즈 (웹캠)', () => MC.openApp('moverun', { lib: x }), 'hot');

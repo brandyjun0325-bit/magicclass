@@ -30,3 +30,9 @@
   if (first) window.addEventListener('load', function () { go(first); });
   window.addEventListener('hashchange', function () { go(location.hash.slice(1)); });
 })();
+
+/* 캐릭터 스튜디오: 원본 매직클래스 화면의 학생 이름 앞에도 같은 캐릭터 (화면은 그대로, 이름 칸에만 붙임) */
+(function () {
+  function go() { if (window.MCChar && document.body) window.MCChar.decorate(document.body, { size: 22 }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

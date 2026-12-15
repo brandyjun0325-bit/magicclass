@@ -319,7 +319,7 @@
       const say = (t, cls) => { if (!t) return; note.hidden = false; note.className = 'frame-note ' + (cls || ''); note.innerHTML = `${esc(t)}<button class="icon-btn" aria-label="닫기">${icon('x')}</button>`; note.querySelector('button').onclick = () => note.hidden = true; clearTimeout(say.t); say.t = setTimeout(() => note.hidden = true, 6000); };
       const api = { say, id, get win() { return ifr.contentWindow; }, send(c) { try { const r = f.send && f.send(ifr.contentWindow, c); if (r) say('✓ ' + r); else if (r === false) say('이 프로그램이 아직 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.', 'warn'); } catch (e) { say('보내지 못했어요: ' + e.message, 'warn'); } } };
       MC.frameApi = api;
-      ifr.addEventListener('load', () => { if (msg) say('✓ ' + msg); if (f.onload) f.onload(ifr.contentWindow, ctx, api); if (f.send && (ctx.lib || id === 'classos')) setTimeout(() => api.send(ctx), 700); }, { once: true });
+      ifr.addEventListener('load', () => { if (msg) say('✓ ' + msg); if (f.onload) f.onload(ifr.contentWindow, ctx, api); if (MC.QBank) setTimeout(() => MC.QBank.flush(id, ifr.contentWindow, api), 900); if (f.send && (ctx.lib || id === 'classos')) setTimeout(() => api.send(ctx), 700); }, { once: true });
       actions.onclick = async e => {
         const t = e.target.closest('[data-t]');
         if (t) {

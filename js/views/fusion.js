@@ -45,7 +45,7 @@
       const items = x.type === 'words' ? MC.MoveRun.wordsToQ(x.body.items || []) : (x.body.items || []);
       const qs = []; let skip = 0;
       items.forEach((q, i) => {
-        const it = { id: 'mcq' + i, no: qs.length + 1, row: 0, q: String(q.q || '').trim(), explain: q.ex || '', hint: '', topic: x.sub || '' };
+        const it = { id: 'mcq' + i, no: qs.length + 1, row: 0, q: String(q.q || '').trim(), explain: q.ex || '', hint: q.hint || '', topic: x.sub || '' };
         if (!it.q) { skip++; return; }
         if (q.kind === 'ox') { const a = String(q.a).trim().toUpperCase(); if (a !== 'O' && a !== 'X') { skip++; return; } it.type = 'ox'; it.answer = a; }
         else if (q.kind === 'mc') {
@@ -178,6 +178,25 @@
       return t.slice(0, 40);
     },
     styleOf(w, text) { try { return w.P3 && w.P3.parseSentence(text).items.length ? 'scene' : 'balloon'; } catch (e) { return 'balloon'; } },
+    /** 캐릭터 스튜디오의 학생 캐릭터 → 사진→3D (투명 PNG라 배경 지우기 없이 도트 입체로) */
+    character(w, api) {
+      const list = Class.students(); if (!list.length) return api.say('먼저 학생 명단을 등록해 주세요', 'warn');
+      if (!MC.Char) return api.say('캐릭터 스튜디오를 불러오지 못했어요', 'warn');
+      const body = UI.el(`<div class="col"><p class="small muted" style="margin:0">캐릭터 스튜디오에서 만든 캐릭터를 입체로 만들어요. [3D 프린터 (.stl)]로 저장하면 학생 피규어로 출력할 수 있어요.</p><div class="cs-who sm">${list.map(s => `<button data-n="${esc(s.id)}">${MC.Char.svgOf(s.id, 40)}<b>${esc(s.name)}</b></button>`).join('')}</div></div>`);
+      let pick = null;
+      body.querySelector('.cs-who').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; pick = b.dataset.n; body.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('on', x === b)); };
+      UI.modal({ title: '🎨 학생 캐릭터 3D', body, wide: true, buttons: [{ label: '취소', cls: 'ghost' }, { label: '3D로 만들기', onClick: async () => {
+        const s = list.find(x => String(x.id) === pick); if (!s) { UI.toast('학생을 골라 주세요'); return false; }
+        try {
+          const blob = await (await fetch(MC.Char.png(s.id, 512))).blob();
+          const file = new w.File([blob], `${s.name}_캐릭터.png`, { type: 'image/png' });
+          const inp = w.document.querySelector('#fileIn'); const dt = new w.DataTransfer(); dt.items.add(file); inp.files = dt.files;
+          try { if (w.__P3APP && w.__P3APP.setTab) w.__P3APP.setTab('photo'); else { const t = w.document.querySelector('.tab[data-tab="photo"]'); if (t) t.click(); } } catch (e) { }
+          inp.dispatchEvent(new w.Event('change', { bubbles: true }));
+          api.say(`'${s.name}' 캐릭터를 3D로 만들고 있어요`); Class.log('app', `3D 스튜디오 학생 캐릭터 '${s.name}'`);
+        } catch (e) { api.say('3D 스튜디오가 아직 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.', 'warn'); }
+      } }] });
+    },
     namePlate(w, api) {
       const list = Class.students(); if (!list.length) return api.say('먼저 학생 명단을 등록해 주세요', 'warn');
       const body = UI.el(`<div class="col"><p class="small muted" style="margin:0">학생 이름으로 명판을 만들어요. 오른쪽 [3D 프린터 (.stl)]로 저장하면 바로 출력할 수 있어요.</p><div class="who-grid">${list.map(s => `<button class="chip" data-n="${esc(s.id)}">${esc(s.no ? s.no + '번 ' : '')}${esc(s.name)}</button>`).join('')}</div><label class="switch"><input type="checkbox" id="p3-cls" checked><span class="track"></span><span>윗줄에 학급 이름 넣기</span></label></div>`);
@@ -207,6 +226,7 @@
     tools: [
       { label: '자료 제목 → 입체 글자', pick: {} },
       { label: '학생 이름표 (명판)', run: (w, api) => P3D.namePlate(w, api) },
+      { label: '학생 캐릭터 3D', run: (w, api) => P3D.character(w, api) },
       { label: '학급 목표 풍선 글자', run: (w, api) => { const g = S().cls.goal || {}, t = String(g.reward || S().cls.name || '우리 반 최고!').slice(0, 30); if (!P3D.make(w, t, 'balloon')) return api.say('3D 스튜디오가 아직 준비되지 않았어요', 'warn'); api.say(`'${t}' 풍선 글자를 만들고 있어요`); } }
     ]
   };

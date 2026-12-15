@@ -83,6 +83,7 @@ body.playing #player{display:flex}
 .edu-bar{display:flex;gap:14px;align-items:stretch;margin:16px 0 0;flex-wrap:wrap}
 .edu-bar>div{background:rgba(10,14,40,.78);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .eb-user{min-width:260px}.eb-user b{display:block}.eb-user small,.eb-quiz small{display:block;opacity:.75;font-size:.8rem}
+.eb-av.eb-char{background:#fff;overflow:hidden}.eb-av.eb-char .mc-char{image-rendering:pixelated}.eq-pick .mc-char{display:block;margin:0 auto 4px;image-rendering:pixelated}
 .eb-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4f7cff,#b388ff);display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
 .eb-quiz{flex:1;flex-direction:column;align-items:flex-start!important;gap:2px!important;min-width:300px;border-color:rgba(124,252,0,.45)!important}
 .eb-quiz b{font-size:1.1rem}.eb-quiz .eb-how{color:#b9f6a5;opacity:.95}
@@ -178,6 +179,7 @@ body.playing #player{display:flex}
 .eq-panel hr{border:none;border-top:1px solid rgba(255,255,255,.15);margin:10px 0}
 </style>
 <script src="../js/unify.js" data-prog="edugame"></script>
+<script src="../js/mc-char.js"></script>
 </head>
 <body>
   <!-- 메뉴 화면 -->
@@ -5956,7 +5958,7 @@ GameHub.register({
     const m = me(), set = activeSet();
     const tc = set ? C.typeCounts(set.questions) : null;
     bar.innerHTML =
-      `<div class="eb-user">${m ? `<span class="eb-av">${esc((m.st.name || '?').slice(0, 1))}</span><div><b>${esc(m.st.no ? m.st.no + '번 ' : '')}${esc(m.st.name)}</b><small>${esc(m.cls.name)}</small></div><button class="iconbtn" id="eb-logout">로그아웃</button>`
+      `<div class="eb-user">${m ? (() => { const cv = window.MCChar ? MCChar.svgFor({ id: m.st.id, no: m.st.no, name: m.st.name }, 34) : ''; return cv ? `<span class="eb-av eb-char">${cv}</span>` : `<span class="eb-av">${esc((m.st.name || '?').slice(0, 1))}</span>`; })() + `<div><b>${esc(m.st.no ? m.st.no + '번 ' : '')}${esc(m.st.name)}</b><small>${esc(m.cls.name)}</small></div><button class="iconbtn" id="eb-logout">로그아웃</button>`
         : `<span class="eb-av">👤</span><div><b>게스트</b><small>기록을 남기려면 로그인</small></div><button class="iconbtn eb-hl" id="eb-login">🙋 학생 로그인</button>`}</div>` +
       `<div class="eb-quiz">${set ? `<span class="eb-tag">📚 지금 학습 중</span><b>${esc(set.title)}</b><small>${set.questions.length}문항 (객관식 ${tc.mc} · 주관식 ${tc.sa} · OX ${tc.ox}) · ${fmt(set.uploadedAt)} 업로드</small><small class="eb-how">모든 게임에 퀴즈가 연결돼요: 시작 전 워밍업 · 플레이 중 ${D.settings.interval > 0 ? D.settings.interval + '초마다 퀴즈 찬스' : '퀴즈 없음'} · 끝나면 보너스 퀴즈 ${D.settings.bonusQ}문제</small>`
         : '<span class="eb-tag off">📚 퀴즈 없음</span><b>선생님이 퀴즈 엑셀을 올리면 게임이 융합 교육게임으로 바뀌어요</b><small>교사 관리 → 퀴즈 관리에서 엑셀을 업로드하세요 (지금은 일반 게임 모드)</small>'}</div>` +
@@ -5965,6 +5967,9 @@ GameHub.register({
     const li = $('eb-login'); if (li) li.onclick = () => openLogin();
     $('eb-teacher').onclick = () => openTeacher();
   }
+
+  /* 매직클래스 캐릭터 스튜디오에서 캐릭터를 바꾸면 바로 */
+  if (window.MCChar) MCChar.onChange(() => { try { renderBar(); } catch (e) { } });
 
   /* ===================== 학생 로그인 ===================== */
   function openLogin(after, classId) {
@@ -5976,7 +5981,7 @@ GameHub.register({
       box.innerHTML = '<h2>🙋 우리 반을 골라요</h2><div class="eq-grid">' + D.classes.map(c => `<button class="eq-pick" data-c="${esc(c.id)}"><b>${esc(c.name)}</b><small>${c.students.length}명</small></button>`).join('') + '</div><div class="eq-row"><button class="iconbtn" id="eq-login-close">닫기</button></div>';
     } else {
       const sorted = cls.students.slice().sort((a, b) => (parseInt(a.no) || 999) - (parseInt(b.no) || 999));
-      box.innerHTML = `<h2>🙋 ${esc(cls.name)} · 내 이름을 눌러요</h2>` + (sorted.length ? '<div class="eq-grid">' + sorted.map(s => `<button class="eq-pick" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.no ? s.no + '번' : '')}</small></button>`).join('') + '</div>' : '<p class="eq-muted">명단에 학생이 없어요. 선생님께 명단 등록을 부탁해 주세요.</p>') +
+      box.innerHTML = `<h2>🙋 ${esc(cls.name)} · 내 이름을 눌러요</h2>` + (sorted.length ? '<div class="eq-grid">' + sorted.map(s => `<button class="eq-pick" data-s="${esc(s.id)}">${window.MCChar ? MCChar.svgFor({ id: s.id, no: s.no, name: s.name }, 44) : ''}<b>${esc(s.name)}</b><small>${esc(s.no ? s.no + '번' : '')}</small></button>`).join('') + '</div>' : '<p class="eq-muted">명단에 학생이 없어요. 선생님께 명단 등록을 부탁해 주세요.</p>') +
         '<div class="eq-row"><button class="iconbtn" id="eq-login-back">◀ 반 다시 고르기</button><button class="iconbtn" id="eq-login-close">닫기</button></div>';
     }
     box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openLogin(null, b.dataset.c));
